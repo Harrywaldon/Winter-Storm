@@ -1,0 +1,321 @@
+[gd_scene load_steps=34 format=3 uid="uid://pn8v363jp8gl"]
+
+[ext_resource type="Texture2D" uid="uid://d3ahqb2kwb7il" path="res://Backgrounds/Attic.svg" id="1_0g8aa"]
+[ext_resource type="Script" uid="uid://b6apsg3cdnkb3" path="res://Scripts/background.gd" id="2_qviic"]
+[ext_resource type="Texture2D" uid="uid://c7q0mcb0f2b05" path="res://Drawings/GrandfatherClock.svg" id="3_du5ub"]
+[ext_resource type="Script" uid="uid://cpvkuxb8r8c3t" path="res://grandfatherclock.gd" id="3_vrwtv"]
+[ext_resource type="Script" uid="uid://ky7hsjask4cu" path="res://Scripts/ChangeScene.gd" id="3_yl16g"]
+[ext_resource type="Texture2D" uid="uid://c7pikvo82ssqr" path="res://Drawings/ClockFace.svg" id="4_0ojuu"]
+[ext_resource type="Script" uid="uid://b5fuvf1endyq5" path="res://Scripts/item.gd" id="4_v7h0t"]
+[ext_resource type="Texture2D" uid="uid://cmbfxw8cp0pwa" path="res://Drawings/BoldClockFace.svg" id="5_u8e0d"]
+[ext_resource type="Texture2D" uid="uid://eml1srau1k6l" path="res://Drawings/DarkItemBackground.svg" id="6_naxlu"]
+[ext_resource type="Script" uid="uid://d1fbt1pxxuf0l" path="res://clock.gd" id="7_naxlu"]
+[ext_resource type="Texture2D" uid="uid://htiig36eroef" path="res://Drawings/ClockHand.svg" id="7_v7h0t"]
+[ext_resource type="Script" uid="uid://c2cqloinjsx6c" path="res://clockhand.gd" id="8_u8e0d"]
+[ext_resource type="Script" uid="uid://66tcbfi5o7wk" path="res://backarrow.gd" id="10_lr0v6"]
+[ext_resource type="Script" uid="uid://tius5vein11n" path="res://clock_area.gd" id="10_wcbcu"]
+[ext_resource type="Script" uid="uid://bq22fxxng4e1v" path="res://area_2d.gd" id="14_4qyjm"]
+[ext_resource type="Texture2D" uid="uid://duyfjknlftjy5" path="res://Drawings/BoldOpenGrandfatherClock.svg" id="14_x7d4h"]
+[ext_resource type="Texture2D" uid="uid://limr6esng6gv" path="res://Drawings/InsideWardrobe.svg" id="15_du5ub"]
+[ext_resource type="AudioStream" uid="uid://omq4draxh1so" path="res://Audio/universfield-single-church-bell-156463.mp3" id="16_tniba"]
+[ext_resource type="Texture2D" uid="uid://30mo6jjw3i5p" path="res://Drawings/SnowPants.svg" id="17_ko821"]
+[ext_resource type="Script" uid="uid://c6qot1bcfwtn0" path="res://pants.gd" id="18_ko821"]
+[ext_resource type="Texture2D" uid="uid://cqdgul5q8yps7" path="res://Drawings/BoldSnowPants.svg" id="19_lufvh"]
+[ext_resource type="Texture2D" uid="uid://dsfiuwdyv07qd" path="res://Drawings/ItemBackground.svg" id="20_ho4ms"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lr0v6"]
+size = Vector2(872.2146, 739.48645)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u8e0d"]
+size = Vector2(87.618004, 342.5621)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vrwtv"]
+size = Vector2(27.77467, 22.134117)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wcbcu"]
+size = Vector2(259.20325, 165.50066)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5uw74"]
+size = Vector2(264.17065, 618.1553)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n8738"]
+size = Vector2(25.970032, 44.304783)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ikcsf"]
+size = Vector2(288.61652, 174.14418)
+
+[sub_resource type="SystemFont" id="SystemFont_ko821"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ynrh3"]
+font = SubResource("SystemFont_ko821")
+font_size = 50
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ko821"]
+size = Vector2(225.37888, 114.51691)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nnhyr"]
+size = Vector2(1115.4971, 137.61043)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.25, 1)
+
+[node name="Attic" type="Sprite2D" parent="."]
+position = Vector2(1.0000305, -0.9999695)
+scale = Vector2(0.8211587, 0.8211587)
+texture = ExtResource("1_0g8aa")
+script = ExtResource("2_qviic")
+
+[node name="Clock" type="Sprite2D" parent="Attic"]
+position = Vector2(-3.695488e-05, -147.3528)
+scale = Vector2(0.44708592, 0.44708586)
+texture = ExtResource("3_du5ub")
+script = ExtResource("3_vrwtv")
+
+[node name="ClockFace" type="Sprite2D" parent="Attic/Clock"]
+position = Vector2(-27.171185, -184.15968)
+scale = Vector2(0.19573228, 0.19573227)
+texture = ExtResource("4_0ojuu")
+
+[node name="Clock Hitbox" type="Area2D" parent="Attic/Clock/ClockFace"]
+position = Vector2(-1403.1274, 303.37976)
+script = ExtResource("4_v7h0t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Attic/Clock/ClockFace/Clock Hitbox"]
+position = Vector2(1433.9758, -303.37976)
+shape = SubResource("RectangleShape2D_lr0v6")
+
+[node name="bold" type="Sprite2D" parent="Attic/Clock/ClockFace/Clock Hitbox"]
+visible = false
+position = Vector2(1404.9352, -305.3245)
+texture = ExtResource("5_u8e0d")
+
+[node name="inspect" type="Sprite2D" parent="Attic/Clock/ClockFace/Clock Hitbox"]
+visible = false
+position = Vector2(1555.8618, 2251.7708)
+scale = Vector2(11.436075, 11.479959)
+texture = ExtResource("6_naxlu")
+
+[node name="clock" type="Sprite2D" parent="Attic/Clock/ClockFace/Clock Hitbox/inspect"]
+position = Vector2(68.874115, -11.883922)
+texture = ExtResource("4_0ojuu")
+script = ExtResource("7_naxlu")
+
+[node name="Hand1" type="Node2D" parent="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock"]
+position = Vector2(32.85675, 7.301499)
+script = ExtResource("8_u8e0d")
+
+[node name="Sprite2D" type="Sprite2D" parent="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Hand1"]
+position = Vector2(5.2583275, 2.4047146)
+scale = Vector2(0.8612707, 0.86127055)
+texture = ExtResource("7_v7h0t")
+
+[node name="Area2D" type="Area2D" parent="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Hand1"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Hand1/Area2D"]
+position = Vector2(2.4338455, -169.15138)
+scale = Vector2(0.9999997, 0.9999997)
+shape = SubResource("RectangleShape2D_u8e0d")
+
+[node name="Hand2" type="Node2D" parent="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock"]
+position = Vector2(32.856743, 7.3014984)
+script = ExtResource("8_u8e0d")
+
+[node name="Sprite2D" type="Sprite2D" parent="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Hand2"]
+position = Vector2(5.2583275, 2.4047146)
+scale = Vector2(0.8612707, 0.86127055)
+texture = ExtResource("7_v7h0t")
+
+[node name="Area2D" type="Area2D" parent="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Hand2"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Hand2/Area2D"]
+position = Vector2(2.4338455, -169.15138)
+scale = Vector2(0.9999997, 0.9999997)
+shape = SubResource("RectangleShape2D_u8e0d")
+
+[node name="Hand3" type="Node2D" parent="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock"]
+position = Vector2(32.856743, 7.3014984)
+script = ExtResource("8_u8e0d")
+
+[node name="Sprite2D" type="Sprite2D" parent="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Hand3"]
+position = Vector2(5.2583275, 2.4047146)
+scale = Vector2(0.8612707, 0.86127055)
+texture = ExtResource("7_v7h0t")
+
+[node name="Area2D" type="Area2D" parent="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Hand3"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Hand3/Area2D"]
+position = Vector2(2.4338455, -169.15138)
+scale = Vector2(0.9999997, 0.9999997)
+shape = SubResource("RectangleShape2D_u8e0d")
+
+[node name="Hand4" type="Node2D" parent="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock"]
+position = Vector2(32.856743, 7.3014984)
+script = ExtResource("8_u8e0d")
+
+[node name="Sprite2D" type="Sprite2D" parent="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Hand4"]
+position = Vector2(5.2583275, 2.4047146)
+scale = Vector2(0.8612707, 0.86127055)
+texture = ExtResource("7_v7h0t")
+
+[node name="Area2D" type="Area2D" parent="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Hand4"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Hand4/Area2D"]
+position = Vector2(2.4338455, -169.15138)
+scale = Vector2(0.9999997, 0.9999997)
+shape = SubResource("RectangleShape2D_u8e0d")
+
+[node name="Answer" type="Area2D" parent="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock"]
+script = ExtResource("10_wcbcu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Answer"]
+position = Vector2(191.68243, -280.15674)
+rotation = 0.35953787
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_vrwtv")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Answer"]
+position = Vector2(205.65889, 265.2878)
+rotation = 2.5411994
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_vrwtv")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Answer"]
+position = Vector2(-128.99313, 281.10767)
+rotation = 0.50265485
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_vrwtv")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Answer"]
+position = Vector2(-265.28778, 183.75436)
+rotation = 1.0768682
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_vrwtv")
+
+[node name="backarrow" type="Area2D" parent="Attic/Clock/ClockFace/Clock Hitbox/inspect"]
+script = ExtResource("10_lr0v6")
+parent_path = "Attic/Clock/ClockFace/Clock Hitbox"
+level = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Attic/Clock/ClockFace/Clock Hitbox/inspect/backarrow"]
+position = Vector2(-383.21033, 259.48846)
+shape = SubResource("RectangleShape2D_wcbcu")
+
+[node name="Area2D" type="Area2D" parent="Attic/Clock"]
+visible = false
+position = Vector2(-1.2178288, 1.2177542)
+scale = Vector2(1.2177914, 1.2177914)
+script = ExtResource("14_4qyjm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Attic/Clock/Area2D"]
+position = Vector2(-12.194107, 1.3838425)
+shape = SubResource("RectangleShape2D_5uw74")
+
+[node name="bold" type="Sprite2D" parent="Attic/Clock/Area2D"]
+visible = false
+z_index = -1
+position = Vector2(5.819188, -4.914206)
+scale = Vector2(0.81550527, 0.81550527)
+texture = ExtResource("14_x7d4h")
+
+[node name="inspect" type="Sprite2D" parent="Attic/Clock/Area2D"]
+visible = false
+position = Vector2(3.2367363, 269.64157)
+scale = Vector2(1.8359777, 1.8359773)
+texture = ExtResource("15_du5ub")
+
+[node name="object2" type="Sprite2D" parent="Attic/Clock/Area2D/inspect"]
+z_index = 2
+z_as_relative = false
+position = Vector2(120.11316, -21.774387)
+scale = Vector2(0.64935756, 0.64935756)
+texture = ExtResource("17_ko821")
+script = ExtResource("18_ko821")
+
+[node name="Letter Hitbox" type="Area2D" parent="Attic/Clock/Area2D/inspect/object2"]
+position = Vector2(887.2642, -2581.1301)
+scale = Vector2(16.558731, 16.558733)
+script = ExtResource("4_v7h0t")
+level = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Attic/Clock/Area2D/inspect/object2/Letter Hitbox"]
+position = Vector2(-55.124546, 155.93172)
+scale = Vector2(0.99999964, 0.99999964)
+shape = SubResource("RectangleShape2D_n8738")
+
+[node name="bold" type="Sprite2D" parent="Attic/Clock/Area2D/inspect/object2/Letter Hitbox"]
+visible = false
+position = Vector2(-53.1946, 155.87727)
+scale = Vector2(0.05981592, 0.05981592)
+texture = ExtResource("19_lufvh")
+
+[node name="inspect" type="Sprite2D" parent="Attic/Clock/Area2D/inspect/object2/Letter Hitbox"]
+visible = false
+z_index = 3
+position = Vector2(-64.925156, 157.69136)
+scale = Vector2(0.09305745, 0.09246993)
+texture = ExtResource("20_ho4ms")
+
+[node name="object" type="Sprite2D" parent="Attic/Clock/Area2D/inspect/object2/Letter Hitbox/inspect"]
+position = Vector2(185.16412, 26.950832)
+scale = Vector2(0.69387054, 0.6938706)
+texture = ExtResource("17_ko821")
+
+[node name="backarrow" type="Area2D" parent="Attic/Clock/Area2D/inspect/object2/Letter Hitbox/inspect"]
+script = ExtResource("10_lr0v6")
+parent_path = "Attic/Clock/Area2D/inspect/object2/Letter Hitbox"
+level = 2
+takeable = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Attic/Clock/Area2D/inspect/object2/Letter Hitbox/inspect/backarrow"]
+position = Vector2(-374.47098, 259.9985)
+shape = SubResource("RectangleShape2D_ikcsf")
+
+[node name="Label" type="Label" parent="Attic/Clock/Area2D/inspect/object2/Letter Hitbox/inspect"]
+offset_left = -471.90536
+offset_top = -333.65875
+offset_right = -143.10886
+offset_bottom = -240.65875
+text = "My cozy pants!!
+"
+label_settings = SubResource("LabelSettings_ynrh3")
+
+[node name="backarrow" type="Area2D" parent="Attic/Clock/Area2D/inspect"]
+script = ExtResource("10_lr0v6")
+parent_path = "Attic/Clock/Area2D"
+level = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Attic/Clock/Area2D/inspect/backarrow"]
+position = Vector2(-431.15152, 308.37546)
+shape = SubResource("RectangleShape2D_ko821")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Attic/Clock"]
+stream = ExtResource("16_tniba")
+
+[node name="DoorToStairs" type="Area2D" parent="Attic"]
+script = ExtResource("3_yl16g")
+target_room = "res://Stairs.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Attic/DoorToStairs"]
+position = Vector2(-8.524577, 324.54138)
+shape = SubResource("RectangleShape2D_nnhyr")
+
+[connection signal="area_shape_entered" from="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Hand1/Area2D" to="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Answer" method="_on_area_entered"]
+[connection signal="area_shape_exited" from="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Hand1/Area2D" to="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Answer" method="_on_area_exited"]
+[connection signal="area_shape_entered" from="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Hand2/Area2D" to="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Answer" method="_on_area_entered"]
+[connection signal="area_shape_exited" from="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Hand2/Area2D" to="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Answer" method="_on_area_exited"]
+[connection signal="area_shape_entered" from="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Hand3/Area2D" to="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Answer" method="_on_area_entered"]
+[connection signal="area_shape_exited" from="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Hand3/Area2D" to="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Answer" method="_on_area_exited"]
+[connection signal="area_shape_entered" from="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Hand4/Area2D" to="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Answer" method="_on_area_entered"]
+[connection signal="area_shape_exited" from="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Hand4/Area2D" to="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Answer" method="_on_area_exited"]
+[connection signal="solved" from="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Answer" to="Attic/Clock" method="puzzle_solved"]
+[connection signal="go_back" from="Attic/Clock/ClockFace/Clock Hitbox/inspect/backarrow" to="Attic/Clock/ClockFace/Clock Hitbox" method="go_back"]
+[connection signal="mouse_entered" from="Attic/Clock/Area2D" to="Attic/Clock/Area2D" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Attic/Clock/Area2D" to="Attic/Clock/Area2D" method="_on_mouse_exited"]
+[connection signal="visibility_changed" from="Attic/Clock/Area2D" to="Attic/Clock/Area2D" method="_visibility_changed"]
+[connection signal="mouse_entered" from="Attic/Clock/Area2D/inspect/object2/Letter Hitbox" to="Attic/Clock/Area2D/inspect/object2/Letter Hitbox" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Attic/Clock/Area2D/inspect/object2/Letter Hitbox" to="Attic/Clock/Area2D/inspect/object2/Letter Hitbox" method="_on_mouse_exited"]
+[connection signal="go_back" from="Attic/Clock/Area2D/inspect/object2/Letter Hitbox/inspect/backarrow" to="Attic/Clock/Area2D/inspect/object2/Letter Hitbox" method="go_back"]
+[connection signal="take" from="Attic/Clock/Area2D/inspect/object2/Letter Hitbox/inspect/backarrow" to="Attic/Clock/Area2D/inspect/object2" method="takeItem"]
+[connection signal="go_back" from="Attic/Clock/Area2D/inspect/backarrow" to="Attic/Clock/Area2D" method="go_back"]

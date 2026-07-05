@@ -1,0 +1,485 @@
+[gd_scene load_steps=41 format=3 uid="uid://8hugx8p7wfpl"]
+
+[ext_resource type="Script" uid="uid://c15mqv7lfus7w" path="res://blizzard.gd" id="1_44m7n"]
+[ext_resource type="Texture2D" uid="uid://cr6rjtwi0hd2b" path="res://Backgrounds/Hallway3.svg" id="1_b8202"]
+[ext_resource type="Texture2D" uid="uid://dryayxglnchsc" path="res://Drawings/OWardrobe.svg" id="2_e65ip"]
+[ext_resource type="Script" uid="uid://ky7hsjask4cu" path="res://Scripts/ChangeScene.gd" id="2_f752j"]
+[ext_resource type="Script" uid="uid://duncqu00ksu05" path="res://Scripts/Lock.gd" id="3_44m7n"]
+[ext_resource type="Script" uid="uid://b5fuvf1endyq5" path="res://Scripts/item.gd" id="4_wc3qn"]
+[ext_resource type="Texture2D" uid="uid://dwcpuumm851py" path="res://Drawings/BoldWardrobe.svg" id="5_7d8jv"]
+[ext_resource type="Texture2D" uid="uid://dsfiuwdyv07qd" path="res://Drawings/ItemBackground.svg" id="6_c6tmj"]
+[ext_resource type="Script" uid="uid://c1skr0ppcjp83" path="res://RemoveButtons.gd" id="7_jkb1d"]
+[ext_resource type="Texture2D" uid="uid://87pcteyjrhg1" path="res://Drawings/LockBox.svg" id="8_v0qcp"]
+[ext_resource type="Script" uid="uid://cucc7658biy6s" path="res://Scripts/IncDec.gd" id="9_jdhko"]
+[ext_resource type="Script" uid="uid://66tcbfi5o7wk" path="res://backarrow.gd" id="10_0ug0g"]
+[ext_resource type="Texture2D" uid="uid://d0qkd5005n4hq" path="res://Drawings/Boots.svg" id="11_ows5y"]
+[ext_resource type="Script" uid="uid://v70awe37svrj" path="res://boots.gd" id="13_44m7n"]
+[ext_resource type="Texture2D" uid="uid://fytd0lcbjglh" path="res://Drawings/BoldBoots.svg" id="13_307xu"]
+[ext_resource type="AudioStream" uid="uid://cgnayw2ijgwoo" path="res://Audio/locking-the-door-45443.mp3" id="15_hkhpj"]
+[ext_resource type="Script" uid="uid://c8o0ym6hbftu4" path="res://Scripts/LightChange.gd" id="16_e65ip"]
+[ext_resource type="Texture2D" uid="uid://c325t64mkcl1s" path="res://Drawings/More Clocks/7oclock.svg" id="18_c6tmj"]
+[ext_resource type="Texture2D" uid="uid://d10xudyr0jcfg" path="res://Drawings/More Clocks/inspect7oclock.svg" id="19_jkb1d"]
+[ext_resource type="Script" uid="uid://dk1dbmu7iumc6" path="res://clockcolorshift.gd" id="19_v0qcp"]
+[ext_resource type="Texture2D" uid="uid://cvc5a7m8m3waq" path="res://Drawings/More Clocks/bold7oclock.svg" id="20_c6tmj"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0wb6s"]
+size = Vector2(349.85968, 497.52783)
+
+[sub_resource type="SystemFont" id="SystemFont_nhl52"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xgqcv"]
+size = Vector2(276.2202, 158.8707)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u48nd"]
+size = Vector2(32.225853, 37.397877)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2umwg"]
+size = Vector2(288.61652, 174.14418)
+
+[sub_resource type="SystemFont" id="SystemFont_wc3qn"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_b038g"]
+font = SubResource("SystemFont_wc3qn")
+font_size = 32
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2orcl"]
+size = Vector2(131.34073, 550.4175)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b8202"]
+size = Vector2(353.711, 201.9212)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_307xu"]
+size = Vector2(138.56721, 548.59283)
+
+[sub_resource type="Gradient" id="Gradient_7d8jv"]
+offsets = PackedFloat32Array(0, 0.7375566)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_44m7n"]
+gradient = SubResource("Gradient_7d8jv")
+height = 62
+fill = 1
+fill_from = Vector2(0.52163464, 0.491453)
+
+[sub_resource type="LabelSettings" id="LabelSettings_jdhko"]
+font_size = 60
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0ug0g"]
+size = Vector2(288.61652, 174.14418)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ows5y"]
+size = Vector2(394.05783, 759.94104)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jkb1d"]
+size = Vector2(40, 90)
+
+[sub_resource type="Gradient" id="Gradient_jkb1d"]
+offsets = PackedFloat32Array(0, 0.05, 1)
+colors = PackedColorArray(0.93630564, 0.93630564, 0.93630564, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_v0qcp"]
+gradient = SubResource("Gradient_jkb1d")
+fill = 1
+fill_from = Vector2(0.4871795, 0.50427353)
+fill_to = Vector2(0.50427353, 1)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_jkb1d"]
+polygon = PackedVector2Array(162, -33, 97, 76, 97.00012, -30.607117, 97, -91, 269, -90, 275, 62, 198, -34)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_44m7n")
+volume = -40
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.25, 1)
+
+[node name="Hallway3" type="Sprite2D" parent="."]
+position = Vector2(2, 3)
+scale = Vector2(0.82270557, 0.8221033)
+texture = ExtResource("1_b8202")
+
+[node name="OWardrobe" type="Sprite2D" parent="Hallway3"]
+position = Vector2(44.973557, -90.013016)
+scale = Vector2(0.53503513, 0.5354271)
+texture = ExtResource("2_e65ip")
+script = ExtResource("3_44m7n")
+passcode = "3499"
+new_texture_path = "C:/Users/Harry/Documents/winter-storm/Drawings/OpenWardrobe.svg"
+bold_texture_path = "C:/Users/Harry/Documents/winter-storm/Drawings/BoldOpenWardrobe.svg"
+inspect_texture_path = "C:/Users/Harry/Documents/winter-storm/Drawings/InsideWardrobe.svg"
+
+[node name="LockHitbox" type="Area2D" parent="Hallway3/OWardrobe"]
+script = ExtResource("4_wc3qn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hallway3/OWardrobe/LockHitbox"]
+position = Vector2(-97.68816, 47.708145)
+scale = Vector2(1, 1.0000002)
+shape = SubResource("RectangleShape2D_0wb6s")
+
+[node name="bold" type="Sprite2D" parent="Hallway3/OWardrobe/LockHitbox"]
+visible = false
+z_index = 4
+position = Vector2(3.3392792, 2.636106)
+scale = Vector2(0.9947903, 0.9947905)
+texture = ExtResource("5_7d8jv")
+
+[node name="inspect" type="Sprite2D" parent="Hallway3/OWardrobe/LockHitbox"]
+visible = false
+light_mask = 2
+visibility_layer = 2
+z_index = 1
+z_as_relative = false
+position = Vector2(-90.33895, 207.6395)
+scale = Vector2(1.876146, 1.8677993)
+texture = ExtResource("6_c6tmj")
+script = ExtResource("7_jkb1d")
+
+[node name="object" type="Sprite2D" parent="Hallway3/OWardrobe/LockHitbox/inspect"]
+z_index = 4
+z_as_relative = false
+position = Vector2(168.1517, -99.510345)
+scale = Vector2(1.3068709, 1.3108343)
+texture = ExtResource("8_v0qcp")
+
+[node name="Digit1" type="Control" parent="Hallway3/OWardrobe/LockHitbox/inspect/object"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -407.60654
+offset_top = 288.6385
+offset_right = -367.60654
+offset_bottom = 328.6385
+script = ExtResource("9_jdhko")
+
+[node name="Label" type="Label" parent="Hallway3/OWardrobe/LockHitbox/inspect/object/Digit1"]
+layout_mode = 0
+offset_left = 214.27675
+offset_top = -184.22983
+offset_right = 261.27673
+offset_bottom = -71.22983
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_nhl52")
+theme_override_font_sizes/font_size = 82
+text = "0"
+
+[node name="Button" type="Button" parent="Hallway3/OWardrobe/LockHitbox/inspect/object/Digit1"]
+layout_mode = 0
+offset_left = 195.91812
+offset_top = -246.92795
+offset_right = 268.26712
+offset_bottom = -222.40286
+
+[node name="Button2" type="Button" parent="Hallway3/OWardrobe/LockHitbox/inspect/object/Digit1"]
+layout_mode = 0
+offset_left = 203.26155
+offset_top = -39.163513
+offset_right = 271.9318
+offset_bottom = -14.638428
+
+[node name="Digit2" type="Control" parent="Hallway3/OWardrobe/LockHitbox/inspect/object"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -407.65042
+offset_top = 282.87045
+offset_right = -367.65042
+offset_bottom = 322.87045
+script = ExtResource("9_jdhko")
+
+[node name="Label" type="Label" parent="Hallway3/OWardrobe/LockHitbox/inspect/object/Digit2"]
+layout_mode = 0
+offset_left = 315.7708
+offset_top = -178.71918
+offset_right = 362.7708
+offset_bottom = -65.71918
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 82
+text = "0"
+
+[node name="Button" type="Button" parent="Hallway3/OWardrobe/LockHitbox/inspect/object/Digit2"]
+layout_mode = 0
+offset_left = 292.52325
+offset_top = -241.20992
+offset_right = 375.96924
+offset_bottom = -211.71808
+
+[node name="Button2" type="Button" parent="Hallway3/OWardrobe/LockHitbox/inspect/object/Digit2"]
+layout_mode = 0
+offset_left = 302.31174
+offset_top = -36.58336
+offset_right = 372.0545
+offset_bottom = -5.950653
+
+[node name="Digit3" type="Control" parent="Hallway3/OWardrobe/LockHitbox/inspect/object"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -407.65045
+offset_top = 282.87045
+offset_right = -367.65045
+offset_bottom = 322.87045
+script = ExtResource("9_jdhko")
+
+[node name="Label" type="Label" parent="Hallway3/OWardrobe/LockHitbox/inspect/object/Digit3"]
+layout_mode = 0
+offset_left = 422.22034
+offset_top = -183.62039
+offset_right = 476.20398
+offset_bottom = -57.095856
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 82
+text = "0"
+
+[node name="Button" type="Button" parent="Hallway3/OWardrobe/LockHitbox/inspect/object/Digit3"]
+layout_mode = 0
+offset_left = 397.74915
+offset_top = -246.11115
+offset_right = 476.0569
+offset_bottom = -208.12657
+
+[node name="Button2" type="Button" parent="Hallway3/OWardrobe/LockHitbox/inspect/object/Digit3"]
+layout_mode = 0
+offset_left = 409.9848
+offset_top = -39.033997
+offset_right = 476.0569
+offset_bottom = -3.5000458
+
+[node name="Digit4" type="Control" parent="Hallway3/OWardrobe/LockHitbox/inspect/object"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -407.65045
+offset_top = 282.87045
+offset_right = -164.3819
+offset_bottom = 441.6749
+script = ExtResource("9_jdhko")
+
+[node name="Label" type="Label" parent="Hallway3/OWardrobe/LockHitbox/inspect/object/Digit4"]
+layout_mode = 0
+offset_left = 521.3285
+offset_top = -182.39508
+offset_right = 568.3285
+offset_bottom = -69.39508
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 82
+text = "0"
+
+[node name="Button" type="Button" parent="Hallway3/OWardrobe/LockHitbox/inspect/object/Digit4"]
+layout_mode = 0
+offset_left = 507.8694
+offset_top = -246.11116
+offset_right = 575.23615
+offset_bottom = -213.63062
+
+[node name="Button2" type="Button" parent="Hallway3/OWardrobe/LockHitbox/inspect/object/Digit4"]
+layout_mode = 0
+offset_left = 488.29245
+offset_top = -39.033997
+offset_right = 584.0254
+offset_bottom = -3.5767212
+
+[node name="backarrow" type="Area2D" parent="Hallway3/OWardrobe/LockHitbox/inspect"]
+script = ExtResource("10_0ug0g")
+parent_path = "Hallway3/OWardrobe/LockHitbox"
+level = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hallway3/OWardrobe/LockHitbox/inspect/backarrow"]
+position = Vector2(-378.5108, 252.64577)
+scale = Vector2(1.0000002, 1)
+shape = SubResource("RectangleShape2D_xgqcv")
+
+[node name="object2" type="Sprite2D" parent="Hallway3/OWardrobe/LockHitbox/inspect"]
+visible = false
+z_index = 2
+z_as_relative = false
+position = Vector2(-88.67984, 107.767204)
+scale = Vector2(0.40777713, 0.40777713)
+texture = ExtResource("11_ows5y")
+script = ExtResource("13_44m7n")
+
+[node name="Letter Hitbox" type="Area2D" parent="Hallway3/OWardrobe/LockHitbox/inspect/object2"]
+position = Vector2(887.2642, -2581.1301)
+scale = Vector2(16.558731, 16.558733)
+script = ExtResource("4_wc3qn")
+level = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hallway3/OWardrobe/LockHitbox/inspect/object2/Letter Hitbox"]
+position = Vector2(-49.506077, 157.88087)
+scale = Vector2(0.9999997, 0.9999997)
+shape = SubResource("RectangleShape2D_u48nd")
+
+[node name="bold" type="Sprite2D" parent="Hallway3/OWardrobe/LockHitbox/inspect/object2/Letter Hitbox"]
+visible = false
+position = Vector2(-53.1946, 155.87727)
+scale = Vector2(0.05981592, 0.05981592)
+texture = ExtResource("13_307xu")
+
+[node name="inspect" type="Sprite2D" parent="Hallway3/OWardrobe/LockHitbox/inspect/object2/Letter Hitbox"]
+visible = false
+z_index = 3
+position = Vector2(-38.87767, 140.20572)
+scale = Vector2(0.15078875, 0.14983673)
+texture = ExtResource("6_c6tmj")
+
+[node name="object" type="Sprite2D" parent="Hallway3/OWardrobe/LockHitbox/inspect/object2/Letter Hitbox/inspect"]
+position = Vector2(185.16412, 26.950832)
+scale = Vector2(0.69387054, 0.6938706)
+texture = ExtResource("11_ows5y")
+
+[node name="backarrow" type="Area2D" parent="Hallway3/OWardrobe/LockHitbox/inspect/object2/Letter Hitbox/inspect"]
+script = ExtResource("10_0ug0g")
+parent_path = "Node2D/EntranceHall/Coat/Letter Hitbox"
+level = 2
+takeable = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hallway3/OWardrobe/LockHitbox/inspect/object2/Letter Hitbox/inspect/backarrow"]
+position = Vector2(-374.47098, 259.9985)
+shape = SubResource("RectangleShape2D_2umwg")
+
+[node name="Label" type="Label" parent="Hallway3/OWardrobe/LockHitbox/inspect/object2/Letter Hitbox/inspect"]
+offset_left = -471.90536
+offset_top = -333.65875
+offset_right = -143.10886
+offset_bottom = -277.64157
+text = "These will keep my tootsies nice and warm.."
+label_settings = SubResource("LabelSettings_b038g")
+
+[node name="Unlock" type="AudioStreamPlayer" parent="Hallway3/OWardrobe"]
+stream = ExtResource("15_hkhpj")
+
+[node name="DoorToGarage" type="Area2D" parent="Hallway3"]
+script = ExtResource("2_f752j")
+target_room = "res://Garage.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hallway3/DoorToGarage"]
+position = Vector2(495.89142, -124.98431)
+shape = SubResource("RectangleShape2D_2orcl")
+
+[node name="DoorToLivingRoom" type="Area2D" parent="Hallway3"]
+script = ExtResource("2_f752j")
+target_room = "res://LivingRoom.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hallway3/DoorToLivingRoom"]
+position = Vector2(-30.995302, 296.79977)
+shape = SubResource("RectangleShape2D_b8202")
+
+[node name="DoorToVestibule" type="Area2D" parent="Hallway3"]
+script = ExtResource("2_f752j")
+target_room = "res://Vestibule.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hallway3/DoorToVestibule"]
+position = Vector2(-492.27817, -121.03106)
+shape = SubResource("RectangleShape2D_307xu")
+
+[node name="PointLight2D" type="PointLight2D" parent="Hallway3"]
+z_index = 100
+position = Vector2(780.35254, 9.730835)
+scale = Vector2(14.076102, 11.207221)
+color = Color(0.06683792, 0.23129827, 0.5847506, 1)
+energy = 1.5
+texture = SubResource("GradientTexture2D_44m7n")
+script = ExtResource("16_e65ip")
+
+[node name="PointLight2D2" type="PointLight2D" parent="Hallway3"]
+z_index = 100
+position = Vector2(-882.45435, -52.304863)
+scale = Vector2(14.076102, 11.207221)
+energy = 1.08
+texture = SubResource("GradientTexture2D_44m7n")
+script = ExtResource("16_e65ip")
+
+[node name="Clock" type="Sprite2D" parent="Hallway3"]
+modulate = Color(0.8666667, 0.72156864, 0.60784316, 1)
+position = Vector2(-132.48967, 1.2163877)
+rotation = 0.29670596
+scale = Vector2(0.12610592, 0.12610592)
+texture = ExtResource("18_c6tmj")
+script = ExtResource("19_v0qcp")
+hex = "ddb89b"
+
+[node name="Clock Hitbox" type="Area2D" parent="Hallway3/Clock"]
+script = ExtResource("4_wc3qn")
+
+[node name="inspect" type="Sprite2D" parent="Hallway3/Clock/Clock Hitbox"]
+visible = false
+z_index = 1
+position = Vector2(1713.6804, 906.21375)
+scale = Vector2(6.1771607, 6.2324705)
+texture = ExtResource("6_c6tmj")
+
+[node name="object" type="Sprite2D" parent="Hallway3/Clock/Clock Hitbox/inspect"]
+position = Vector2(117.042015, -40.73895)
+scale = Vector2(0.6764224, 0.67642224)
+texture = ExtResource("19_jkb1d")
+
+[node name="Label" type="Label" parent="Hallway3/Clock/Clock Hitbox/inspect/object"]
+anchors_preset = -1
+anchor_left = -0.192
+anchor_top = 0.164
+anchor_right = -0.192
+anchor_bottom = 0.164
+offset_left = -591.86096
+offset_top = -461.84384
+offset_right = -241.86093
+offset_bottom = -216.69826
+text = "It's 7 o'clock"
+label_settings = SubResource("LabelSettings_jdhko")
+
+[node name="backarrow" type="Area2D" parent="Hallway3/Clock/Clock Hitbox/inspect"]
+script = ExtResource("10_0ug0g")
+parent_path = "Hallway3/Clock/Clock Hitbox"
+level = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hallway3/Clock/Clock Hitbox/inspect/backarrow"]
+position = Vector2(-374.47098, 259.9985)
+shape = SubResource("RectangleShape2D_0ug0g")
+
+[node name="bold" type="Sprite2D" parent="Hallway3/Clock/Clock Hitbox"]
+visible = false
+position = Vector2(-11.036533, -1.5535011)
+scale = Vector2(0.96592087, 1.031397)
+texture = ExtResource("20_c6tmj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hallway3/Clock/Clock Hitbox"]
+position = Vector2(-41.96178, 93.521286)
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_ows5y")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+light_mask = 3
+visibility_layer = 3
+position = Vector2(182, 11)
+shape = SubResource("RectangleShape2D_jkb1d")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(176.99998, -21.000002)
+scale = Vector2(2.6874998, 2.8945313)
+energy = 0.32
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_v0qcp")
+script = ExtResource("16_e65ip")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="."]
+occluder = SubResource("OccluderPolygon2D_jkb1d")
+
+[connection signal="mouse_entered" from="Hallway3/OWardrobe/LockHitbox" to="Hallway3/OWardrobe/LockHitbox" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Hallway3/OWardrobe/LockHitbox" to="Hallway3/OWardrobe/LockHitbox" method="_on_mouse_exited"]
+[connection signal="texture_changed" from="Hallway3/OWardrobe/LockHitbox/inspect" to="Hallway3/OWardrobe/LockHitbox/inspect" method="_on_texture_changed"]
+[connection signal="count_updated" from="Hallway3/OWardrobe/LockHitbox/inspect/object/Digit1" to="Hallway3/OWardrobe" method="_on_count_updated"]
+[connection signal="pressed" from="Hallway3/OWardrobe/LockHitbox/inspect/object/Digit1/Button" to="Hallway3/OWardrobe/LockHitbox/inspect/object/Digit1" method="_on_plus_pressed"]
+[connection signal="pressed" from="Hallway3/OWardrobe/LockHitbox/inspect/object/Digit1/Button2" to="Hallway3/OWardrobe/LockHitbox/inspect/object/Digit1" method="_on_minus_pressed"]
+[connection signal="count_updated" from="Hallway3/OWardrobe/LockHitbox/inspect/object/Digit2" to="Hallway3/OWardrobe" method="_on_count_updated"]
+[connection signal="pressed" from="Hallway3/OWardrobe/LockHitbox/inspect/object/Digit2/Button" to="Hallway3/OWardrobe/LockHitbox/inspect/object/Digit2" method="_on_plus_pressed"]
+[connection signal="pressed" from="Hallway3/OWardrobe/LockHitbox/inspect/object/Digit2/Button2" to="Hallway3/OWardrobe/LockHitbox/inspect/object/Digit2" method="_on_minus_pressed"]
+[connection signal="count_updated" from="Hallway3/OWardrobe/LockHitbox/inspect/object/Digit3" to="Hallway3/OWardrobe" method="_on_count_updated"]
+[connection signal="pressed" from="Hallway3/OWardrobe/LockHitbox/inspect/object/Digit3/Button" to="Hallway3/OWardrobe/LockHitbox/inspect/object/Digit3" method="_on_plus_pressed"]
+[connection signal="pressed" from="Hallway3/OWardrobe/LockHitbox/inspect/object/Digit3/Button2" to="Hallway3/OWardrobe/LockHitbox/inspect/object/Digit3" method="_on_minus_pressed"]
+[connection signal="count_updated" from="Hallway3/OWardrobe/LockHitbox/inspect/object/Digit4" to="Hallway3/OWardrobe" method="_on_count_updated"]
+[connection signal="pressed" from="Hallway3/OWardrobe/LockHitbox/inspect/object/Digit4/Button" to="Hallway3/OWardrobe/LockHitbox/inspect/object/Digit4" method="_on_plus_pressed"]
+[connection signal="pressed" from="Hallway3/OWardrobe/LockHitbox/inspect/object/Digit4/Button2" to="Hallway3/OWardrobe/LockHitbox/inspect/object/Digit4" method="_on_minus_pressed"]
+[connection signal="go_back" from="Hallway3/OWardrobe/LockHitbox/inspect/backarrow" to="Hallway3/OWardrobe/LockHitbox" method="go_back"]
+[connection signal="mouse_entered" from="Hallway3/OWardrobe/LockHitbox/inspect/object2/Letter Hitbox" to="Hallway3/OWardrobe/LockHitbox/inspect/object2/Letter Hitbox" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Hallway3/OWardrobe/LockHitbox/inspect/object2/Letter Hitbox" to="Hallway3/OWardrobe/LockHitbox/inspect/object2/Letter Hitbox" method="_on_mouse_exited"]
+[connection signal="go_back" from="Hallway3/OWardrobe/LockHitbox/inspect/object2/Letter Hitbox/inspect/backarrow" to="Hallway3/OWardrobe/LockHitbox/inspect/object2/Letter Hitbox" method="go_back"]
+[connection signal="take" from="Hallway3/OWardrobe/LockHitbox/inspect/object2/Letter Hitbox/inspect/backarrow" to="Hallway3/OWardrobe/LockHitbox/inspect/object2" method="takeItem"]
+[connection signal="mouse_entered" from="Hallway3/Clock/Clock Hitbox" to="Hallway3/Clock/Clock Hitbox" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Hallway3/Clock/Clock Hitbox" to="Hallway3/Clock/Clock Hitbox" method="_on_mouse_exited"]
+[connection signal="go_back" from="Hallway3/Clock/Clock Hitbox/inspect/backarrow" to="Hallway3/Clock/Clock Hitbox" method="go_back"]

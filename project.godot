@@ -1,0 +1,25 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Winter Storm"
+run/main_scene="uid://co6fbljky1rnh"
+config/features=PackedStringArray("4.5", "Forward Plus")
+config/icon="res://icon.svg"
+
+[autoload]
+
+Inventory="*res://Scripts/Inventory.gd"
+Gameevent="*res://Scripts/gameevent.gd"
+
+[display]
+
+window/stretch/mode="viewport"

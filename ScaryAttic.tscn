@@ -1,0 +1,82 @@
+[gd_scene load_steps=14 format=3 uid="uid://cel7a1exvmrc4"]
+
+[ext_resource type="Texture2D" uid="uid://d3ahqb2kwb7il" path="res://Backgrounds/Attic.svg" id="1_rebj5"]
+[ext_resource type="Script" uid="uid://boqw17st4jcxk" path="res://scaryattic.gd" id="2_enll4"]
+[ext_resource type="AudioStream" uid="uid://bai8ukx01ospq" path="res://Audio/flourescent.mp3" id="3_e7vr8"]
+[ext_resource type="Texture2D" uid="uid://c7q0mcb0f2b05" path="res://Drawings/GrandfatherClock.svg" id="3_s5084"]
+[ext_resource type="AudioStream" uid="uid://cy8uo4pv5gmjk" path="res://Audio/bulbbreak.mp3" id="4_0r8yx"]
+[ext_resource type="Texture2D" uid="uid://c7pikvo82ssqr" path="res://Drawings/ClockFace.svg" id="5_el76p"]
+[ext_resource type="Texture2D" uid="uid://clq4vj2pq1jia" path="res://Drawings/Jumpscare/1.svg" id="7_j1moq"]
+[ext_resource type="Texture2D" uid="uid://v6w7c50js3i7" path="res://Drawings/Jumpscare/2.svg" id="8_yhd8n"]
+[ext_resource type="Script" uid="uid://crf4cm6sit4j1" path="res://jumpscare.gd" id="9_th8b8"]
+[ext_resource type="Script" uid="uid://c8o0ym6hbftu4" path="res://Scripts/LightChange.gd" id="10_yhd8n"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_03bnc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_j1moq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_yhd8n")
+}],
+"loop": true,
+"name": &"default",
+"speed": 7.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_ogywf"]
+offsets = PackedFloat32Array(0, 0.7375566)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_th8b8"]
+gradient = SubResource("Gradient_ogywf")
+fill = 1
+fill_from = Vector2(0.5186916, 0.47196263)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.25, 1)
+
+[node name="Attic" type="Sprite2D" parent="."]
+position = Vector2(1.0000305, -0.9999695)
+scale = Vector2(0.8211587, 0.8211587)
+texture = ExtResource("1_rebj5")
+script = ExtResource("2_enll4")
+
+[node name="flourescent" type="AudioStreamPlayer" parent="Attic"]
+stream = ExtResource("3_e7vr8")
+volume_db = 5.0
+
+[node name="bulbbreak" type="AudioStreamPlayer" parent="Attic"]
+stream = ExtResource("4_0r8yx")
+
+[node name="Clock" type="Sprite2D" parent="Attic"]
+z_index = 1
+position = Vector2(0, -147.353)
+scale = Vector2(0.45113552, 0.4511355)
+texture = ExtResource("3_s5084")
+
+[node name="ClockFace" type="Sprite2D" parent="Attic/Clock"]
+position = Vector2(-27.171185, -184.15968)
+scale = Vector2(0.19573228, 0.19573227)
+texture = ExtResource("5_el76p")
+
+[node name="Jumpscare" type="AnimatedSprite2D" parent="Attic"]
+visible = false
+z_index = 2
+position = Vector2(-177.79759, -108.38346)
+scale = Vector2(0.4248466, 0.4248466)
+sprite_frames = SubResource("SpriteFrames_03bnc")
+script = ExtResource("9_th8b8")
+
+[node name="PointLight2D" type="PointLight2D" parent="Attic"]
+z_index = 100
+position = Vector2(110.818985, -232.59819)
+scale = Vector2(34.37824, 27.371536)
+energy = 5.74
+texture = SubResource("GradientTexture2D_th8b8")
+script = ExtResource("10_yhd8n")
+
+[connection signal="play_scare" from="Attic" to="Attic/Jumpscare" method="play_scare"]

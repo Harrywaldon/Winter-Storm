@@ -1,0 +1,316 @@
+[gd_scene load_steps=42 format=3 uid="uid://cx7whmy87jebm"]
+
+[ext_resource type="Script" uid="uid://c15mqv7lfus7w" path="res://blizzard.gd" id="1_418du"]
+[ext_resource type="Texture2D" uid="uid://cx5aq7odrp1hu" path="res://Backgrounds/Parlor.svg" id="1_gmyeo"]
+[ext_resource type="Texture2D" uid="uid://d3k8rpukih72q" path="res://Drawings/Okey.svg" id="2_3354p"]
+[ext_resource type="Script" uid="uid://c287w4yrhnrhe" path="res://parlor.gd" id="2_kc0o2"]
+[ext_resource type="Script" uid="uid://b5fuvf1endyq5" path="res://Scripts/item.gd" id="3_kc0o2"]
+[ext_resource type="Script" uid="uid://0feooscov1pe" path="res://ParlorKey.gd" id="4_71epx"]
+[ext_resource type="Texture2D" uid="uid://ccrk516m43ny4" path="res://Drawings/OkeyBold.svg" id="4_dk5c4"]
+[ext_resource type="Texture2D" uid="uid://dm3u0aggupavj" path="res://Drawings/keypickup.svg" id="5_r2enc"]
+[ext_resource type="Script" uid="uid://66tcbfi5o7wk" path="res://backarrow.gd" id="6_ebcvk"]
+[ext_resource type="Script" uid="uid://ky7hsjask4cu" path="res://Scripts/ChangeScene.gd" id="10_3354p"]
+[ext_resource type="Texture2D" uid="uid://4neang8ophmk" path="res://Drawings/clock/clock1.svg" id="14_mw055"]
+[ext_resource type="Texture2D" uid="uid://42qlvum5wc3b" path="res://Drawings/clock/clock2.svg" id="15_4sn6d"]
+[ext_resource type="Texture2D" uid="uid://c1pu6lfexu6au" path="res://Drawings/clock/clock3.svg" id="16_71epx"]
+[ext_resource type="Texture2D" uid="uid://dc1iigm7jmu5l" path="res://Drawings/clock/clock4.svg" id="17_418du"]
+[ext_resource type="Texture2D" uid="uid://bvwrwgwce4ei7" path="res://Drawings/clock/clock5.svg" id="18_quhqp"]
+[ext_resource type="Texture2D" uid="uid://css6qjb0oumrs" path="res://Drawings/clock/clock6.svg" id="19_gsj7v"]
+[ext_resource type="Texture2D" uid="uid://cogncq8dpmxd0" path="res://Drawings/clock/clock7.svg" id="20_0dsin"]
+[ext_resource type="Script" uid="uid://dmw66vxa6ltii" path="res://ticking.gd" id="21_4sn6d"]
+[ext_resource type="AudioStream" uid="uid://clgasoysqbvqd" path="res://Audio/tick.mp3" id="22_71epx"]
+[ext_resource type="Script" uid="uid://dwxnfv4wi8m0n" path="res://parlor_door_to_greenhouse.gd" id="23_71epx"]
+[ext_resource type="Texture2D" uid="uid://dsfiuwdyv07qd" path="res://Drawings/ItemBackground.svg" id="24_0dsin"]
+[ext_resource type="Script" uid="uid://bt66rckqff5sq" path="res://togglelight.gd" id="24_quhqp"]
+[ext_resource type="Texture2D" uid="uid://bbu46bdmnoo0w" path="res://Drawings/More Clocks/inspect1oclock.svg" id="25_0dsin"]
+[ext_resource type="Script" uid="uid://c8o0ym6hbftu4" path="res://Scripts/LightChange.gd" id="25_gsj7v"]
+[ext_resource type="Texture2D" uid="uid://bifniiv3r2et2" path="res://Drawings/More Clocks/bold1oclock.svg" id="26_0dsin"]
+[ext_resource type="Script" uid="uid://bjaa7ofr2nsa" path="res://Scripts/flicker.gd" id="26_gsj7v"]
+[ext_resource type="AudioStream" uid="uid://cf5s8dv84apc2" path="res://Audio/homemade_sfx-light-switch-flip-272436.mp3" id="26_mtl1i"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_gmyeo"]
+radius = 12.284821
+height = 65.1579
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t20g5"]
+size = Vector2(355.58157, 196.72028)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_624d1"]
+size = Vector2(81.59204, 790.3467)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dk5c4"]
+size = Vector2(1048.5187, 54.800617)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_87l2j"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"fire",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 2.7,
+"texture": ExtResource("14_mw055")
+}, {
+"duration": 1.3,
+"texture": ExtResource("15_4sn6d")
+}, {
+"duration": 1.1,
+"texture": ExtResource("16_71epx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_418du")
+}, {
+"duration": 1.1,
+"texture": ExtResource("18_quhqp")
+}, {
+"duration": 1.3,
+"texture": ExtResource("19_gsj7v")
+}, {
+"duration": 2.7,
+"texture": ExtResource("20_0dsin")
+}, {
+"duration": 1.3,
+"texture": ExtResource("19_gsj7v")
+}, {
+"duration": 1.1,
+"texture": ExtResource("18_quhqp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_418du")
+}, {
+"duration": 1.1,
+"texture": ExtResource("16_71epx")
+}, {
+"duration": 1.3,
+"texture": ExtResource("15_4sn6d")
+}],
+"loop": true,
+"name": &"new_animation",
+"speed": 8.0
+}]
+
+[sub_resource type="LabelSettings" id="LabelSettings_xuqc1"]
+font_size = 60
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_spuaq"]
+size = Vector2(288.61652, 174.14418)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_we7ey"]
+size = Vector2(344.1999, 695.1488)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4sn6d"]
+size = Vector2(102, 178)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_87l2j"]
+polygon = PackedVector2Array(-6.796974, -0.420722, -6.796974, 8.83515, -6.796974, -7.9937086)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_xuqc1"]
+polygon = PackedVector2Array(192.41101, -57.236233, 192.41101, -32.880405, 191.1932, -6.088994)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0dsin"]
+size = Vector2(29, 43)
+
+[sub_resource type="Gradient" id="Gradient_jkb1d"]
+offsets = PackedFloat32Array(0, 0.05, 1)
+colors = PackedColorArray(0.93630564, 0.93630564, 0.93630564, 1, 1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_mtl1i"]
+gradient = SubResource("Gradient_jkb1d")
+fill = 1
+fill_from = Vector2(0.4871795, 0.50427353)
+fill_to = Vector2(0.50427353, 1)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_418du")
+volume = -40
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.25, 1)
+
+[node name="Parlor" type="Sprite2D" parent="."]
+position = Vector2(1.0000305, -0.9999695)
+scale = Vector2(0.8211587, 0.8211587)
+texture = ExtResource("1_gmyeo")
+script = ExtResource("2_kc0o2")
+AnimationName = "new_animation"
+
+[node name="Key" type="Sprite2D" parent="Parlor"]
+z_index = 10
+position = Vector2(-392.12885, 155.87726)
+scale = Vector2(0.036570176, 0.036570173)
+texture = ExtResource("2_3354p")
+script = ExtResource("4_71epx")
+
+[node name="KeyHitbox" type="Area2D" parent="Parlor/Key"]
+position = Vector2(887.2642, -2581.1301)
+scale = Vector2(16.558731, 16.558733)
+script = ExtResource("3_kc0o2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Parlor/Key/KeyHitbox"]
+position = Vector2(-57.60489, 155.87726)
+rotation = -1.1938052
+shape = SubResource("CapsuleShape2D_gmyeo")
+
+[node name="bold" type="Sprite2D" parent="Parlor/Key/KeyHitbox"]
+visible = false
+position = Vector2(-54.80065, 155.87727)
+scale = Vector2(0.05981592, 0.05981592)
+texture = ExtResource("4_dk5c4")
+
+[node name="inspect" type="Sprite2D" parent="Parlor/Key/KeyHitbox"]
+visible = false
+position = Vector2(-210.99834, -134.1585)
+scale = Vector2(2.5176876, 2.5339203)
+texture = ExtResource("5_r2enc")
+
+[node name="backarrow" type="Area2D" parent="Parlor/Key/KeyHitbox/inspect"]
+script = ExtResource("6_ebcvk")
+parent_path = "Parlor/Key/KeyHitbox"
+level = 1
+takeable = true
+item_name = "key"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Parlor/Key/KeyHitbox/inspect/backarrow"]
+position = Vector2(-314.18243, 233.25882)
+shape = SubResource("RectangleShape2D_t20g5")
+
+[node name="DoorToEntranceHall" type="Area2D" parent="Parlor"]
+script = ExtResource("10_3354p")
+target_room = "res://EntranceHall.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Parlor/DoorToEntranceHall"]
+position = Vector2(-523.04144, -1.8267237)
+shape = SubResource("RectangleShape2D_624d1")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Parlor/DoorToEntranceHall"]
+position = Vector2(40.79588, 368.38187)
+shape = SubResource("RectangleShape2D_dk5c4")
+
+[node name="Animation" type="AnimatedSprite2D" parent="Parlor"]
+position = Vector2(-71.849724, -48.711693)
+scale = Vector2(0.15038218, 0.15038215)
+sprite_frames = SubResource("SpriteFrames_87l2j")
+animation = &"new_animation"
+script = ExtResource("21_4sn6d")
+
+[node name="tickingnoise" type="AudioStreamPlayer" parent="Parlor/Animation"]
+stream = ExtResource("22_71epx")
+parameters/looping = false
+
+[node name="Clock Hitbox" type="Area2D" parent="Parlor/Animation"]
+script = ExtResource("3_kc0o2")
+
+[node name="inspect" type="Sprite2D" parent="Parlor/Animation/Clock Hitbox"]
+visible = false
+z_index = 1
+position = Vector2(487.0332, 310.28168)
+scale = Vector2(6.737805, 6.684077)
+texture = ExtResource("24_0dsin")
+
+[node name="object" type="Sprite2D" parent="Parlor/Animation/Clock Hitbox/inspect"]
+position = Vector2(117.042015, -40.73895)
+scale = Vector2(0.6764224, 0.67642224)
+texture = ExtResource("25_0dsin")
+
+[node name="Label" type="Label" parent="Parlor/Animation/Clock Hitbox/inspect/object"]
+anchors_preset = -1
+anchor_left = -0.192
+anchor_top = 0.164
+anchor_right = -0.192
+anchor_bottom = 0.164
+offset_left = -591.86096
+offset_top = -461.84384
+offset_right = -241.86093
+offset_bottom = -216.69826
+text = "It's 1 o'clock"
+label_settings = SubResource("LabelSettings_xuqc1")
+
+[node name="backarrow" type="Area2D" parent="Parlor/Animation/Clock Hitbox/inspect"]
+script = ExtResource("6_ebcvk")
+parent_path = "Parlor/Animation/Clock Hitbox"
+level = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Parlor/Animation/Clock Hitbox/inspect/backarrow"]
+position = Vector2(-374.47098, 259.9985)
+shape = SubResource("RectangleShape2D_spuaq")
+
+[node name="bold" type="Sprite2D" parent="Parlor/Animation/Clock Hitbox"]
+visible = false
+position = Vector2(-1.9073486e-05, -8.097984)
+scale = Vector2(0.9171506, 0.9793209)
+texture = ExtResource("26_0dsin")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Parlor/Animation/Clock Hitbox"]
+position = Vector2(-2.0980835e-05, -8.097984)
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_we7ey")
+
+[node name="DoorToGreenhouse" type="Area2D" parent="Parlor"]
+position = Vector2(-1.2178286, 1.2177542)
+scale = Vector2(1.2177914, 1.2177914)
+script = ExtResource("23_71epx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Parlor/DoorToGreenhouse"]
+position = Vector2(-211, 43)
+shape = SubResource("RectangleShape2D_4sn6d")
+
+[node name="Label" type="Label" parent="Parlor/DoorToGreenhouse"]
+visible = false
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Why is this boarded shut?"
+
+[node name="Area2D" type="Area2D" parent="Parlor"]
+position = Vector2(-1.21781, 1.2177542)
+scale = Vector2(1.2177914, 1.2177914)
+script = ExtResource("24_quhqp")
+
+[node name="LightOccluder2D2" type="LightOccluder2D" parent="Parlor/Area2D"]
+position = Vector2(144.99998, -28)
+scale = Vector2(2.206864, 2.3768694)
+occluder = SubResource("OccluderPolygon2D_87l2j")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Parlor/Area2D"]
+position = Vector2(1.0000458, -0.9999695)
+scale = Vector2(0.8211587, 0.8211587)
+occluder = SubResource("OccluderPolygon2D_xuqc1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Parlor/Area2D"]
+position = Vector2(145.49998, -26.5)
+shape = SubResource("RectangleShape2D_0dsin")
+
+[node name="PointLight2D" type="PointLight2D" parent="Parlor/Area2D"]
+visible = false
+position = Vector2(143.99998, -21.999992)
+scale = Vector2(11.562499, 9.985828)
+color = Color(1, 0.71455765, 0.4072413, 1)
+energy = 1.02
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_mtl1i")
+script = ExtResource("25_gsj7v")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Parlor/Area2D"]
+stream = ExtResource("26_mtl1i")
+
+[node name="PointLight2D2" type="PointLight2D" parent="Parlor"]
+position = Vector2(-158.31293, 3.6533294)
+scale = Vector2(15.409413, 13.308174)
+color = Color(1, 0.41237837, 0.16430348, 1)
+energy = 1.48
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_mtl1i")
+script = ExtResource("26_gsj7v")
+maxenergy = 1.5
+minenergy = 1.0
+
+[connection signal="texture_changed" from="Parlor" to="Parlor/Key" method="texture_change"]
+[connection signal="mouse_entered" from="Parlor/Key/KeyHitbox" to="Parlor/Key/KeyHitbox" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Parlor/Key/KeyHitbox" to="Parlor/Key/KeyHitbox" method="_on_mouse_exited"]
+[connection signal="go_back" from="Parlor/Key/KeyHitbox/inspect/backarrow" to="Parlor/Key/KeyHitbox" method="go_back"]
+[connection signal="take" from="Parlor/Key/KeyHitbox/inspect/backarrow" to="Parlor/Key" method="takeItem"]
+[connection signal="mouse_entered" from="Parlor/DoorToEntranceHall" to="Parlor/DoorToEntranceHall" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Parlor/DoorToEntranceHall" to="Parlor/DoorToEntranceHall" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="Parlor/Animation/Clock Hitbox" to="Parlor/Animation/Clock Hitbox" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Parlor/Animation/Clock Hitbox" to="Parlor/Animation/Clock Hitbox" method="_on_mouse_exited"]
+[connection signal="go_back" from="Parlor/Animation/Clock Hitbox/inspect/backarrow" to="Parlor/Animation/Clock Hitbox" method="go_back"]

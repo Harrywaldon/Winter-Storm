@@ -1,0 +1,146 @@
+[gd_scene load_steps=22 format=3 uid="uid://cdcm7rvm0g3fr"]
+
+[ext_resource type="Texture2D" uid="uid://dsv4krfyyy6ck" path="res://Backgrounds/Closet.svg" id="1_6dcm1"]
+[ext_resource type="Script" uid="uid://c15mqv7lfus7w" path="res://blizzard.gd" id="1_obgmu"]
+[ext_resource type="Script" uid="uid://b6apsg3cdnkb3" path="res://Scripts/background.gd" id="2_u0irk"]
+[ext_resource type="Texture2D" uid="uid://cap6w4458dbbi" path="res://Drawings/OFuseBox.svg" id="3_avt4e"]
+[ext_resource type="Script" uid="uid://b5fuvf1endyq5" path="res://Scripts/item.gd" id="4_7mtm3"]
+[ext_resource type="Texture2D" uid="uid://vpgwxv6b1hs5" path="res://Drawings/BoldFuseBox.svg" id="5_qht5x"]
+[ext_resource type="Texture2D" uid="uid://cw2vsi8dhx740" path="res://Drawings/InspectFuseBox.svg" id="6_3gapy"]
+[ext_resource type="Script" uid="uid://dfxvgek0nvguo" path="res://playnoise.gd" id="7_7mtm3"]
+[ext_resource type="Script" uid="uid://betvf83okhnka" path="res://switches.gd" id="8_6dcm1"]
+[ext_resource type="Texture2D" uid="uid://c34tclms4fmqy" path="res://Drawings/SwitchRight.svg" id="8_soa7v"]
+[ext_resource type="Script" uid="uid://66tcbfi5o7wk" path="res://backarrow.gd" id="9_q8pgx"]
+[ext_resource type="Script" uid="uid://ky7hsjask4cu" path="res://Scripts/ChangeScene.gd" id="10_0gfe7"]
+[ext_resource type="AudioStream" uid="uid://cf5s8dv84apc2" path="res://Audio/homemade_sfx-light-switch-flip-272436.mp3" id="10_u0irk"]
+[ext_resource type="AudioStream" uid="uid://dbxigjqnuxvsu" path="res://Audio/MetalCreak.mp3" id="11_7mtm3"]
+[ext_resource type="AudioStream" uid="uid://ckfgb2xtbtpf2" path="res://Audio/freesound_community-wood-door-squeak-81947.mp3" id="14_qht5x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vt135"]
+size = Vector2(23.129515, 46.39602)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vlrqu"]
+size = Vector2(270.31595, 137.01811)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6dcm1"]
+size = Vector2(148.02846, 68.50898)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u0irk"]
+size = Vector2(152.92195, 64.83889)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_avt4e"]
+size = Vector2(146.80505, 67.28581)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x7h34"]
+size = Vector2(579.0598, 59.671783)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_obgmu")
+volume = -40
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.25, 1)
+
+[node name="EntranceHall" type="Sprite2D" parent="."]
+position = Vector2(1.0000305, -0.9999695)
+scale = Vector2(0.8211587, 0.8211587)
+texture = ExtResource("1_6dcm1")
+script = ExtResource("2_u0irk")
+
+[node name="FuseBox" type="Sprite2D" parent="EntranceHall"]
+position = Vector2(-108.38347, -90.11661)
+scale = Vector2(0.39829373, 0.3982937)
+texture = ExtResource("3_avt4e")
+
+[node name="Fuse Hitbox" type="Area2D" parent="EntranceHall/FuseBox"]
+position = Vector2(887.2642, -2581.1301)
+scale = Vector2(16.558731, 16.558733)
+script = ExtResource("4_7mtm3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EntranceHall/FuseBox/Fuse Hitbox"]
+position = Vector2(-53.14556, 155.20619)
+shape = SubResource("RectangleShape2D_vt135")
+
+[node name="bold" type="Sprite2D" parent="EntranceHall/FuseBox/Fuse Hitbox"]
+visible = false
+position = Vector2(-54.80065, 155.87727)
+scale = Vector2(0.05981592, 0.05981592)
+texture = ExtResource("5_qht5x")
+
+[node name="inspect" type="Sprite2D" parent="EntranceHall/FuseBox/Fuse Hitbox"]
+visible = false
+position = Vector2(-37.73693, 169.26639)
+scale = Vector2(0.15093243, 0.15093243)
+texture = ExtResource("6_3gapy")
+script = ExtResource("7_7mtm3")
+
+[node name="backarrow" type="Area2D" parent="EntranceHall/FuseBox/Fuse Hitbox/inspect"]
+position = Vector2(1.2233754, 0)
+script = ExtResource("9_q8pgx")
+parent_path = "EntranceHall/FuseBox/Fuse Hitbox"
+level = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EntranceHall/FuseBox/Fuse Hitbox/inspect/backarrow"]
+position = Vector2(-369.87274, 294.20718)
+scale = Vector2(1, 1.0000002)
+shape = SubResource("RectangleShape2D_vlrqu")
+
+[node name="switches" type="Area2D" parent="EntranceHall/FuseBox/Fuse Hitbox/inspect"]
+script = ExtResource("8_6dcm1")
+
+[node name="atticswitch" type="Sprite2D" parent="EntranceHall/FuseBox/Fuse Hitbox/inspect/switches"]
+position = Vector2(116.44406, -185.35605)
+scale = Vector2(0.12946214, 0.12946215)
+texture = ExtResource("8_soa7v")
+
+[node name="garageswitch" type="Sprite2D" parent="EntranceHall/FuseBox/Fuse Hitbox/inspect/switches"]
+position = Vector2(113.99731, 26.28786)
+scale = Vector2(0.13, 0.13)
+texture = ExtResource("8_soa7v")
+
+[node name="mysteryswitch" type="Sprite2D" parent="EntranceHall/FuseBox/Fuse Hitbox/inspect/switches"]
+position = Vector2(113.9973, 240.37857)
+scale = Vector2(0.13, 0.13)
+texture = ExtResource("8_soa7v")
+
+[node name="attichitbox" type="CollisionShape2D" parent="EntranceHall/FuseBox/Fuse Hitbox/inspect/switches"]
+position = Vector2(114.60898, -186.5795)
+scale = Vector2(1, 1.0000002)
+shape = SubResource("RectangleShape2D_6dcm1")
+
+[node name="garagehitbox" type="CollisionShape2D" parent="EntranceHall/FuseBox/Fuse Hitbox/inspect/switches"]
+position = Vector2(114.608986, 28.12293)
+scale = Vector2(1, 1.0000002)
+shape = SubResource("RectangleShape2D_u0irk")
+
+[node name="mysteryhitbox" type="CollisionShape2D" parent="EntranceHall/FuseBox/Fuse Hitbox/inspect/switches"]
+position = Vector2(111.550545, 242.21376)
+scale = Vector2(1, 1.0000002)
+shape = SubResource("RectangleShape2D_avt4e")
+
+[node name="switchsound" type="AudioStreamPlayer" parent="EntranceHall/FuseBox/Fuse Hitbox/inspect/switches"]
+stream = ExtResource("10_u0irk")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="EntranceHall/FuseBox/Fuse Hitbox/inspect"]
+stream = ExtResource("11_7mtm3")
+
+[node name="DoorToVestibule" type="Area2D" parent="EntranceHall"]
+script = ExtResource("10_0gfe7")
+target_room = "res://Vestibule.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EntranceHall/DoorToVestibule"]
+position = Vector2(-15.831326, 362.9018)
+shape = SubResource("RectangleShape2D_x7h34")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("14_qht5x")
+
+[connection signal="visibility_changed" from="." to="." method="playaudio"]
+[connection signal="mouse_entered" from="EntranceHall/FuseBox/Fuse Hitbox" to="EntranceHall/FuseBox/Fuse Hitbox" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="EntranceHall/FuseBox/Fuse Hitbox" to="EntranceHall/FuseBox/Fuse Hitbox" method="_on_mouse_exited"]
+[connection signal="visibility_changed" from="EntranceHall/FuseBox/Fuse Hitbox/inspect" to="EntranceHall/FuseBox/Fuse Hitbox/inspect" method="playaudio"]
+[connection signal="go_back" from="EntranceHall/FuseBox/Fuse Hitbox/inspect/backarrow" to="EntranceHall/FuseBox/Fuse Hitbox" method="go_back"]
+[connection signal="mouse_entered" from="EntranceHall/FuseBox/Fuse Hitbox/inspect/switches" to="EntranceHall/FuseBox/Fuse Hitbox/inspect/switches" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="EntranceHall/FuseBox/Fuse Hitbox/inspect/switches" to="EntranceHall/FuseBox/Fuse Hitbox/inspect/switches" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="EntranceHall/DoorToVestibule" to="EntranceHall/DoorToVestibule" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="EntranceHall/DoorToVestibule" to="EntranceHall/DoorToVestibule" method="_on_mouse_exited"]

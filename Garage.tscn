@@ -1,0 +1,190 @@
+[gd_scene load_steps=30 format=3 uid="uid://cs7l5kgmo0074"]
+
+[ext_resource type="Texture2D" uid="uid://cdhp785wbauxn" path="res://Backgrounds/Garage.svg" id="1_brn5x"]
+[ext_resource type="Script" uid="uid://c15mqv7lfus7w" path="res://blizzard.gd" id="1_v3nma"]
+[ext_resource type="Script" uid="uid://bvmcacmkb7cga" path="res://garage.gd" id="3_0wi8p"]
+[ext_resource type="Texture2D" uid="uid://bqoaxclcxjcxt" path="res://Drawings/Hammer.svg" id="3_vukfx"]
+[ext_resource type="Script" uid="uid://ky7hsjask4cu" path="res://Scripts/ChangeScene.gd" id="4_7v442"]
+[ext_resource type="Script" uid="uid://b5fuvf1endyq5" path="res://Scripts/item.gd" id="4_qtwhy"]
+[ext_resource type="Script" uid="uid://pdq2fvs736dh" path="res://Scripts/hammer.gd" id="4_vukfx"]
+[ext_resource type="Texture2D" uid="uid://bdcyohj706fny" path="res://Drawings/BoldHammer.svg" id="5_2w5t1"]
+[ext_resource type="Texture2D" uid="uid://b7ptli5fdpo40" path="res://Drawings/pickup.svg" id="6_uk7xp"]
+[ext_resource type="Script" uid="uid://66tcbfi5o7wk" path="res://backarrow.gd" id="8_0wi8p"]
+[ext_resource type="Texture2D" uid="uid://bnjmt62o6pj4e" path="res://Drawings/GarageSwitchOff.svg" id="12_j1a1i"]
+[ext_resource type="Script" uid="uid://dm56ohlf38ccl" path="res://switch_hitbox.gd" id="13_uir8x"]
+[ext_resource type="Texture2D" uid="uid://crsbfdn6yx07p" path="res://Drawings/BoldGarageSwitchOff.svg" id="14_7v442"]
+[ext_resource type="Script" uid="uid://bkeo0pmrbvhia" path="res://switchlabel.gd" id="15_6x1ih"]
+[ext_resource type="Script" uid="uid://c8o0ym6hbftu4" path="res://Scripts/LightChange.gd" id="15_7v442"]
+[ext_resource type="Texture2D" uid="uid://ha6ym326r60x" path="res://Drawings/Snow/Snowy.svg" id="16_g05va"]
+[ext_resource type="Texture2D" uid="uid://cog87v2g75v74" path="res://Drawings/Snow/Snowy2.svg" id="17_h0tta"]
+[ext_resource type="Texture2D" uid="uid://cvidtj8b4cjuh" path="res://Drawings/Snow/Snowy3.svg" id="18_7dw05"]
+[ext_resource type="Texture2D" uid="uid://cxwl7e41bwy2x" path="res://Drawings/Snow/Snowy4.svg" id="19_lruho"]
+[ext_resource type="Script" uid="uid://cupol2mfo3lxp" path="res://animation.gd" id="20_ebkkq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cmfo0"]
+size = Vector2(49.83559, 274.29642)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_j1a1i"]
+size = Vector2(77.85623, 52.304848)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6x1ih"]
+size = Vector2(355.80557, 167.35397)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vukfx"]
+size = Vector2(807.09314, 57.17047)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uir8x"]
+size = Vector2(941.00604, 533.0356)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7v442"]
+font_size = 200
+
+[sub_resource type="Gradient" id="Gradient_4obuw"]
+offsets = PackedFloat32Array(0, 0.7375566)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_uir8x"]
+gradient = SubResource("Gradient_4obuw")
+fill = 1
+fill_from = Vector2(0.5186916, 0.47196263)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_d61vy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("16_g05va")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_h0tta")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_7dw05")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_lruho")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_v3nma")
+volume = -20
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.25, 1)
+
+[node name="Garage" type="Sprite2D" parent="."]
+position = Vector2(2, 2)
+scale = Vector2(0.82270557, 0.8221033)
+texture = ExtResource("1_brn5x")
+script = ExtResource("3_0wi8p")
+
+[node name="DoorToGreenhouse" type="Area2D" parent="Garage"]
+script = ExtResource("4_7v442")
+target_room = "res://Greenhouse.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Garage/DoorToGreenhouse"]
+position = Vector2(519.62695, 176.07278)
+shape = SubResource("RectangleShape2D_cmfo0")
+
+[node name="Hammer" type="Sprite2D" parent="Garage"]
+position = Vector2(-115.47267, -155.69821)
+scale = Vector2(0.0603911, 0.060391095)
+texture = ExtResource("3_vukfx")
+script = ExtResource("4_vukfx")
+
+[node name="Hammer Hitbox" type="Area2D" parent="Garage/Hammer"]
+position = Vector2(887.2642, -2581.1301)
+scale = Vector2(16.558731, 16.558733)
+script = ExtResource("4_qtwhy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Garage/Hammer/Hammer Hitbox"]
+position = Vector2(-51.151825, 154.66089)
+shape = SubResource("RectangleShape2D_j1a1i")
+
+[node name="bold" type="Sprite2D" parent="Garage/Hammer/Hammer Hitbox"]
+visible = false
+position = Vector2(-54.80065, 155.87727)
+scale = Vector2(0.05981592, 0.05981592)
+texture = ExtResource("5_2w5t1")
+
+[node name="inspect" type="Sprite2D" parent="Garage/Hammer/Hammer Hitbox"]
+visible = false
+z_index = 2
+position = Vector2(60.674313, 310.3591)
+texture = ExtResource("6_uk7xp")
+
+[node name="object" type="Sprite2D" parent="Garage/Hammer/Hammer Hitbox/inspect"]
+position = Vector2(10.93951, -104.60974)
+scale = Vector2(0.76656455, 0.7665645)
+texture = ExtResource("3_vukfx")
+
+[node name="backarrow" type="Area2D" parent="Garage/Hammer/Hammer Hitbox/inspect"]
+script = ExtResource("8_0wi8p")
+parent_path = "Garage/Hammer/Hammer Hitbox"
+level = 1
+takeable = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Garage/Hammer/Hammer Hitbox/inspect/backarrow"]
+position = Vector2(-304.31503, 246.67354)
+shape = SubResource("RectangleShape2D_6x1ih")
+
+[node name="DoorToHallway3" type="Area2D" parent="Garage"]
+script = ExtResource("4_7v442")
+target_room = "res://Hallway3.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Garage/DoorToHallway3"]
+position = Vector2(26.741041, 369.17505)
+shape = SubResource("RectangleShape2D_vukfx")
+
+[node name="Switch" type="Sprite2D" parent="Garage"]
+z_index = 1
+position = Vector2(373.159, 23.11145)
+scale = Vector2(0.06846028, 0.06846028)
+texture = ExtResource("12_j1a1i")
+
+[node name="SwitchHitbox" type="Area2D" parent="Garage/Switch"]
+script = ExtResource("13_uir8x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Garage/Switch/SwitchHitbox"]
+position = Vector2(0.00024414063, 17.767853)
+scale = Vector2(1.0000004, 1)
+shape = SubResource("RectangleShape2D_uir8x")
+
+[node name="bold" type="Sprite2D" parent="Garage/Switch/SwitchHitbox"]
+visible = false
+position = Vector2(0.0005418349, -17.767853)
+texture = ExtResource("14_7v442")
+
+[node name="Label" type="Label" parent="Garage/Switch/SwitchHitbox"]
+visible = false
+offset_left = -3124.8523
+offset_top = -1901.1602
+offset_right = 40.0
+offset_bottom = -994.99976
+label_settings = SubResource("LabelSettings_7v442")
+script = ExtResource("15_6x1ih")
+
+[node name="PointLight2D" type="PointLight2D" parent="Garage"]
+z_index = 100
+position = Vector2(-506.86423, -66.901566)
+scale = Vector2(15.869959, 7.0345664)
+energy = 0.44
+texture = SubResource("GradientTexture2D_uir8x")
+script = ExtResource("15_7v442")
+
+[node name="Snow" type="AnimatedSprite2D" parent="Garage"]
+z_index = -1
+position = Vector2(-416.6573, -109.55518)
+scale = Vector2(0.25714144, 0.1411434)
+sprite_frames = SubResource("SpriteFrames_d61vy")
+script = ExtResource("20_ebkkq")
+
+[connection signal="mouse_entered" from="Garage/Hammer/Hammer Hitbox" to="Garage/Hammer/Hammer Hitbox" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Garage/Hammer/Hammer Hitbox" to="Garage/Hammer/Hammer Hitbox" method="_on_mouse_exited"]
+[connection signal="go_back" from="Garage/Hammer/Hammer Hitbox/inspect/backarrow" to="Garage/Hammer/Hammer Hitbox" method="go_back"]
+[connection signal="take" from="Garage/Hammer/Hammer Hitbox/inspect/backarrow" to="Garage/Hammer" method="takeItem"]
+[connection signal="mouse_entered" from="Garage/Switch/SwitchHitbox" to="Garage/Switch/SwitchHitbox" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Garage/Switch/SwitchHitbox" to="Garage/Switch/SwitchHitbox" method="_on_mouse_exited"]

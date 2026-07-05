@@ -1,0 +1,109 @@
+[gd_scene load_steps=17 format=3 uid="uid://w63xel4nybbr"]
+
+[ext_resource type="Texture2D" uid="uid://vyfw0m1csogq" path="res://Backgrounds/Hallway2.svg" id="1_6j75p"]
+[ext_resource type="Script" uid="uid://ky7hsjask4cu" path="res://Scripts/ChangeScene.gd" id="2_ly81c"]
+[ext_resource type="Script" uid="uid://ko3dwaiq7qmv" path="res://door_to_living_room.gd" id="2_yl25i"]
+[ext_resource type="AudioStream" uid="uid://cgnayw2ijgwoo" path="res://Audio/locking-the-door-45443.mp3" id="3_2x33e"]
+[ext_resource type="Texture2D" uid="uid://butxeggejj6ss" path="res://Drawings/OHalfLetter.svg" id="3_jcwnt"]
+[ext_resource type="Texture2D" uid="uid://blpw0k7btkkpp" path="res://Drawings/OHalfLetterBold.svg" id="5_jcwnt"]
+[ext_resource type="Script" uid="uid://b5fuvf1endyq5" path="res://Scripts/item.gd" id="5_njrl2"]
+[ext_resource type="Texture2D" uid="uid://cawli6modi4el" path="res://Drawings/Grandad's letter1.svg" id="7_yl25i"]
+[ext_resource type="Script" uid="uid://66tcbfi5o7wk" path="res://backarrow.gd" id="8_q3q52"]
+[ext_resource type="Script" uid="uid://hq61cun2ga1b" path="res://text_popup.gd" id="10_q3q52"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrbqn"]
+size = Vector2(98.58875, 194.38242)
+
+[sub_resource type="SystemFont" id="SystemFont_ebstd"]
+font_italic = true
+
+[sub_resource type="LabelSettings" id="LabelSettings_ey3lv"]
+font = SubResource("SystemFont_ebstd")
+font_size = 18
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q3q52"]
+size = Vector2(68.168335, 14.264597)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ebstd"]
+size = Vector2(355.54254, 195.12396)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2x33e"]
+size = Vector2(78.05837, 572.68036)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.25, 1)
+
+[node name="Hallway2" type="Sprite2D" parent="."]
+position = Vector2(2, 3)
+scale = Vector2(0.82270557, 0.8221033)
+texture = ExtResource("1_6j75p")
+
+[node name="DoorToLivingRoom" type="Area2D" parent="Hallway2"]
+script = ExtResource("2_yl25i")
+target_room = "res://LivingRoom.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hallway2/DoorToLivingRoom"]
+position = Vector2(-106.42295, -106.92235)
+shape = SubResource("RectangleShape2D_xrbqn")
+
+[node name="LockingTheDoor45443" type="AudioStreamPlayer" parent="Hallway2/DoorToLivingRoom"]
+stream = ExtResource("3_2x33e")
+
+[node name="Label" type="Label" parent="Hallway2/DoorToLivingRoom"]
+visible = false
+offset_left = -138.56718
+offset_top = 37.708157
+offset_right = -66.567184
+offset_bottom = 63.708157
+text = "Locked.."
+label_settings = SubResource("LabelSettings_ey3lv")
+script = ExtResource("10_q3q52")
+
+[node name="DonLetter" type="Sprite2D" parent="Hallway2"]
+position = Vector2(-105.74864, 7.298353)
+scale = Vector2(0.040919416, 0.04091941)
+texture = ExtResource("3_jcwnt")
+
+[node name="Letter Hitbox" type="Area2D" parent="Hallway2/DonLetter"]
+position = Vector2(887.2642, -2581.1301)
+scale = Vector2(16.558731, 16.558733)
+script = ExtResource("5_njrl2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hallway2/DonLetter/Letter Hitbox"]
+position = Vector2(-55.376762, 139.76888)
+shape = SubResource("RectangleShape2D_q3q52")
+
+[node name="bold" type="Sprite2D" parent="Hallway2/DonLetter/Letter Hitbox"]
+visible = false
+position = Vector2(-55.376766, 155.87726)
+scale = Vector2(0.06130407, 0.06130407)
+texture = ExtResource("5_jcwnt")
+
+[node name="inspect" type="Sprite2D" parent="Hallway2/DonLetter/Letter Hitbox"]
+visible = false
+texture = ExtResource("7_yl25i")
+
+[node name="backarrow" type="Area2D" parent="Hallway2/DonLetter/Letter Hitbox/inspect"]
+script = ExtResource("8_q3q52")
+parent_path = "Hallway2/DonLetter/Letter Hitbox"
+level = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hallway2/DonLetter/Letter Hitbox/inspect/backarrow"]
+position = Vector2(-334.77243, 279.68613)
+shape = SubResource("RectangleShape2D_ebstd")
+
+[node name="DoorToHallway" type="Area2D" parent="Hallway2"]
+script = ExtResource("2_ly81c")
+target_room = "res://Hallway.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hallway2/DoorToHallway"]
+position = Vector2(525.0967, 109.96332)
+shape = SubResource("RectangleShape2D_2x33e")
+
+[connection signal="lock_clicked" from="Hallway2/DoorToLivingRoom" to="Hallway2/DoorToLivingRoom/Label" method="popup"]
+[connection signal="gui_input" from="Hallway2/DoorToLivingRoom/Label" to="Hallway2/DoorToLivingRoom/Label" method="_gui_input"]
+[connection signal="mouse_entered" from="Hallway2/DonLetter/Letter Hitbox" to="Hallway2/DonLetter/Letter Hitbox" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Hallway2/DonLetter/Letter Hitbox" to="Hallway2/DonLetter/Letter Hitbox" method="_on_mouse_exited"]
+[connection signal="go_back" from="Hallway2/DonLetter/Letter Hitbox/inspect/backarrow" to="Hallway2/DonLetter/Letter Hitbox" method="go_back"]

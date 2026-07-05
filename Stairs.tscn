@@ -1,0 +1,127 @@
+[gd_scene load_steps=21 format=3 uid="uid://bxdgr721vg2h6"]
+
+[ext_resource type="Script" uid="uid://c15mqv7lfus7w" path="res://blizzard.gd" id="1_f4uim"]
+[ext_resource type="Texture2D" uid="uid://d3856yvioj6sx" path="res://Backgrounds/Stairs.svg" id="1_vismb"]
+[ext_resource type="Script" uid="uid://b6apsg3cdnkb3" path="res://Scripts/background.gd" id="2_px388"]
+[ext_resource type="Texture2D" uid="uid://dbv6p3l56b7gk" path="res://Drawings/black.svg" id="4_6brk7"]
+[ext_resource type="Texture2D" uid="uid://bxhymir82oem6" path="res://Drawings/RatHole.svg" id="4_pgiwe"]
+[ext_resource type="Script" uid="uid://cy2ob5cmr5qcy" path="res://rat.gd" id="5_6brk7"]
+[ext_resource type="Texture2D" uid="uid://cbynapp6bwwqc" path="res://Drawings/Rat.svg" id="6_70oee"]
+[ext_resource type="Texture2D" uid="uid://cr5y3xyhxol6s" path="res://Drawings/TextBubble.svg" id="8_70oee"]
+[ext_resource type="Script" uid="uid://b5fuvf1endyq5" path="res://Scripts/item.gd" id="9_qpjjn"]
+[ext_resource type="Texture2D" uid="uid://cvxokk3q8ftqf" path="res://Drawings/Arrow.svg" id="9_s7sml"]
+[ext_resource type="Script" uid="uid://bbn2djhyywo81" path="res://ratarrow.gd" id="10_3465e"]
+[ext_resource type="Script" uid="uid://dctj6g58fevy7" path="res://door_to_attic.gd" id="13_x4o4w"]
+[ext_resource type="Script" uid="uid://66tcbfi5o7wk" path="res://backarrow.gd" id="14_falyw"]
+[ext_resource type="Script" uid="uid://ky7hsjask4cu" path="res://Scripts/ChangeScene.gd" id="15_amdy4"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_so8f7"]
+size = Vector2(34.098164, 49.929443)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_x4o4w"]
+size = Vector2(972.42676, 459.44928)
+
+[sub_resource type="LabelSettings" id="LabelSettings_f4uim"]
+font_size = 40
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nnhyr"]
+size = Vector2(1115.4971, 115.08131)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3l3xy"]
+size = Vector2(256.95407, 702.66565)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pgiwe"]
+size = Vector2(97.423325, 207.02457)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_f4uim")
+volume = -40
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.25, 1)
+
+[node name="Stairs" type="Sprite2D" parent="."]
+position = Vector2(1.0000305, -0.9999695)
+scale = Vector2(0.8211587, 0.8211587)
+texture = ExtResource("1_vismb")
+script = ExtResource("2_px388")
+
+[node name="RatHole" type="Area2D" parent="Stairs"]
+script = ExtResource("9_qpjjn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stairs/RatHole"]
+position = Vector2(258.17175, 259.9984)
+shape = SubResource("RectangleShape2D_so8f7")
+
+[node name="inspect" type="Sprite2D" parent="Stairs/RatHole"]
+visible = false
+texture = ExtResource("4_6brk7")
+script = ExtResource("5_6brk7")
+
+[node name="rathole" type="Sprite2D" parent="Stairs/RatHole/inspect"]
+position = Vector2(-2.3865356, 0)
+scale = Vector2(1.0042503, 1)
+texture = ExtResource("4_pgiwe")
+
+[node name="rat" type="Sprite2D" parent="Stairs/RatHole/inspect/rathole"]
+show_behind_parent = true
+position = Vector2(-490.77002, 163.184)
+scale = Vector2(0.65117663, 0.9879034)
+texture = ExtResource("6_70oee")
+
+[node name="arrow" type="Sprite2D" parent="Stairs/RatHole/inspect/rathole"]
+visible = false
+position = Vector2(-408.20703, 288.61655)
+scale = Vector2(0.27300617, 0.27300617)
+texture = ExtResource("9_s7sml")
+script = ExtResource("10_3465e")
+
+[node name="backarrow" type="Area2D" parent="Stairs/RatHole/inspect/rathole/arrow"]
+script = ExtResource("14_falyw")
+parent_path = "Stairs/RatHole"
+level = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stairs/RatHole/inspect/rathole/arrow/backarrow"]
+position = Vector2(9.825317, 51.297607)
+shape = SubResource("RectangleShape2D_x4o4w")
+
+[node name="textbubble" type="Sprite2D" parent="Stairs/RatHole/inspect"]
+visible = false
+position = Vector2(158.31284, 18.266834)
+scale = Vector2(0.7852761, 0.7852761)
+texture = ExtResource("8_70oee")
+
+[node name="Label" type="Label" parent="Stairs/RatHole/inspect/textbubble"]
+offset_left = -173.6875
+offset_top = -181.44139
+offset_right = 269.8359
+offset_bottom = 29.464844
+label_settings = SubResource("LabelSettings_f4uim")
+autowrap_mode = 2
+
+[node name="bold" type="Sprite2D" parent="Stairs/RatHole"]
+
+[node name="DoorToVestibule" type="Area2D" parent="Stairs"]
+script = ExtResource("15_amdy4")
+target_room = "res://Vestibule.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stairs/DoorToVestibule"]
+position = Vector2(-8.524577, 341.8949)
+shape = SubResource("RectangleShape2D_nnhyr")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Stairs/DoorToVestibule"]
+position = Vector2(-432.92508, -38.360447)
+shape = SubResource("RectangleShape2D_3l3xy")
+
+[node name="DoorToAttic" type="Area2D" parent="Stairs"]
+script = ExtResource("13_x4o4w")
+target_room = "res://Attic.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Stairs/DoorToAttic"]
+position = Vector2(103.51225, -293.48782)
+shape = SubResource("RectangleShape2D_pgiwe")
+
+[connection signal="finished" from="Stairs/RatHole/inspect" to="Stairs/RatHole/inspect/rathole/arrow" method="make_visible"]
+[connection signal="visibility_changed" from="Stairs/RatHole/inspect" to="Stairs/RatHole/inspect" method="visible"]
+[connection signal="go_back" from="Stairs/RatHole/inspect/rathole/arrow/backarrow" to="Stairs/RatHole" method="go_back"]

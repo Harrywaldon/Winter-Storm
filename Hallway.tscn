@@ -1,0 +1,70 @@
+[gd_scene load_steps=10 format=3 uid="uid://rxa17xwhjx"]
+
+[ext_resource type="Texture2D" uid="uid://bga6sr34bogii" path="res://Backgrounds/Hallway.svg" id="1_lc7f0"]
+[ext_resource type="AudioStream" uid="uid://bausof5uy7pc2" path="res://Audio/fire-crackling-sounds-427410.mp3" id="1_yo710"]
+[ext_resource type="Texture2D" uid="uid://dpwn2nxl6cv5b" path="res://Drawings/Painting2.svg" id="3_mmbvc"]
+[ext_resource type="Script" uid="uid://bjaa7ofr2nsa" path="res://Scripts/flicker.gd" id="4_rxwxc"]
+[ext_resource type="Script" uid="uid://ky7hsjask4cu" path="res://Scripts/ChangeScene.gd" id="5_d2gxj"]
+
+[sub_resource type="Gradient" id="Gradient_vwdip"]
+offsets = PackedFloat32Array(0, 0.7375566)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_d2gxj"]
+gradient = SubResource("Gradient_vwdip")
+fill = 1
+fill_from = Vector2(0.5186916, 0.47196263)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_eparc"]
+size = Vector2(124.214745, 305.46643)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d2gxj"]
+size = Vector2(1015.63806, 92.15373)
+
+[node name="Node2D" type="Node2D"]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("1_yo710")
+volume_db = -12.0
+autoplay = true
+parameters/looping = true
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.25, 1)
+
+[node name="Hallway" type="Sprite2D" parent="."]
+position = Vector2(4.7683716e-07, 2.3841858e-07)
+scale = Vector2(0.8211587, 0.8211587)
+texture = ExtResource("1_lc7f0")
+
+[node name="Painting2" type="Sprite2D" parent="Hallway"]
+position = Vector2(-104.73006, -161.96625)
+scale = Vector2(0.16257663, 0.16257662)
+texture = ExtResource("3_mmbvc")
+
+[node name="PointLight2D" type="PointLight2D" parent="Hallway"]
+z_index = 100
+position = Vector2(-1133.7639, 623.50916)
+scale = Vector2(100, 69.2)
+color = Color(0.7774382, 0.16494885, 4.813075e-07, 1)
+energy = 0.25
+texture = SubResource("GradientTexture2D_d2gxj")
+script = ExtResource("4_rxwxc")
+maxenergy = 0.25
+minenergy = 0.75
+
+[node name="DoorToHallway2" type="Area2D" parent="Hallway"]
+script = ExtResource("5_d2gxj")
+target_room = "res://Hallway2.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hallway/DoorToHallway2"]
+position = Vector2(-58.454002, -115.18091)
+shape = SubResource("RectangleShape2D_eparc")
+
+[node name="DoorToFireplace" type="Area2D" parent="Hallway"]
+script = ExtResource("5_d2gxj")
+target_room = "res://Fireplace1.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hallway/DoorToFireplace"]
+position = Vector2(-60.8896, 350.5248)
+shape = SubResource("RectangleShape2D_d2gxj")

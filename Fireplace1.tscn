@@ -1,0 +1,630 @@
+[gd_scene load_steps=54 format=3 uid="uid://dhw3te31byuqi"]
+
+[ext_resource type="Texture2D" uid="uid://dojqdv6ebtk8q" path="res://Backgrounds/Fireplace1.svg" id="1_0d3yk"]
+[ext_resource type="Script" uid="uid://c15mqv7lfus7w" path="res://blizzard.gd" id="1_607tc"]
+[ext_resource type="Script" uid="uid://b6apsg3cdnkb3" path="res://Scripts/background.gd" id="2_bmleu"]
+[ext_resource type="Texture2D" uid="uid://r4iw175f8nl4" path="res://Drawings/Fire/Fire.svg" id="2_dsq0b"]
+[ext_resource type="Texture2D" uid="uid://d328uy4l8su21" path="res://Drawings/Fire/Fire2.svg" id="4_bbhxh"]
+[ext_resource type="Texture2D" uid="uid://xxqt6s70s0yf" path="res://Drawings/Fire/Fire3.svg" id="5_5e8n4"]
+[ext_resource type="Script" uid="uid://bjaa7ofr2nsa" path="res://Scripts/flicker.gd" id="6_bbhxh"]
+[ext_resource type="Texture2D" uid="uid://o3u04noesm3p" path="res://Drawings/Reindeer Poster.svg" id="7_5e8n4"]
+[ext_resource type="AudioStream" uid="uid://bausof5uy7pc2" path="res://Audio/fire-crackling-sounds-427410.mp3" id="7_b0rec"]
+[ext_resource type="Texture2D" uid="uid://c013fp3utvhee" path="res://Drawings/OReindeer Poster.svg" id="7_klyno"]
+[ext_resource type="Texture2D" uid="uid://b8htjd4muxlas" path="res://Drawings/gpletter.svg" id="8_vgavx"]
+[ext_resource type="Texture2D" uid="uid://cksiyle6wfhp7" path="res://Drawings/OReindeer Poster Outline.svg" id="9_4hfol"]
+[ext_resource type="Script" uid="uid://b5fuvf1endyq5" path="res://Scripts/item.gd" id="9_7vv07"]
+[ext_resource type="Texture2D" uid="uid://b47njkqernbfk" path="res://Drawings/OLockBox.svg" id="9_klyno"]
+[ext_resource type="Texture2D" uid="uid://dsfiuwdyv07qd" path="res://Drawings/ItemBackground.svg" id="10_8kcs1"]
+[ext_resource type="Texture2D" uid="uid://o2ettxo0h8c4" path="res://Drawings/bold.svg" id="10_klyno"]
+[ext_resource type="Texture2D" uid="uid://daf34is8lpq30" path="res://Drawings/NastyLetter.svg" id="11_vijmi"]
+[ext_resource type="Script" uid="uid://66tcbfi5o7wk" path="res://backarrow.gd" id="12_7vv07"]
+[ext_resource type="Texture2D" uid="uid://dkvyqidui6hu3" path="res://Drawings/OLockBoxBold.svg" id="13_avpg2"]
+[ext_resource type="Texture2D" uid="uid://8xj7lfcyem47" path="res://Drawings/painting.svg" id="13_vgavx"]
+[ext_resource type="Texture2D" uid="uid://87pcteyjrhg1" path="res://Drawings/LockBox.svg" id="14_b0rec"]
+[ext_resource type="Texture2D" uid="uid://bg4gau2ctr7bj" path="res://Drawings/rug.svg" id="15_klyno"]
+[ext_resource type="Texture2D" uid="uid://drl5f3ichd2vn" path="res://Drawings/More Clocks/5oclock.svg" id="15_vdtli"]
+[ext_resource type="Texture2D" uid="uid://bvasryg7mw1pt" path="res://Drawings/More Clocks/inspect5oclock.svg" id="16_7rieh"]
+[ext_resource type="Script" uid="uid://duncqu00ksu05" path="res://Scripts/Lock.gd" id="16_8www3"]
+[ext_resource type="Texture2D" uid="uid://di5vjanxfry1f" path="res://Drawings/More Clocks/bold5oclock.svg" id="17_kkd2k"]
+[ext_resource type="Script" uid="uid://cucc7658biy6s" path="res://Scripts/IncDec.gd" id="17_y0pps"]
+[ext_resource type="Script" uid="uid://c1skr0ppcjp83" path="res://RemoveButtons.gd" id="18_6s0q0"]
+[ext_resource type="AudioStream" uid="uid://cgnayw2ijgwoo" path="res://Audio/locking-the-door-45443.mp3" id="18_rx64n"]
+[ext_resource type="Texture2D" uid="uid://biqjufajoxkqt" path="res://Drawings/Gloves.svg" id="20_0j830"]
+[ext_resource type="Script" uid="uid://ky7hsjask4cu" path="res://Scripts/ChangeScene.gd" id="21_jniae"]
+[ext_resource type="Texture2D" uid="uid://du8i8ymr4nyty" path="res://Drawings/BoldGloves.svg" id="23_d5lxs"]
+[ext_resource type="Script" uid="uid://bwefcx6mdf6uw" path="res://gloves.gd" id="23_o6uls"]
+[ext_resource type="Texture2D" uid="uid://cawli6modi4el" path="res://Drawings/Grandad's letter1.svg" id="26_d5lxs"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_i5e6t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_dsq0b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_bbhxh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_5e8n4")
+}],
+"loop": true,
+"name": &"fire",
+"speed": 5.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_8kcs1"]
+offsets = PackedFloat32Array(0, 0.7375566)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vdm02"]
+gradient = SubResource("Gradient_8kcs1")
+fill = 1
+fill_from = Vector2(0.5186916, 0.47196263)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_607tc"]
+size = Vector2(288.61652, 174.14418)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ns1ts"]
+size = Vector2(233.6073, 469.63696)
+
+[sub_resource type="LabelSettings" id="LabelSettings_vdtli"]
+font_size = 60
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aw1h0"]
+size = Vector2(344.1999, 695.1488)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jniae"]
+size = Vector2(1093.377, 711.5629)
+
+[sub_resource type="SystemFont" id="SystemFont_rx64n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8kcs1"]
+size = Vector2(276.2202, 158.8707)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vdtli"]
+size = Vector2(32.225853, 37.397877)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7rieh"]
+size = Vector2(288.61652, 174.14418)
+
+[sub_resource type="SystemFont" id="SystemFont_o6uls"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_kkd2k"]
+font = SubResource("SystemFont_o6uls")
+font_size = 32
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_o6uls"]
+size = Vector2(64.45409, 30.653856)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jablx"]
+size = Vector2(218.16602, 165.27393)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_avpg2"]
+size = Vector2(64.9215, 28.226746)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8www3"]
+size = Vector2(78.05837, 274.42395)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y0pps"]
+size = Vector2(478.10754, 112.20893)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_607tc")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.25, 1)
+limit_enabled = false
+
+[node name="Fireplace1" type="Sprite2D" parent="."]
+position = Vector2(0, -3)
+scale = Vector2(0.81989926, 0.81989926)
+texture = ExtResource("1_0d3yk")
+script = ExtResource("2_bmleu")
+AnimationName = "fire"
+
+[node name="Animation" type="AnimatedSprite2D" parent="Fireplace1"]
+position = Vector2(-25.612902, 34.150536)
+scale = Vector2(0.09831031, 0.0983103)
+sprite_frames = SubResource("SpriteFrames_i5e6t")
+animation = &"fire"
+
+[node name="PointLight2D" type="PointLight2D" parent="Fireplace1/Animation"]
+z_index = 100
+position = Vector2(12.406239, 40.320282)
+scale = Vector2(136.66257, 83.8391)
+color = Color(0.7774382, 0.16494885, 4.813075e-07, 1)
+energy = 1.45
+texture = SubResource("GradientTexture2D_vdm02")
+script = ExtResource("6_bbhxh")
+maxenergy = 2.5
+minenergy = 1.0
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Fireplace1/Animation"]
+stream = ExtResource("7_b0rec")
+autoplay = true
+parameters/looping = true
+
+[node name="OReindeerPoster" type="Sprite2D" parent="Fireplace1"]
+position = Vector2(211.64146, -110.37941)
+scale = Vector2(0.29237545, 0.31105992)
+texture = ExtResource("7_klyno")
+
+[node name="Poster Hitbox" type="Area2D" parent="Fireplace1/OReindeerPoster"]
+script = ExtResource("9_7vv07")
+
+[node name="inspect" type="Sprite2D" parent="Fireplace1/OReindeerPoster/Poster Hitbox"]
+visible = false
+z_index = 1
+position = Vector2(-731.68396, 364.65182)
+scale = Vector2(3.408919, 3.2030861)
+texture = ExtResource("10_8kcs1")
+
+[node name="object" type="Sprite2D" parent="Fireplace1/OReindeerPoster/Poster Hitbox/inspect"]
+position = Vector2(189.67654, 35.499695)
+scale = Vector2(1.4990364, 1.4990363)
+texture = ExtResource("7_5e8n4")
+
+[node name="backarrow" type="Area2D" parent="Fireplace1/OReindeerPoster/Poster Hitbox/inspect"]
+script = ExtResource("12_7vv07")
+parent_path = "Fireplace1/OReindeerPoster/Poster Hitbox"
+level = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fireplace1/OReindeerPoster/Poster Hitbox/inspect/backarrow"]
+position = Vector2(-374.47098, 259.9985)
+shape = SubResource("RectangleShape2D_607tc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fireplace1/OReindeerPoster/Poster Hitbox"]
+position = Vector2(-72.57715, -19.164215)
+shape = SubResource("RectangleShape2D_ns1ts")
+
+[node name="bold" type="Sprite2D" parent="Fireplace1/OReindeerPoster/Poster Hitbox"]
+visible = false
+position = Vector2(-5.8323054, -1.0728836e-06)
+scale = Vector2(0.9171506, 0.9793209)
+texture = ExtResource("9_4hfol")
+
+[node name="Clock" type="Sprite2D" parent="Fireplace1"]
+position = Vector2(-247.43703, -153.0676)
+scale = Vector2(0.18071699, 0.18071699)
+texture = ExtResource("15_vdtli")
+
+[node name="Clock Hitbox" type="Area2D" parent="Fireplace1/Clock"]
+script = ExtResource("9_7vv07")
+
+[node name="inspect" type="Sprite2D" parent="Fireplace1/Clock/Clock Hitbox"]
+visible = false
+z_index = 1
+position = Vector2(1378.1058, 842.2222)
+scale = Vector2(5.5387187, 5.4945526)
+texture = ExtResource("10_8kcs1")
+
+[node name="object" type="Sprite2D" parent="Fireplace1/Clock/Clock Hitbox/inspect"]
+position = Vector2(117.042015, -40.73895)
+scale = Vector2(0.6764224, 0.67642224)
+texture = ExtResource("16_7rieh")
+
+[node name="Label" type="Label" parent="Fireplace1/Clock/Clock Hitbox/inspect/object"]
+anchors_preset = -1
+anchor_left = -0.192
+anchor_top = 0.164
+anchor_right = -0.192
+anchor_bottom = 0.164
+offset_left = -591.86096
+offset_top = -461.84384
+offset_right = -241.86093
+offset_bottom = -216.69826
+text = "It's 5 o'clock"
+label_settings = SubResource("LabelSettings_vdtli")
+
+[node name="backarrow" type="Area2D" parent="Fireplace1/Clock/Clock Hitbox/inspect"]
+script = ExtResource("12_7vv07")
+parent_path = "Fireplace1/Clock/Clock Hitbox"
+level = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fireplace1/Clock/Clock Hitbox/inspect/backarrow"]
+position = Vector2(-374.47098, 259.9985)
+shape = SubResource("RectangleShape2D_607tc")
+
+[node name="bold" type="Sprite2D" parent="Fireplace1/Clock/Clock Hitbox"]
+visible = false
+position = Vector2(-5.8323054, -1.0728836e-06)
+scale = Vector2(0.9171506, 0.9793209)
+texture = ExtResource("17_kkd2k")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fireplace1/Clock/Clock Hitbox"]
+position = Vector2(-16.87268, 77.61377)
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_aw1h0")
+
+[node name="OLockBox" type="Sprite2D" parent="Fireplace1"]
+position = Vector2(-316.95776, 128.67435)
+scale = Vector2(0.07027652, 0.070276506)
+texture = ExtResource("9_klyno")
+script = ExtResource("16_8www3")
+passcode = "9500"
+new_texture_path = "res://Drawings/OLockBoxOpen.svg"
+bold_texture_path = "res://Drawings/OLockBoxOpenBold.svg"
+inspect_texture_path = "res://Drawings/InsideBox.svg"
+
+[node name="Unlock" type="AudioStreamPlayer" parent="Fireplace1/OLockBox"]
+stream = ExtResource("18_rx64n")
+
+[node name="LockHitbox" type="Area2D" parent="Fireplace1/OLockBox"]
+script = ExtResource("9_7vv07")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fireplace1/OLockBox/LockHitbox"]
+position = Vector2(8.677734, -8.677734)
+scale = Vector2(0.99999976, 0.9999999)
+shape = SubResource("RectangleShape2D_jniae")
+
+[node name="bold" type="Sprite2D" parent="Fireplace1/OLockBox/LockHitbox"]
+visible = false
+z_index = 4
+position = Vector2(-4.196167e-05, 1.1444092e-05)
+scale = Vector2(0.9767054, 0.9767055)
+texture = ExtResource("13_avpg2")
+
+[node name="inspect" type="Sprite2D" parent="Fireplace1/OLockBox/LockHitbox"]
+visible = false
+light_mask = 2
+visibility_layer = 2
+z_index = 1
+z_as_relative = false
+position = Vector2(4496.2593, -1885.5295)
+scale = Vector2(14.155056, 14.092083)
+texture = ExtResource("10_8kcs1")
+script = ExtResource("18_6s0q0")
+
+[node name="object" type="Sprite2D" parent="Fireplace1/OLockBox/LockHitbox/inspect"]
+z_index = 4
+z_as_relative = false
+position = Vector2(168.1517, -99.510345)
+scale = Vector2(1.3068709, 1.3108343)
+texture = ExtResource("14_b0rec")
+
+[node name="Digit1" type="Control" parent="Fireplace1/OLockBox/LockHitbox/inspect/object"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -407.60654
+offset_top = 288.6385
+offset_right = -367.60654
+offset_bottom = 328.6385
+script = ExtResource("17_y0pps")
+
+[node name="Label" type="Label" parent="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit1"]
+layout_mode = 0
+offset_left = 214.27675
+offset_top = -184.22983
+offset_right = 261.27673
+offset_bottom = -71.22983
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = SubResource("SystemFont_rx64n")
+theme_override_font_sizes/font_size = 82
+text = "0"
+
+[node name="Button" type="Button" parent="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit1"]
+layout_mode = 0
+offset_left = 195.91812
+offset_top = -246.92795
+offset_right = 268.26712
+offset_bottom = -222.40286
+
+[node name="Button2" type="Button" parent="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit1"]
+layout_mode = 0
+offset_left = 203.26155
+offset_top = -39.163513
+offset_right = 271.9318
+offset_bottom = -14.638428
+
+[node name="Digit2" type="Control" parent="Fireplace1/OLockBox/LockHitbox/inspect/object"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -407.65042
+offset_top = 282.87045
+offset_right = -367.65042
+offset_bottom = 322.87045
+script = ExtResource("17_y0pps")
+
+[node name="Label" type="Label" parent="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit2"]
+layout_mode = 0
+offset_left = 315.7708
+offset_top = -178.71918
+offset_right = 362.7708
+offset_bottom = -65.71918
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 82
+text = "0"
+
+[node name="Button" type="Button" parent="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit2"]
+layout_mode = 0
+offset_left = 292.52325
+offset_top = -241.20992
+offset_right = 375.96924
+offset_bottom = -211.71808
+
+[node name="Button2" type="Button" parent="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit2"]
+layout_mode = 0
+offset_left = 302.31174
+offset_top = -36.58336
+offset_right = 372.0545
+offset_bottom = -5.950653
+
+[node name="Digit3" type="Control" parent="Fireplace1/OLockBox/LockHitbox/inspect/object"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -407.65045
+offset_top = 282.87045
+offset_right = -367.65045
+offset_bottom = 322.87045
+script = ExtResource("17_y0pps")
+
+[node name="Label" type="Label" parent="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit3"]
+layout_mode = 0
+offset_left = 422.22034
+offset_top = -183.62039
+offset_right = 476.20398
+offset_bottom = -57.095856
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 82
+text = "0"
+
+[node name="Button" type="Button" parent="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit3"]
+layout_mode = 0
+offset_left = 397.74915
+offset_top = -246.11115
+offset_right = 476.0569
+offset_bottom = -208.12657
+
+[node name="Button2" type="Button" parent="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit3"]
+layout_mode = 0
+offset_left = 409.9848
+offset_top = -39.033997
+offset_right = 476.0569
+offset_bottom = -3.5000458
+
+[node name="Digit4" type="Control" parent="Fireplace1/OLockBox/LockHitbox/inspect/object"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -407.65045
+offset_top = 282.87045
+offset_right = -164.3819
+offset_bottom = 441.6749
+script = ExtResource("17_y0pps")
+
+[node name="Label" type="Label" parent="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit4"]
+layout_mode = 0
+offset_left = 521.3285
+offset_top = -182.39508
+offset_right = 568.3285
+offset_bottom = -69.39508
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 82
+text = "0"
+
+[node name="Button" type="Button" parent="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit4"]
+layout_mode = 0
+offset_left = 507.8694
+offset_top = -246.11116
+offset_right = 575.23615
+offset_bottom = -213.63062
+
+[node name="Button2" type="Button" parent="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit4"]
+layout_mode = 0
+offset_left = 488.29245
+offset_top = -39.033997
+offset_right = 584.0254
+offset_bottom = -3.5767212
+
+[node name="backarrow" type="Area2D" parent="Fireplace1/OLockBox/LockHitbox/inspect"]
+script = ExtResource("12_7vv07")
+parent_path = "Fireplace1/OLockBox/LockHitbox"
+level = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fireplace1/OLockBox/LockHitbox/inspect/backarrow"]
+position = Vector2(-378.5108, 252.64577)
+scale = Vector2(1.0000002, 1)
+shape = SubResource("RectangleShape2D_8kcs1")
+
+[node name="object2" type="Sprite2D" parent="Fireplace1/OLockBox/LockHitbox/inspect"]
+visible = false
+z_index = 2
+z_as_relative = false
+position = Vector2(-208.52252, -37.385628)
+scale = Vector2(0.40777713, 0.40777713)
+texture = ExtResource("20_0j830")
+script = ExtResource("23_o6uls")
+
+[node name="Letter Hitbox" type="Area2D" parent="Fireplace1/OLockBox/LockHitbox/inspect/object2"]
+position = Vector2(887.2642, -2581.1301)
+scale = Vector2(16.558731, 16.558733)
+script = ExtResource("9_7vv07")
+level = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fireplace1/OLockBox/LockHitbox/inspect/object2/Letter Hitbox"]
+position = Vector2(-49.506077, 157.88087)
+scale = Vector2(0.9999997, 0.9999997)
+shape = SubResource("RectangleShape2D_vdtli")
+
+[node name="bold" type="Sprite2D" parent="Fireplace1/OLockBox/LockHitbox/inspect/object2/Letter Hitbox"]
+position = Vector2(-53.1946, 155.87727)
+scale = Vector2(0.05981592, 0.05981592)
+texture = ExtResource("23_d5lxs")
+
+[node name="inspect" type="Sprite2D" parent="Fireplace1/OLockBox/LockHitbox/inspect/object2/Letter Hitbox"]
+visible = false
+z_index = 3
+position = Vector2(-22.126911, 162.05296)
+scale = Vector2(0.15078875, 0.14983673)
+texture = ExtResource("10_8kcs1")
+
+[node name="object" type="Sprite2D" parent="Fireplace1/OLockBox/LockHitbox/inspect/object2/Letter Hitbox/inspect"]
+position = Vector2(185.16412, 26.950832)
+scale = Vector2(0.69387054, 0.6938706)
+texture = ExtResource("20_0j830")
+
+[node name="backarrow" type="Area2D" parent="Fireplace1/OLockBox/LockHitbox/inspect/object2/Letter Hitbox/inspect"]
+script = ExtResource("12_7vv07")
+parent_path = "Node2D/EntranceHall/Coat/Letter Hitbox"
+level = 2
+takeable = true
+item_name = "gloves"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fireplace1/OLockBox/LockHitbox/inspect/object2/Letter Hitbox/inspect/backarrow"]
+position = Vector2(-374.47098, 259.9985)
+shape = SubResource("RectangleShape2D_7rieh")
+
+[node name="Label" type="Label" parent="Fireplace1/OLockBox/LockHitbox/inspect/object2/Letter Hitbox/inspect"]
+offset_left = -471.90536
+offset_top = -333.65875
+offset_right = -143.10886
+offset_bottom = -277.64157
+text = "These will keep my fingies nice and warm.."
+label_settings = SubResource("LabelSettings_kkd2k")
+
+[node name="Gpletter" type="Sprite2D" parent="Fireplace1/OLockBox/LockHitbox/inspect"]
+visible = false
+z_index = 2
+z_as_relative = false
+position = Vector2(279.45602, 6.950363)
+scale = Vector2(0.2585551, 0.2585551)
+texture = ExtResource("8_vgavx")
+
+[node name="Letter Hitbox" type="Area2D" parent="Fireplace1/OLockBox/LockHitbox/inspect/Gpletter"]
+position = Vector2(887.2642, -2581.1301)
+scale = Vector2(16.558731, 16.558733)
+script = ExtResource("9_7vv07")
+level = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fireplace1/OLockBox/LockHitbox/inspect/Gpletter/Letter Hitbox"]
+position = Vector2(-54.022102, 164.58807)
+scale = Vector2(0.99999994, 0.99999994)
+shape = SubResource("RectangleShape2D_o6uls")
+
+[node name="bold" type="Sprite2D" parent="Fireplace1/OLockBox/LockHitbox/inspect/Gpletter/Letter Hitbox"]
+visible = false
+position = Vector2(-54.80065, 155.87727)
+scale = Vector2(0.05981592, 0.05981592)
+texture = ExtResource("10_klyno")
+
+[node name="inspect" type="Sprite2D" parent="Fireplace1/OLockBox/LockHitbox/inspect/Gpletter/Letter Hitbox"]
+visible = false
+position = Vector2(-117.98136, 155.95776)
+scale = Vector2(0.2349651, 0.23496507)
+texture = ExtResource("10_8kcs1")
+
+[node name="object" type="Sprite2D" parent="Fireplace1/OLockBox/LockHitbox/inspect/Gpletter/Letter Hitbox/inspect"]
+texture = ExtResource("26_d5lxs")
+
+[node name="backarrow" type="Area2D" parent="Fireplace1/OLockBox/LockHitbox/inspect/Gpletter/Letter Hitbox/inspect"]
+script = ExtResource("12_7vv07")
+parent_path = "Fireplace1/OLockBox/LockHitbox/inspect2/Gpletter/Letter Hitbox"
+level = 2
+takeable = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fireplace1/OLockBox/LockHitbox/inspect/Gpletter/Letter Hitbox/inspect/backarrow"]
+position = Vector2(-390.78104, 253.68954)
+scale = Vector2(1, 0.9999998)
+shape = SubResource("RectangleShape2D_jablx")
+
+[node name="Painting" type="Sprite2D" parent="Fireplace1"]
+position = Vector2(-459.65826, -81.10753)
+scale = Vector2(0.23348698, 0.23348695)
+skew = 0.013962626
+texture = ExtResource("13_vgavx")
+
+[node name="Gpletter" type="Sprite2D" parent="Fireplace1"]
+position = Vector2(168.46771, 125.015366)
+scale = Vector2(0.052189324, 0.052189324)
+texture = ExtResource("8_vgavx")
+
+[node name="Letter Hitbox" type="Area2D" parent="Fireplace1/Gpletter"]
+position = Vector2(-1145.1277, -2664.1753)
+scale = Vector2(16.558731, 16.558733)
+script = ExtResource("9_7vv07")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fireplace1/Gpletter/Letter Hitbox"]
+position = Vector2(70.566864, 169.3605)
+scale = Vector2(0.9999999, 0.9999999)
+shape = SubResource("RectangleShape2D_avpg2")
+
+[node name="bold" type="Sprite2D" parent="Fireplace1/Gpletter/Letter Hitbox"]
+visible = false
+position = Vector2(69.15552, 160.89246)
+scale = Vector2(0.05981592, 0.05981592)
+texture = ExtResource("10_klyno")
+
+[node name="inspect" type="Sprite2D" parent="Fireplace1/Gpletter/Letter Hitbox"]
+visible = false
+z_index = 1
+position = Vector2(-128.4317, 12.702065)
+scale = Vector2(1.1565138, 1.1500574)
+texture = ExtResource("10_8kcs1")
+
+[node name="object" type="Sprite2D" parent="Fireplace1/Gpletter/Letter Hitbox/inspect"]
+position = Vector2(66.08084, -2.448265)
+texture = ExtResource("11_vijmi")
+
+[node name="backarrow" type="Area2D" parent="Fireplace1/Gpletter/Letter Hitbox/inspect"]
+script = ExtResource("12_7vv07")
+parent_path = "Fireplace1/Gpletter/Letter Hitbox"
+level = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fireplace1/Gpletter/Letter Hitbox/inspect/backarrow"]
+position = Vector2(-374.47098, 259.9985)
+shape = SubResource("RectangleShape2D_607tc")
+
+[node name="Rug" type="Sprite2D" parent="Fireplace1"]
+position = Vector2(-24.393244, 143.92012)
+scale = Vector2(0.30798772, 0.30798772)
+texture = ExtResource("15_klyno")
+
+[node name="DoorToHallway" type="Area2D" parent="Fireplace1"]
+script = ExtResource("21_jniae")
+target_room = "res://Hallway.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fireplace1/DoorToHallway"]
+position = Vector2(440.45236, 43.90784)
+shape = SubResource("RectangleShape2D_8www3")
+
+[node name="DoorToEntranceHall" type="Area2D" parent="Fireplace1"]
+script = ExtResource("21_jniae")
+target_room = "res://EntranceHall.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fireplace1/DoorToEntranceHall"]
+position = Vector2(-1.0653149, 343.33487)
+shape = SubResource("RectangleShape2D_y0pps")
+
+[connection signal="mouse_entered" from="Fireplace1/OReindeerPoster/Poster Hitbox" to="Fireplace1/OReindeerPoster/Poster Hitbox" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Fireplace1/OReindeerPoster/Poster Hitbox" to="Fireplace1/OReindeerPoster/Poster Hitbox" method="_on_mouse_exited"]
+[connection signal="go_back" from="Fireplace1/OReindeerPoster/Poster Hitbox/inspect/backarrow" to="Fireplace1/OReindeerPoster/Poster Hitbox" method="go_back"]
+[connection signal="mouse_entered" from="Fireplace1/Clock/Clock Hitbox" to="Fireplace1/Clock/Clock Hitbox" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Fireplace1/Clock/Clock Hitbox" to="Fireplace1/Clock/Clock Hitbox" method="_on_mouse_exited"]
+[connection signal="go_back" from="Fireplace1/Clock/Clock Hitbox/inspect/backarrow" to="Fireplace1/Clock/Clock Hitbox" method="go_back"]
+[connection signal="mouse_entered" from="Fireplace1/OLockBox/LockHitbox" to="Fireplace1/OLockBox/LockHitbox" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Fireplace1/OLockBox/LockHitbox" to="Fireplace1/OLockBox/LockHitbox" method="_on_mouse_exited"]
+[connection signal="texture_changed" from="Fireplace1/OLockBox/LockHitbox/inspect" to="Fireplace1/OLockBox/LockHitbox/inspect" method="_on_texture_changed"]
+[connection signal="count_updated" from="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit1" to="Fireplace1/OLockBox" method="_on_count_updated"]
+[connection signal="pressed" from="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit1/Button" to="Fireplace1/OLockBox" method="_on_button_pressed"]
+[connection signal="pressed" from="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit1/Button" to="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit1" method="_on_plus_pressed"]
+[connection signal="pressed" from="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit1/Button2" to="Fireplace1/OLockBox" method="_on_button_pressed"]
+[connection signal="pressed" from="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit1/Button2" to="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit1" method="_on_minus_pressed"]
+[connection signal="count_updated" from="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit2" to="Fireplace1/OLockBox" method="_on_count_updated"]
+[connection signal="pressed" from="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit2/Button" to="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit2" method="_on_plus_pressed"]
+[connection signal="pressed" from="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit2/Button2" to="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit2" method="_on_minus_pressed"]
+[connection signal="count_updated" from="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit3" to="Fireplace1/OLockBox" method="_on_count_updated"]
+[connection signal="pressed" from="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit3/Button" to="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit3" method="_on_plus_pressed"]
+[connection signal="pressed" from="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit3/Button2" to="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit3" method="_on_minus_pressed"]
+[connection signal="count_updated" from="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit4" to="Fireplace1/OLockBox" method="_on_count_updated"]
+[connection signal="pressed" from="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit4/Button" to="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit4" method="_on_plus_pressed"]
+[connection signal="pressed" from="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit4/Button2" to="Fireplace1/OLockBox/LockHitbox/inspect/object/Digit4" method="_on_minus_pressed"]
+[connection signal="go_back" from="Fireplace1/OLockBox/LockHitbox/inspect/backarrow" to="Fireplace1/OLockBox/LockHitbox" method="go_back"]
+[connection signal="mouse_entered" from="Fireplace1/OLockBox/LockHitbox/inspect/object2/Letter Hitbox" to="Fireplace1/OLockBox/LockHitbox/inspect/object2/Letter Hitbox" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Fireplace1/OLockBox/LockHitbox/inspect/object2/Letter Hitbox" to="Fireplace1/OLockBox/LockHitbox/inspect/object2/Letter Hitbox" method="_on_mouse_exited"]
+[connection signal="go_back" from="Fireplace1/OLockBox/LockHitbox/inspect/object2/Letter Hitbox/inspect/backarrow" to="Fireplace1/OLockBox/LockHitbox/inspect/object2/Letter Hitbox" method="go_back"]
+[connection signal="take" from="Fireplace1/OLockBox/LockHitbox/inspect/object2/Letter Hitbox/inspect/backarrow" to="Fireplace1/OLockBox/LockHitbox/inspect/object2" method="takeItem"]
+[connection signal="mouse_entered" from="Fireplace1/OLockBox/LockHitbox/inspect/Gpletter/Letter Hitbox" to="Fireplace1/OLockBox/LockHitbox/inspect/Gpletter/Letter Hitbox" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Fireplace1/OLockBox/LockHitbox/inspect/Gpletter/Letter Hitbox" to="Fireplace1/OLockBox/LockHitbox/inspect/Gpletter/Letter Hitbox" method="_on_mouse_exited"]
+[connection signal="go_back" from="Fireplace1/OLockBox/LockHitbox/inspect/Gpletter/Letter Hitbox/inspect/backarrow" to="Fireplace1/OLockBox/LockHitbox/inspect/Gpletter/Letter Hitbox" method="go_back"]
+[connection signal="mouse_entered" from="Fireplace1/Gpletter/Letter Hitbox" to="Fireplace1/Gpletter/Letter Hitbox" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Fireplace1/Gpletter/Letter Hitbox" to="Fireplace1/Gpletter/Letter Hitbox" method="_on_mouse_exited"]
+[connection signal="go_back" from="Fireplace1/Gpletter/Letter Hitbox/inspect/backarrow" to="Fireplace1/Gpletter/Letter Hitbox" method="go_back"]

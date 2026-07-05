@@ -1,0 +1,386 @@
+[gd_scene load_steps=53 format=3 uid="uid://cicyurkdng7ac"]
+
+[ext_resource type="Script" uid="uid://c15mqv7lfus7w" path="res://blizzard.gd" id="1_c4xf1"]
+[ext_resource type="Texture2D" uid="uid://cv8phdiqwmvnt" path="res://Backgrounds/LivingRoom.svg" id="1_otw4n"]
+[ext_resource type="Texture2D" uid="uid://b7o8kvop2dmex" path="res://Drawings/Window.svg" id="2_rq3tn"]
+[ext_resource type="Texture2D" uid="uid://duonelk2n7rwg" path="res://Drawings/Fingers/CreepyFingers.svg" id="3_3ysdx"]
+[ext_resource type="Script" uid="uid://bs4ulayi6yohp" path="res://Scripts/CreepyFingers.gd" id="3_rq3tn"]
+[ext_resource type="Texture2D" uid="uid://8i7foosj8mif" path="res://Drawings/Fingers/CreepyFingers1.svg" id="4_yosbh"]
+[ext_resource type="Texture2D" uid="uid://b2u3xi3ecnxxc" path="res://Drawings/Fingers/CreepyFingers2.svg" id="5_41126"]
+[ext_resource type="Texture2D" uid="uid://wy360u1bv4ew" path="res://Drawings/Fingers/CreepyFingers3.svg" id="6_fqrew"]
+[ext_resource type="Texture2D" uid="uid://cqqiksvc1sqqb" path="res://Drawings/Fingers/CreepyFingers4.svg" id="7_edsqu"]
+[ext_resource type="Texture2D" uid="uid://b2t2kffb06iu" path="res://Drawings/Fingers/CreepyFingers5.svg" id="8_jcixc"]
+[ext_resource type="Texture2D" uid="uid://c60rwh5axoo7x" path="res://Drawings/TV.svg" id="10_3ysdx"]
+[ext_resource type="Script" uid="uid://c8o0ym6hbftu4" path="res://Scripts/LightChange.gd" id="11_lq3q6"]
+[ext_resource type="Texture2D" uid="uid://cv08eaufsb7qt" path="res://Drawings/OVase.svg" id="13_r5w0m"]
+[ext_resource type="Script" uid="uid://b5fuvf1endyq5" path="res://Scripts/item.gd" id="14_8oolt"]
+[ext_resource type="Texture2D" uid="uid://cuf126aiin80f" path="res://Drawings/OVaseBold.svg" id="15_8oolt"]
+[ext_resource type="Texture2D" uid="uid://blqtcd26bbfmh" path="res://Drawings/IVase.svg" id="16_2djvu"]
+[ext_resource type="Texture2D" uid="uid://dy1mdgvvsewfn" path="res://Drawings/vasebackground.svg" id="16_8oolt"]
+[ext_resource type="Script" uid="uid://ky7hsjask4cu" path="res://Scripts/ChangeScene.gd" id="17_r5w0m"]
+[ext_resource type="Script" uid="uid://66tcbfi5o7wk" path="res://backarrow.gd" id="18_2djvu"]
+[ext_resource type="AudioStream" uid="uid://bwc3mg4kxumn5" path="res://Audio/freesound_community-breaking-a-vase-remix-87091.mp3" id="18_4obuw"]
+[ext_resource type="Script" uid="uid://whxginq2ctca" path="res://vase.gd" id="18_d1s6f"]
+[ext_resource type="Script" uid="uid://bcodd33ekfd6h" path="res://breakVase.gd" id="19_2djvu"]
+[ext_resource type="Texture2D" uid="uid://cx802xbcngj5m" path="res://Drawings/OBootsAdvert.svg" id="19_vdiur"]
+[ext_resource type="Script" uid="uid://d0hl4xgry60nn" path="res://note.gd" id="20_vdiur"]
+[ext_resource type="Texture2D" uid="uid://dl41sj7e1uneb" path="res://Drawings/BoldBootsAdvert.svg" id="21_c4xf1"]
+[ext_resource type="Texture2D" uid="uid://bgfwo6s2qqmbc" path="res://Drawings/BootsAdvert.svg" id="21_v2ijq"]
+[ext_resource type="Texture2D" uid="uid://brnli8u1h2st3" path="res://Drawings/Candle/Candle1.svg" id="26_rihax"]
+[ext_resource type="Texture2D" uid="uid://vet6rbsgh1cd" path="res://Drawings/Candle/Candle2.svg" id="27_b1xiu"]
+[ext_resource type="Texture2D" uid="uid://cehplge6jxjyv" path="res://Drawings/More Clocks/8oclock.svg" id="27_hyyec"]
+[ext_resource type="Texture2D" uid="uid://dsfiuwdyv07qd" path="res://Drawings/ItemBackground.svg" id="28_eijwl"]
+[ext_resource type="Texture2D" uid="uid://bm2d1vmryjowo" path="res://Drawings/Candle/Candle3.svg" id="28_nmksr"]
+[ext_resource type="Texture2D" uid="uid://kqmck0pmicai" path="res://Drawings/Candle/Candle4.svg" id="29_jfxjv"]
+[ext_resource type="Texture2D" uid="uid://bpkf8qdsb61hv" path="res://Drawings/More Clocks/inspect8oclock.svg" id="29_k0two"]
+[ext_resource type="Texture2D" uid="uid://djspk186828ms" path="res://Drawings/More Clocks/bold8oclock.svg" id="30_1vrwp"]
+[ext_resource type="Texture2D" uid="uid://clvxjk83g2s7h" path="res://Drawings/Candle/Candle.svg" id="30_c76ei"]
+[ext_resource type="Script" uid="uid://cupol2mfo3lxp" path="res://animation.gd" id="31_b1xiu"]
+
+[sub_resource type="Gradient" id="Gradient_ogywf"]
+offsets = PackedFloat32Array(0, 0.7375566)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_rq3tn"]
+gradient = SubResource("Gradient_ogywf")
+fill = 1
+fill_from = Vector2(0.5186916, 0.47196263)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lq3q6"]
+animations = [{
+"frames": [{
+"duration": 2.0,
+"texture": ExtResource("3_3ysdx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_yosbh")
+}, {
+"duration": 0.75,
+"texture": ExtResource("5_41126")
+}, {
+"duration": 0.75,
+"texture": ExtResource("6_fqrew")
+}, {
+"duration": 0.6,
+"texture": ExtResource("7_edsqu")
+}, {
+"duration": 0.5,
+"texture": ExtResource("8_jcixc")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": false,
+"name": &"CreepyFingers",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v2ijq"]
+size = Vector2(7704.7397, 5444.5723)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d1s6f"]
+size = Vector2(27.17196, 43.07944)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c4xf1"]
+size = Vector2(71.43215, 62.973297)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4obuw"]
+size = Vector2(355.58157, 196.72028)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kh8ls"]
+size = Vector2(355.54254, 195.12396)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f1ju2"]
+size = Vector2(355.31317, 622.5261)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bbepf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("26_rihax")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_b1xiu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_nmksr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("29_jfxjv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_c76ei")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_icu5d"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("29_jfxjv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_c76ei")
+}, {
+"duration": 1.0,
+"texture": ExtResource("27_b1xiu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_nmksr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_rihax")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_u764j"]
+size = Vector2(654.60474, 68.435486)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r5w0m"]
+size = Vector2(94.56764, 257.9118)
+
+[sub_resource type="LabelSettings" id="LabelSettings_g7f2f"]
+font_size = 60
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rihax"]
+size = Vector2(288.61652, 174.14418)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b1xiu"]
+size = Vector2(439.0776, 1001.0974)
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_c4xf1")
+volume = -40
+
+[node name="Camera2D" type="Camera2D" parent="."]
+zoom = Vector2(1.25, 1)
+
+[node name="LivingRoom" type="Sprite2D" parent="."]
+position = Vector2(0.20220423, -3.4374585)
+scale = Vector2(0.822436, 0.82005674)
+texture = ExtResource("1_otw4n")
+
+[node name="Tv" type="Sprite2D" parent="LivingRoom"]
+position = Vector2(62.635723, 40.529)
+scale = Vector2(0.16937347, 0.16937347)
+texture = ExtResource("10_3ysdx")
+
+[node name="Window" type="Sprite2D" parent="LivingRoom"]
+position = Vector2(-98.25212, -66.32018)
+scale = Vector2(0.14617169, 0.14617166)
+texture = ExtResource("2_rq3tn")
+
+[node name="PointLight2D" type="PointLight2D" parent="LivingRoom/Window"]
+z_index = 100
+position = Vector2(25.206612, -12.603424)
+scale = Vector2(89.53504, 71.28671)
+energy = 1.45
+texture = SubResource("GradientTexture2D_rq3tn")
+script = ExtResource("11_lq3q6")
+
+[node name="Area2D" type="Area2D" parent="LivingRoom/Window"]
+script = ExtResource("3_rq3tn")
+
+[node name="CreepyFingers" type="AnimatedSprite2D" parent="LivingRoom/Window/Area2D"]
+position = Vector2(-33.60846, 529.33344)
+scale = Vector2(0.5780423, 0.5780424)
+sprite_frames = SubResource("SpriteFrames_lq3q6")
+animation = &"CreepyFingers"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LivingRoom/Window/Area2D"]
+position = Vector2(670.4868, 474.04932)
+shape = SubResource("RectangleShape2D_v2ijq")
+
+[node name="Vase" type="Sprite2D" parent="LivingRoom"]
+position = Vector2(262.8244, 84.74245)
+scale = Vector2(0.04640371, 0.04640371)
+texture = ExtResource("13_r5w0m")
+
+[node name="VaseHitbox" type="Area2D" parent="LivingRoom/Vase"]
+position = Vector2(887.2642, -2581.1301)
+scale = Vector2(16.558731, 16.558733)
+script = ExtResource("14_8oolt")
+
+[node name="bold" type="Sprite2D" parent="LivingRoom/Vase/VaseHitbox"]
+visible = false
+position = Vector2(-53.582794, 155.87727)
+scale = Vector2(0.06120892, 0.061208915)
+texture = ExtResource("15_8oolt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LivingRoom/Vase/VaseHitbox"]
+position = Vector2(-52.78363, 155.0401)
+shape = SubResource("RectangleShape2D_d1s6f")
+
+[node name="inspect" type="Sprite2D" parent="LivingRoom/Vase/VaseHitbox"]
+visible = false
+z_index = 1
+position = Vector2(-394.6976, 45.069675)
+scale = Vector2(1.3090428, 1.3017349)
+texture = ExtResource("16_8oolt")
+
+[node name="object" type="Sprite2D" parent="LivingRoom/Vase/VaseHitbox/inspect"]
+position = Vector2(66.08084, -2.448265)
+texture = ExtResource("16_2djvu")
+script = ExtResource("18_d1s6f")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="LivingRoom/Vase/VaseHitbox/inspect/object"]
+stream = ExtResource("18_4obuw")
+
+[node name="ad" type="Sprite2D" parent="LivingRoom/Vase/VaseHitbox/inspect/object"]
+visible = false
+z_index = 1
+position = Vector2(206.71262, 270.52274)
+rotation = -5.8782687
+scale = Vector2(0.10934984, 0.10934984)
+texture = ExtResource("19_vdiur")
+script = ExtResource("20_vdiur")
+
+[node name="Letter Hitbox" type="Area2D" parent="LivingRoom/Vase/VaseHitbox/inspect/object/ad"]
+position = Vector2(887.2642, -2581.1301)
+scale = Vector2(16.558731, 16.558733)
+script = ExtResource("14_8oolt")
+level = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LivingRoom/Vase/VaseHitbox/inspect/object/ad/Letter Hitbox"]
+position = Vector2(-55.134933, 154.81879)
+shape = SubResource("RectangleShape2D_c4xf1")
+
+[node name="bold" type="Sprite2D" parent="LivingRoom/Vase/VaseHitbox/inspect/object/ad/Letter Hitbox"]
+visible = false
+position = Vector2(-54.80065, 155.87727)
+scale = Vector2(0.05981592, 0.05981592)
+texture = ExtResource("21_c4xf1")
+
+[node name="inspect" type="Sprite2D" parent="LivingRoom/Vase/VaseHitbox/inspect/object/ad/Letter Hitbox"]
+visible = false
+position = Vector2(-250.03844, 79.99367)
+rotation = -0.40491638
+scale = Vector2(0.52517265, 0.46220112)
+texture = ExtResource("21_v2ijq")
+
+[node name="backarrow" type="Area2D" parent="LivingRoom/Vase/VaseHitbox/inspect/object/ad/Letter Hitbox/inspect"]
+script = ExtResource("18_2djvu")
+parent_path = "Parlor/Key/KeyHitbox"
+level = 2
+item_name = "key"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LivingRoom/Vase/VaseHitbox/inspect/object/ad/Letter Hitbox/inspect/backarrow"]
+position = Vector2(-371.79437, 296.3379)
+shape = SubResource("RectangleShape2D_4obuw")
+
+[node name="backarrow" type="Area2D" parent="LivingRoom/Vase/VaseHitbox/inspect"]
+script = ExtResource("18_2djvu")
+parent_path = "LivingRoom/Vase/VaseHitbox"
+level = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LivingRoom/Vase/VaseHitbox/inspect/backarrow"]
+position = Vector2(-334.77243, 279.68613)
+shape = SubResource("RectangleShape2D_kh8ls")
+
+[node name="breakvase" type="Area2D" parent="LivingRoom/Vase/VaseHitbox/inspect"]
+script = ExtResource("19_2djvu")
+
+[node name="break" type="CollisionShape2D" parent="LivingRoom/Vase/VaseHitbox/inspect/breakvase"]
+position = Vector2(26.76045, -8.808427)
+shape = SubResource("RectangleShape2D_f1ju2")
+
+[node name="Candle1" type="AnimatedSprite2D" parent="LivingRoom/Vase/VaseHitbox/inspect"]
+position = Vector2(-478.44357, 72.863144)
+scale = Vector2(0.34768018, 0.34768018)
+sprite_frames = SubResource("SpriteFrames_bbepf")
+script = ExtResource("31_b1xiu")
+
+[node name="Candle2" type="AnimatedSprite2D" parent="LivingRoom/Vase/VaseHitbox/inspect"]
+position = Vector2(443.14624, 77.32497)
+scale = Vector2(0.36131954, 0.3613195)
+sprite_frames = SubResource("SpriteFrames_icu5d")
+script = ExtResource("31_b1xiu")
+
+[node name="DoorToHallway2" type="Area2D" parent="LivingRoom"]
+script = ExtResource("17_r5w0m")
+target_room = "res://Hallway2.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LivingRoom/DoorToHallway2"]
+position = Vector2(1.8422108, 360.90604)
+shape = SubResource("RectangleShape2D_u764j")
+
+[node name="DoorToHallway3" type="Area2D" parent="LivingRoom"]
+script = ExtResource("17_r5w0m")
+target_room = "res://Hallway3.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LivingRoom/DoorToHallway3"]
+position = Vector2(-404.6759, 67.548325)
+shape = SubResource("RectangleShape2D_r5w0m")
+
+[node name="Clock" type="Sprite2D" parent="LivingRoom"]
+position = Vector2(-289.84372, -51.582355)
+scale = Vector2(0.101548485, 0.101548485)
+texture = ExtResource("27_hyyec")
+
+[node name="Clock Hitbox" type="Area2D" parent="LivingRoom/Clock"]
+position = Vector2(-125.92228, 493.61005)
+script = ExtResource("14_8oolt")
+
+[node name="inspect" type="Sprite2D" parent="LivingRoom/Clock/Clock Hitbox"]
+visible = false
+z_index = 1
+position = Vector2(2987.0542, -41.745605)
+scale = Vector2(9.946711, 10.033708)
+texture = ExtResource("28_eijwl")
+
+[node name="object" type="Sprite2D" parent="LivingRoom/Clock/Clock Hitbox/inspect"]
+position = Vector2(117.042015, -40.73895)
+scale = Vector2(0.6764224, 0.67642224)
+texture = ExtResource("29_k0two")
+
+[node name="Label" type="Label" parent="LivingRoom/Clock/Clock Hitbox/inspect/object"]
+anchors_preset = -1
+anchor_left = -0.192
+anchor_top = 0.164
+anchor_right = -0.192
+anchor_bottom = 0.164
+offset_left = -591.86096
+offset_top = -461.84384
+offset_right = -241.86093
+offset_bottom = -216.69826
+text = "It's 8 o'clock"
+label_settings = SubResource("LabelSettings_g7f2f")
+
+[node name="backarrow" type="Area2D" parent="LivingRoom/Clock/Clock Hitbox/inspect"]
+script = ExtResource("18_2djvu")
+parent_path = "Fireplace1/Clock/Clock Hitbox"
+level = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LivingRoom/Clock/Clock Hitbox/inspect/backarrow"]
+position = Vector2(-374.47098, 259.9985)
+shape = SubResource("RectangleShape2D_rihax")
+
+[node name="bold" type="Sprite2D" parent="LivingRoom/Clock/Clock Hitbox"]
+visible = false
+position = Vector2(125.92189, -511.17307)
+scale = Vector2(0.9171506, 0.9793209)
+texture = ExtResource("30_1vrwp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LivingRoom/Clock/Clock Hitbox"]
+position = Vector2(101.7334, -469.42166)
+scale = Vector2(1.0000004, 1.0000004)
+shape = SubResource("RectangleShape2D_b1xiu")
+
+[connection signal="animation_finished" from="LivingRoom/Window/Area2D/CreepyFingers" to="LivingRoom/Window" method="_animation_finished"]
+[connection signal="mouse_entered" from="LivingRoom/Vase/VaseHitbox" to="LivingRoom/Vase/VaseHitbox" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="LivingRoom/Vase/VaseHitbox" to="LivingRoom/Vase/VaseHitbox" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="LivingRoom/Vase/VaseHitbox/inspect/object/ad/Letter Hitbox" to="LivingRoom/Vase/VaseHitbox/inspect/object/ad/Letter Hitbox" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="LivingRoom/Vase/VaseHitbox/inspect/object/ad/Letter Hitbox" to="LivingRoom/Vase/VaseHitbox/inspect/object/ad/Letter Hitbox" method="_on_mouse_exited"]
+[connection signal="go_back" from="LivingRoom/Vase/VaseHitbox/inspect/object/ad/Letter Hitbox/inspect/backarrow" to="LivingRoom/Vase/VaseHitbox/inspect/object/ad/Letter Hitbox" method="go_back"]
+[connection signal="go_back" from="LivingRoom/Vase/VaseHitbox/inspect/backarrow" to="LivingRoom/Vase/VaseHitbox" method="go_back"]
+[connection signal="broke" from="LivingRoom/Vase/VaseHitbox/inspect/breakvase" to="LivingRoom/Vase/VaseHitbox/inspect/object" method="vase_broken"]
+[connection signal="broke" from="LivingRoom/Vase/VaseHitbox/inspect/breakvase" to="LivingRoom/Vase/VaseHitbox/inspect/object/ad" method="MakeVisible"]
+[connection signal="mouse_entered" from="LivingRoom/Clock/Clock Hitbox" to="LivingRoom/Clock/Clock Hitbox" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="LivingRoom/Clock/Clock Hitbox" to="LivingRoom/Clock/Clock Hitbox" method="_on_mouse_exited"]
+[connection signal="go_back" from="LivingRoom/Clock/Clock Hitbox/inspect/backarrow" to="LivingRoom/Clock/Clock Hitbox" method="go_back"]
