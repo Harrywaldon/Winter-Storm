@@ -11,7 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://cvidtj8b4cjuh" path="res://Drawings/Snow/Snowy3.svg" id="5_md7jm"]
 [ext_resource type="Texture2D" uid="uid://dsfiuwdyv07qd" path="res://Drawings/ItemBackground.svg" id="6_b2jgf"]
 [ext_resource type="Texture2D" uid="uid://cxwl7e41bwy2x" path="res://Drawings/Snow/Snowy4.svg" id="6_mffh1"]
-[ext_resource type="Texture2D" uid="uid://cawli6modi4el" path="res://Drawings/Grandad's letter1.svg" id="7_b4ged"]
+[ext_resource type="Texture2D" path="res://Drawings/Grandad's letter1.svg" id="7_b4ged"]
 [ext_resource type="Script" uid="uid://cupol2mfo3lxp" path="res://animation.gd" id="7_bxu1y"]
 [ext_resource type="Script" uid="uid://du174hw5dwlog" path="res://Scripts/LetterContinue.gd" id="8_qnrgb"]
 [ext_resource type="Script" uid="uid://66tcbfi5o7wk" path="res://backarrow.gd" id="9_yt7qi"]
@@ -231,11 +231,10 @@ script = ExtResource("1_if3si")
 volume = -20
 
 [node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(1.25, 1)
 
 [node name="EntranceHall" type="Sprite2D" parent="."]
 position = Vector2(1.0000305, -0.9999695)
-scale = Vector2(0.8211587, 0.8211587)
+scale = Vector2(1.06, 1.06)
 texture = ExtResource("1_plpod")
 script = ExtResource("2_8m3ew")
 

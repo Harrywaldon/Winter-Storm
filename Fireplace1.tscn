@@ -33,7 +33,7 @@
 [ext_resource type="Script" uid="uid://ky7hsjask4cu" path="res://Scripts/ChangeScene.gd" id="21_jniae"]
 [ext_resource type="Texture2D" uid="uid://du8i8ymr4nyty" path="res://Drawings/BoldGloves.svg" id="23_d5lxs"]
 [ext_resource type="Script" uid="uid://bwefcx6mdf6uw" path="res://gloves.gd" id="23_o6uls"]
-[ext_resource type="Texture2D" uid="uid://cawli6modi4el" path="res://Drawings/Grandad's letter1.svg" id="26_d5lxs"]
+[ext_resource type="Texture2D" path="res://Drawings/Grandad's letter1.svg" id="26_d5lxs"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_i5e6t"]
 animations = [{
@@ -52,12 +52,12 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="Gradient" id="Gradient_8kcs1"]
+[sub_resource type="Gradient" id="Gradient_vdtli"]
 offsets = PackedFloat32Array(0, 0.7375566)
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_vdm02"]
-gradient = SubResource("Gradient_8kcs1")
+gradient = SubResource("Gradient_vdtli")
 fill = 1
 fill_from = Vector2(0.5186916, 0.47196263)
 
@@ -106,18 +106,17 @@ size = Vector2(64.9215, 28.226746)
 size = Vector2(78.05837, 274.42395)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y0pps"]
-size = Vector2(478.10754, 112.20893)
+size = Vector2(1116.9811, 76.79779)
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_607tc")
 
 [node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(1.25, 1)
 limit_enabled = false
 
 [node name="Fireplace1" type="Sprite2D" parent="."]
 position = Vector2(0, -3)
-scale = Vector2(0.81989926, 0.81989926)
+scale = Vector2(1.06, 1.06)
 texture = ExtResource("1_0d3yk")
 script = ExtResource("2_bmleu")
 AnimationName = "fire"
@@ -237,11 +236,11 @@ scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_aw1h0")
 
 [node name="OLockBox" type="Sprite2D" parent="Fireplace1"]
-position = Vector2(-316.95776, 128.67435)
-scale = Vector2(0.07027652, 0.070276506)
+position = Vector2(-283.51175, 115.36498)
+scale = Vector2(0.05771321, 0.0577132)
 texture = ExtResource("9_klyno")
 script = ExtResource("16_8www3")
-passcode = "9500"
+passcode = "9150"
 new_texture_path = "res://Drawings/OLockBoxOpen.svg"
 bold_texture_path = "res://Drawings/OLockBoxOpenBold.svg"
 inspect_texture_path = "res://Drawings/InsideBox.svg"
@@ -253,7 +252,7 @@ stream = ExtResource("18_rx64n")
 script = ExtResource("9_7vv07")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Fireplace1/OLockBox/LockHitbox"]
-position = Vector2(8.677734, -8.677734)
+position = Vector2(41.23224, 28.003265)
 scale = Vector2(0.99999976, 0.9999999)
 shape = SubResource("RectangleShape2D_jniae")
 
@@ -591,7 +590,7 @@ script = ExtResource("21_jniae")
 target_room = "res://EntranceHall.tscn"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Fireplace1/DoorToEntranceHall"]
-position = Vector2(-1.0653149, 343.33487)
+position = Vector2(-0.9434107, 361.04047)
 shape = SubResource("RectangleShape2D_y0pps")
 
 [connection signal="mouse_entered" from="Fireplace1/OReindeerPoster/Poster Hitbox" to="Fireplace1/OReindeerPoster/Poster Hitbox" method="_on_mouse_entered"]

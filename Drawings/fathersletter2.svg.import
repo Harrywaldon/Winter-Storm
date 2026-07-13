@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ijrxp7pxj032"
-path="res://.godot/imported/Grandad's letter2.svg-e8fa253ffe419303f9b8f21c0fa26c0a.ctex"
+uid="uid://cw05vnn2c5psw"
+path="res://.godot/imported/fathersletter2.svg-2ab2b07a367d3a3dc45a4cc1741550ac.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Drawings/Grandad's letter2.svg"
-dest_files=["res://.godot/imported/Grandad's letter2.svg-e8fa253ffe419303f9b8f21c0fa26c0a.ctex"]
+source_file="res://Drawings/fathersletter2.svg"
+dest_files=["res://.godot/imported/fathersletter2.svg-2ab2b07a367d3a3dc45a4cc1741550ac.ctex"]
 
 [params]
 

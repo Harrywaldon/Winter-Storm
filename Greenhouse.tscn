@@ -76,17 +76,19 @@ size = Vector2(355.58157, 196.72028)
 script = ExtResource("1_dvsky")
 volume = 0
 
+[node name="Camera2D" type="Camera2D" parent="."]
+
 [node name="Animation" type="AnimatedSprite2D" parent="."]
 z_as_relative = false
-position = Vector2(18, -130)
-scale = Vector2(0.728142, 0.52015126)
+position = Vector2(-5, -187)
+scale = Vector2(0.8683049, 0.62027717)
 sprite_frames = SubResource("SpriteFrames_w6jwl")
 animation = &"snow"
 script = ExtResource("5_6ucx6")
 
 [node name="Hallway3" type="Sprite2D" parent="Animation"]
-position = Vector2(-23.267609, 248.56168)
-scale = Vector2(1.1332867, 1.5627614)
+position = Vector2(2.3033388, 293.4173)
+scale = Vector2(1.2247196, 1.6891888)
 texture = ExtResource("1_8ykt6")
 script = ExtResource("7_mfkrd")
 
@@ -160,7 +162,7 @@ shape = SubResource("RectangleShape2D_tjww8")
 
 [node name="PointLight2D" type="PointLight2D" parent="Animation/Hallway3"]
 z_index = 100
-position = Vector2(-14.612183, -38.492706)
+position = Vector2(69.07849, 1120.387)
 scale = Vector2(41.78981, 28.918533)
 color = Color(0.75686276, 0.95686275, 0.9607843, 1)
 energy = 0.09
@@ -214,9 +216,6 @@ item_name = "key"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Animation/Hallway3/Key/KeyHitbox/inspect/backarrow"]
 position = Vector2(-314.18243, 233.25882)
 shape = SubResource("RectangleShape2D_ug3bt")
-
-[node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(1.25, 1)
 
 [connection signal="mouse_entered" from="Animation/Hallway3/DoorToBrokenParlor" to="Animation/Hallway3/DoorToBrokenParlor" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Animation/Hallway3/DoorToBrokenParlor" to="Animation/Hallway3/DoorToBrokenParlor" method="_on_mouse_exited"]

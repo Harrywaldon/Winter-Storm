@@ -22,4 +22,6 @@ Gameevent="*res://Scripts/gameevent.gd"
 
 [display]
 
-window/stretch/mode="viewport"
+window/size/viewport_width=1188
+window/size/viewport_height=840
+window/stretch/mode="canvas_items"

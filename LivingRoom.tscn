@@ -37,12 +37,12 @@
 [ext_resource type="Texture2D" uid="uid://clvxjk83g2s7h" path="res://Drawings/Candle/Candle.svg" id="30_c76ei"]
 [ext_resource type="Script" uid="uid://cupol2mfo3lxp" path="res://animation.gd" id="31_b1xiu"]
 
-[sub_resource type="Gradient" id="Gradient_ogywf"]
+[sub_resource type="Gradient" id="Gradient_b1xiu"]
 offsets = PackedFloat32Array(0, 0.7375566)
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_rq3tn"]
-gradient = SubResource("Gradient_ogywf")
+gradient = SubResource("Gradient_b1xiu")
 fill = 1
 fill_from = Vector2(0.5186916, 0.47196263)
 
@@ -159,11 +159,10 @@ script = ExtResource("1_c4xf1")
 volume = -40
 
 [node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(1.25, 1)
 
 [node name="LivingRoom" type="Sprite2D" parent="."]
 position = Vector2(0.20220423, -3.4374585)
-scale = Vector2(0.822436, 0.82005674)
+scale = Vector2(1.063, 1.06)
 texture = ExtResource("1_otw4n")
 
 [node name="Tv" type="Sprite2D" parent="LivingRoom"]

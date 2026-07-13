@@ -111,12 +111,12 @@ polygon = PackedVector2Array(192.41101, -57.236233, 192.41101, -32.880405, 191.1
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0dsin"]
 size = Vector2(29, 43)
 
-[sub_resource type="Gradient" id="Gradient_jkb1d"]
+[sub_resource type="Gradient" id="Gradient_0dsin"]
 offsets = PackedFloat32Array(0, 0.05, 1)
 colors = PackedColorArray(0.93630564, 0.93630564, 0.93630564, 1, 1, 1, 1, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_mtl1i"]
-gradient = SubResource("Gradient_jkb1d")
+gradient = SubResource("Gradient_0dsin")
 fill = 1
 fill_from = Vector2(0.4871795, 0.50427353)
 fill_to = Vector2(0.50427353, 1)
@@ -126,11 +126,10 @@ script = ExtResource("1_418du")
 volume = -40
 
 [node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(1.25, 1)
 
 [node name="Parlor" type="Sprite2D" parent="."]
 position = Vector2(1.0000305, -0.9999695)
-scale = Vector2(0.8211587, 0.8211587)
+scale = Vector2(1.06, 1.06)
 texture = ExtResource("1_gmyeo")
 script = ExtResource("2_kc0o2")
 AnimationName = "new_animation"
@@ -160,8 +159,8 @@ texture = ExtResource("4_dk5c4")
 
 [node name="inspect" type="Sprite2D" parent="Parlor/Key/KeyHitbox"]
 visible = false
-position = Vector2(-210.99834, -134.1585)
-scale = Vector2(2.5176876, 2.5339203)
+position = Vector2(600.2008, -101.534706)
+scale = Vector2(1.6643449, 1.6750755)
 texture = ExtResource("5_r2enc")
 
 [node name="backarrow" type="Area2D" parent="Parlor/Key/KeyHitbox/inspect"]

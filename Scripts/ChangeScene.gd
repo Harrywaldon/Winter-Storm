@@ -27,7 +27,6 @@ func _input_event(viewport, event, shape_idx):
 			return
 			
 		elif animation_name:
-			print('playing animation from change scene script')
 			$animation.visible = true
 			$animation.play(animation_name)
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cawli6modi4el"
-path="res://.godot/imported/Grandad's letter1.svg-57da160789bfcb9d276115cf219ca979.ctex"
+uid="uid://8bqdu3hfmnwc"
+path="res://.godot/imported/GameOver.svg-0dba843e287635e2fdefb2b4b4b2ebc5.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Drawings/Grandad's letter1.svg"
-dest_files=["res://.godot/imported/Grandad's letter1.svg-57da160789bfcb9d276115cf219ca979.ctex"]
+source_file="res://Backgrounds/GameOver.svg"
+dest_files=["res://.godot/imported/GameOver.svg-0dba843e287635e2fdefb2b4b4b2ebc5.ctex"]
 
 [params]
 

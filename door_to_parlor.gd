@@ -2,6 +2,8 @@ extends Area2D
 
 @export var animation_name: String
 @export var locked: bool
+var steps_sound = preload('res://Audio/steps.mp3')
+var steps_player = AudioStreamPlayer.new()
 
 func _ready():
 	Gameevent.hide_exits.connect(hide_exit)
@@ -9,7 +11,7 @@ func _ready():
 	
 func _input_event(viewport, event, shape_idx):
 	if event is InputEventMouseButton and event.pressed:
-		print(Gameevent.parlor_path)
+		await Gameevent.play_steps()
 		get_tree().change_scene_to_file(Gameevent.parlor_path)
 
 func _on_mouse_entered():

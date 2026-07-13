@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://b8htjd4muxlas" path="res://Drawings/gpletter.svg" id="2_rp6yu"]
 [ext_resource type="Texture2D" uid="uid://o2ettxo0h8c4" path="res://Drawings/bold.svg" id="3_g2xhg"]
 [ext_resource type="Script" uid="uid://b5fuvf1endyq5" path="res://Scripts/item.gd" id="4_035cv"]
-[ext_resource type="Texture2D" uid="uid://cawli6modi4el" path="res://Drawings/Grandad's letter1.svg" id="5_vt135"]
+[ext_resource type="Texture2D" path="res://Drawings/Grandad's letter1.svg" id="5_vt135"]
 [ext_resource type="Texture2D" uid="uid://dsfiuwdyv07qd" path="res://Drawings/ItemBackground.svg" id="6_fltpg"]
 [ext_resource type="Script" uid="uid://du174hw5dwlog" path="res://Scripts/LetterContinue.gd" id="6_x7h34"]
 [ext_resource type="Script" uid="uid://ky7hsjask4cu" path="res://Scripts/ChangeScene.gd" id="8_x7h34"]
@@ -17,7 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://budxlcl2q523e" path="res://Drawings/BoldCoat.svg" id="12_r38sb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vt135"]
-size = Vector2(31.449383, 39.991127)
+size = Vector2(41.70859, 64.880035)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r38sb"]
 size = Vector2(90.11656, 53.582817)
@@ -32,7 +32,7 @@ size = Vector2(270.31595, 137.01811)
 size = Vector2(66.97855, 480.4187)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fo6mq"]
-size = Vector2(57.236244, 428.66257)
+size = Vector2(79.945, 285.8642)
 
 [sub_resource type="SystemFont" id="SystemFont_umoa2"]
 
@@ -48,11 +48,10 @@ script = ExtResource("1_eny3j")
 volume = -60
 
 [node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(1.25, 1)
 
 [node name="EntranceHall" type="Sprite2D" parent="."]
-position = Vector2(1.0000305, -0.9999695)
-scale = Vector2(0.8211587, 0.8211587)
+position = Vector2(0.99999976, -2)
+scale = Vector2(1.06, 1.06)
 texture = ExtResource("1_nv4ts")
 script = ExtResource("2_fltpg")
 

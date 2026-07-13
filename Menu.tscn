@@ -1,0 +1,75 @@
+[gd_scene load_steps=8 format=3 uid="uid://dim46pdpp0mn5"]
+
+[ext_resource type="Texture2D" uid="uid://blubnekl3g4f6" path="res://Backgrounds/MenuScreen.svg" id="1_uubjt"]
+[ext_resource type="Script" uid="uid://dsrb7pff4pw1g" path="res://button.gd" id="2_5yleq"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5yleq"]
+texture = ExtResource("1_uubjt")
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_cx167"]
+polygon = PackedVector2Array(0.65958595, -0.11698151, 1.4034748, 1.4847012, 2.0410957, 3.2198563)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_dolsu"]
+polygon = PackedVector2Array(-66.42903, 12.3335495, -65.9018, 11.319078, -65.01869, 11.33445, -65.9018, 11.33445)
+
+[sub_resource type="Gradient" id="Gradient_ogywf"]
+offsets = PackedFloat32Array(0, 0.7375566)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ylpcl"]
+gradient = SubResource("Gradient_ogywf")
+fill = 1
+fill_from = Vector2(0.5186916, 0.47196263)
+
+[node name="Control" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 0
+offset_right = 1188.0
+offset_bottom = 840.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_5yleq")
+
+[node name="LightOccluder2D" type="LightOccluder2D" parent="Panel"]
+position = Vector2(766.3799, 453.6293)
+scale = Vector2(28.22999, 22.476376)
+occluder = SubResource("OccluderPolygon2D_cx167")
+
+[node name="LightOccluder2D2" type="LightOccluder2D" parent="Panel"]
+position = Vector2(5716.844, -285.403)
+scale = Vector2(75.8681, 65.05857)
+occluder = SubResource("OccluderPolygon2D_dolsu")
+
+[node name="PointLight2D" type="PointLight2D" parent="Panel"]
+z_index = 100
+position = Vector2(752.00006, 460.00003)
+scale = Vector2(34.37824, 27.371536)
+energy = 0.3
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_ylpcl")
+
+[node name="LightOccluder2D3" type="LightOccluder2D" parent="Panel"]
+position = Vector2(5716.844, -285.403)
+scale = Vector2(75.8681, 65.05857)
+occluder = SubResource("OccluderPolygon2D_dolsu")
+
+[node name="Button" type="Button" parent="Panel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.39600003
+anchor_bottom = 0.010000001
+offset_left = 135.0
+offset_top = 373.0
+offset_right = -86.44803
+offset_bottom = 491.6
+theme_override_font_sizes/font_size = 40
+text = "Play"
+script = ExtResource("2_5yleq")
+scene = "res://Bedroom.tscn"
+
+[connection signal="pressed" from="Panel/Button" to="Panel/Button" method="button_pressed"]

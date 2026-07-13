@@ -30,11 +30,10 @@ autoplay = true
 parameters/looping = true
 
 [node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(1.25, 1)
 
 [node name="Hallway" type="Sprite2D" parent="."]
 position = Vector2(4.7683716e-07, 2.3841858e-07)
-scale = Vector2(0.8211587, 0.8211587)
+scale = Vector2(1.06, 1.06)
 texture = ExtResource("1_lc7f0")
 
 [node name="Painting2" type="Sprite2D" parent="Hallway"]

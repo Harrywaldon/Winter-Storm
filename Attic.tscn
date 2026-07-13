@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3 uid="uid://pn8v363jp8gl"]
+[gd_scene load_steps=35 format=3 uid="uid://pn8v363jp8gl"]
 
 [ext_resource type="Texture2D" uid="uid://d3ahqb2kwb7il" path="res://Backgrounds/Attic.svg" id="1_0g8aa"]
 [ext_resource type="Script" uid="uid://b6apsg3cdnkb3" path="res://Scripts/background.gd" id="2_qviic"]
@@ -22,6 +22,7 @@
 [ext_resource type="Script" uid="uid://c6qot1bcfwtn0" path="res://pants.gd" id="18_ko821"]
 [ext_resource type="Texture2D" uid="uid://cqdgul5q8yps7" path="res://Drawings/BoldSnowPants.svg" id="19_lufvh"]
 [ext_resource type="Texture2D" uid="uid://dsfiuwdyv07qd" path="res://Drawings/ItemBackground.svg" id="20_ho4ms"]
+[ext_resource type="Texture2D" uid="uid://d27xdn2t5kcfk" path="res://Drawings/lightbulb.svg" id="23_jpbfp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_lr0v6"]
 size = Vector2(872.2146, 739.48645)
@@ -59,11 +60,10 @@ size = Vector2(1115.4971, 137.61043)
 [node name="Node2D" type="Node2D"]
 
 [node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(1.25, 1)
 
 [node name="Attic" type="Sprite2D" parent="."]
 position = Vector2(1.0000305, -0.9999695)
-scale = Vector2(0.8211587, 0.8211587)
+scale = Vector2(1.06, 1.06)
 texture = ExtResource("1_0g8aa")
 script = ExtResource("2_qviic")
 
@@ -300,6 +300,11 @@ target_room = "res://Stairs.tscn"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Attic/DoorToStairs"]
 position = Vector2(-8.524577, 324.54138)
 shape = SubResource("RectangleShape2D_nnhyr")
+
+[node name="LightBulb" type="Sprite2D" parent="Attic"]
+position = Vector2(103.77355, -233.96231)
+scale = Vector2(0.027408363, 0.027868237)
+texture = ExtResource("23_jpbfp")
 
 [connection signal="area_shape_entered" from="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Hand1/Area2D" to="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Answer" method="_on_area_entered"]
 [connection signal="area_shape_exited" from="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Hand1/Area2D" to="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Answer" method="_on_area_exited"]

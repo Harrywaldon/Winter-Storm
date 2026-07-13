@@ -91,11 +91,10 @@ script = ExtResource("1_44m7n")
 volume = -40
 
 [node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(1.25, 1)
 
 [node name="Hallway3" type="Sprite2D" parent="."]
 position = Vector2(2, 3)
-scale = Vector2(0.82270557, 0.8221033)
+scale = Vector2(1.06, 1.059)
 texture = ExtResource("1_b8202")
 
 [node name="OWardrobe" type="Sprite2D" parent="Hallway3"]

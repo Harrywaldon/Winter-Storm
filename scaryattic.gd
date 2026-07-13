@@ -9,7 +9,12 @@ func _ready() -> void:
 	$flourescent.stop()
 	Gameevent.sound_player.stop()
 	$bulbbreak.play()
-	$Clock/ClockFace.modulate = Color(0.267, 0.167, 0.027, 1.0)
 	$PointLight2D.visible = false
-	await get_tree().create_timer(2.0).timeout
+	$LightBulb.visible = false
+	$Clock/ClockFace.modulate = Color(0.267, 0.167, 0.027, 1.0)
+	await get_tree().create_timer(3.0).timeout
+	$CreepyFingers.play()
+	await get_tree().create_timer(5.0).timeout
+	$CreepyFingers.visible = false
 	play_scare.emit()
+	$loudbuzz.play()

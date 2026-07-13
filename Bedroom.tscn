@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://dnoefk7do4sc0"]
+[gd_scene load_steps=28 format=3 uid="uid://dnoefk7do4sc0"]
 
 [ext_resource type="Script" uid="uid://c15mqv7lfus7w" path="res://blizzard.gd" id="1_idd80"]
 [ext_resource type="Texture2D" uid="uid://btv2th8bhlstm" path="res://Backgrounds/Bedroom.svg" id="2_38cce"]
@@ -7,13 +7,16 @@
 [ext_resource type="Script" uid="uid://b5fuvf1endyq5" path="res://Scripts/item.gd" id="5_i5yjq"]
 [ext_resource type="Texture2D" uid="uid://o2ettxo0h8c4" path="res://Drawings/bold.svg" id="6_fqdby"]
 [ext_resource type="Texture2D" uid="uid://dsfiuwdyv07qd" path="res://Drawings/ItemBackground.svg" id="7_h3iv8"]
-[ext_resource type="Texture2D" uid="uid://cawli6modi4el" path="res://Drawings/Grandad's letter1.svg" id="8_4vuqa"]
+[ext_resource type="Texture2D" path="res://Drawings/Grandad's letter1.svg" id="8_4vuqa"]
 [ext_resource type="Script" uid="uid://du174hw5dwlog" path="res://Scripts/LetterContinue.gd" id="9_j3m2v"]
 [ext_resource type="Script" uid="uid://66tcbfi5o7wk" path="res://backarrow.gd" id="10_coe5r"]
 [ext_resource type="Script" uid="uid://ky7hsjask4cu" path="res://Scripts/ChangeScene.gd" id="11_li1ao"]
 [ext_resource type="Texture2D" uid="uid://dsk6ilwwmwttk" path="res://Drawings/Ofamilyportrait.svg" id="12_csmlf"]
 [ext_resource type="Texture2D" uid="uid://dsl0r0mdtjyoh" path="res://Drawings/boldfamilyportrait.svg" id="14_idd80"]
 [ext_resource type="Texture2D" uid="uid://1ggfp4oeffpm" path="res://Drawings/familyportrait.svg" id="15_38cce"]
+[ext_resource type="Texture2D" uid="uid://x2sj2w2d5bl6" path="res://Drawings/fathersletter1.svg" id="15_idd80"]
+[ext_resource type="Script" uid="uid://b1oycmxb6aqq1" path="res://bedroomlight.gd" id="16_38cce"]
+[ext_resource type="AudioStream" uid="uid://cxvbqp684xya5" path="res://Audio/tatamusic-party-club-dance-music-384454.mp3" id="17_kohk6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vhllk"]
 size = Vector2(57.2362, 30.702484)
@@ -28,10 +31,10 @@ size = Vector2(96.205536, 47.49389)
 size = Vector2(270.31595, 137.01811)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fo6mq"]
-size = Vector2(76.72095, 253.30061)
+size = Vector2(79.945, 285.8642)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vt135"]
-size = Vector2(31.449383, 39.991127)
+size = Vector2(41.70859, 64.880035)
 
 [sub_resource type="SystemFont" id="SystemFont_umoa2"]
 
@@ -39,17 +42,25 @@ size = Vector2(31.449383, 39.991127)
 font = SubResource("SystemFont_umoa2")
 font_size = 32
 
+[sub_resource type="Gradient" id="Gradient_kohk6"]
+offsets = PackedFloat32Array(0, 0.0045454544, 0.6181818, 1)
+colors = PackedColorArray(0.9590909, 0.9590909, 0.9590909, 1, 1, 1, 1, 1, 0.10502285, 0.10502285, 0.10502285, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jeqjs"]
+gradient = SubResource("Gradient_kohk6")
+fill = 1
+fill_from = Vector2(0.47863248, 0.517094)
+
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_idd80")
 volume = -60
 
 [node name="Camera2D" type="Camera2D" parent="."]
 scale = Vector2(1, 1.5)
-zoom = Vector2(1.25, 1)
 
 [node name="Bedroom" type="Sprite2D" parent="."]
-position = Vector2(2.9999995, -3)
-scale = Vector2(0.82556677, 0.82556677)
+position = Vector2(-4, 0)
+scale = Vector2(1.06, 1.06)
 texture = ExtResource("2_38cce")
 script = ExtResource("3_kohk6")
 
@@ -108,7 +119,7 @@ script = ExtResource("11_li1ao")
 target_room = "res://EntranceHall.tscn"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bedroom/DoorToEntranceHall"]
-position = Vector2(451.81082, 118.70633)
+position = Vector2(450.5995, 122.340195)
 shape = SubResource("RectangleShape2D_fo6mq")
 
 [node name="Portrait" type="Sprite2D" parent="Bedroom"]
@@ -122,7 +133,7 @@ scale = Vector2(16.558731, 16.558733)
 script = ExtResource("5_i5yjq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bedroom/Portrait/Portrait Hitbox"]
-position = Vector2(-54.747627, 156.26544)
+position = Vector2(-54.277927, 154.78918)
 scale = Vector2(0.99999887, 0.99999887)
 shape = SubResource("RectangleShape2D_vt135")
 
@@ -143,6 +154,61 @@ position = Vector2(207.02185, 31.492828)
 scale = Vector2(0.5197065, 0.51970655)
 texture = ExtResource("15_38cce")
 
+[node name="Father Letter" type="Sprite2D" parent="Bedroom/Portrait/Portrait Hitbox/inspect/object"]
+position = Vector2(-235.32828, 301.72388)
+rotation = 1.5707964
+scale = Vector2(0.14507677, 0.14507675)
+texture = ExtResource("4_jeqjs")
+
+[node name="Letter Hitbox" type="Area2D" parent="Bedroom/Portrait/Portrait Hitbox/inspect/object/Father Letter"]
+position = Vector2(887.2642, -2581.1301)
+scale = Vector2(16.558731, 16.558733)
+script = ExtResource("5_i5yjq")
+level = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bedroom/Portrait/Portrait Hitbox/inspect/object/Father Letter/Letter Hitbox"]
+position = Vector2(-52.087097, 164.92792)
+shape = SubResource("RectangleShape2D_vhllk")
+
+[node name="bold" type="Sprite2D" parent="Bedroom/Portrait/Portrait Hitbox/inspect/object/Father Letter/Letter Hitbox"]
+visible = false
+position = Vector2(-54.80065, 155.87727)
+scale = Vector2(0.05981592, 0.05981592)
+texture = ExtResource("6_fqdby")
+
+[node name="inspect" type="Sprite2D" parent="Bedroom/Portrait/Portrait Hitbox/inspect/object/Father Letter/Letter Hitbox"]
+visible = false
+position = Vector2(-202.88461, 220.64427)
+rotation = -1.5707964
+scale = Vector2(0.80261904, 0.802619)
+texture = ExtResource("7_h3iv8")
+
+[node name="object" type="Sprite2D" parent="Bedroom/Portrait/Portrait Hitbox/inspect/object/Father Letter/Letter Hitbox/inspect"]
+position = Vector2(195.53831, 18.653225)
+texture = ExtResource("15_idd80")
+
+[node name="arrow" type="Area2D" parent="Bedroom/Portrait/Portrait Hitbox/inspect/object/Father Letter/Letter Hitbox/inspect/object"]
+script = ExtResource("9_j3m2v")
+page2_texture = "C:/Users/Harry/Documents/winter-storm/Drawings/fathersletter2.svg"
+page1_texture = "C:/Users/Harry/Documents/winter-storm/Drawings/fathersletter1.svg"
+
+[node name="continue" type="CollisionShape2D" parent="Bedroom/Portrait/Portrait Hitbox/inspect/object/Father Letter/Letter Hitbox/inspect/object/arrow"]
+position = Vector2(138.13159, 221.20595)
+shape = SubResource("RectangleShape2D_r38sb")
+
+[node name="back" type="CollisionShape2D" parent="Bedroom/Portrait/Portrait Hitbox/inspect/object/Father Letter/Letter Hitbox/inspect/object/arrow"]
+position = Vector2(-182.57391, 216.37085)
+shape = SubResource("RectangleShape2D_oor5e")
+
+[node name="backarrow" type="Area2D" parent="Bedroom/Portrait/Portrait Hitbox/inspect/object/Father Letter/Letter Hitbox/inspect"]
+script = ExtResource("10_coe5r")
+parent_path = "Bedroom/Portrait/Portrait Hitbox/inspect/object/Father Letter/Letter Hitbox"
+level = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Bedroom/Portrait/Portrait Hitbox/inspect/object/Father Letter/Letter Hitbox/inspect/backarrow"]
+position = Vector2(-374.47098, 259.9985)
+shape = SubResource("RectangleShape2D_vlrqu")
+
 [node name="backarrow" type="Area2D" parent="Bedroom/Portrait/Portrait Hitbox/inspect"]
 script = ExtResource("10_coe5r")
 parent_path = "Bedroom/Portrait/Portrait Hitbox"
@@ -161,6 +227,17 @@ offset_bottom = -277.64157
 text = "I wonder where they are.."
 label_settings = SubResource("LabelSettings_oor5e")
 
+[node name="PointLight2D" type="PointLight2D" parent="Bedroom"]
+position = Vector2(19.81131, -155.66035)
+scale = Vector2(20.673056, 20.673056)
+energy = 3.0
+texture = SubResource("GradientTexture2D_jeqjs")
+script = ExtResource("16_38cce")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Bedroom/PointLight2D"]
+stream = ExtResource("17_kohk6")
+parameters/looping = true
+
 [connection signal="mouse_entered" from="Bedroom/Gpletter/Letter Hitbox" to="Bedroom/Gpletter/Letter Hitbox" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Bedroom/Gpletter/Letter Hitbox" to="Bedroom/Gpletter/Letter Hitbox" method="_on_mouse_exited"]
 [connection signal="go_back" from="Bedroom/Gpletter/Letter Hitbox/inspect/backarrow" to="Bedroom/Gpletter/Letter Hitbox" method="go_back"]
@@ -168,5 +245,8 @@ label_settings = SubResource("LabelSettings_oor5e")
 [connection signal="mouse_exited" from="Bedroom/DoorToEntranceHall" to="Bedroom/DoorToEntranceHall" method="_on_mouse_exited"]
 [connection signal="mouse_entered" from="Bedroom/Portrait/Portrait Hitbox" to="Bedroom/Portrait/Portrait Hitbox" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Bedroom/Portrait/Portrait Hitbox" to="Bedroom/Portrait/Portrait Hitbox" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="Bedroom/Portrait/Portrait Hitbox/inspect/object/Father Letter/Letter Hitbox" to="Bedroom/Portrait/Portrait Hitbox/inspect/object/Father Letter/Letter Hitbox" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Bedroom/Portrait/Portrait Hitbox/inspect/object/Father Letter/Letter Hitbox" to="Bedroom/Portrait/Portrait Hitbox/inspect/object/Father Letter/Letter Hitbox" method="_on_mouse_exited"]
+[connection signal="go_back" from="Bedroom/Portrait/Portrait Hitbox/inspect/object/Father Letter/Letter Hitbox/inspect/backarrow" to="Bedroom/Portrait/Portrait Hitbox/inspect/object/Father Letter/Letter Hitbox" method="go_back"]
 [connection signal="go_back" from="Bedroom/Portrait/Portrait Hitbox/inspect/backarrow" to="Bedroom/Portrait/Portrait Hitbox" method="go_back"]
 [connection signal="take" from="Bedroom/Portrait/Portrait Hitbox/inspect/backarrow" to="Bedroom/Portrait" method="takeItem"]

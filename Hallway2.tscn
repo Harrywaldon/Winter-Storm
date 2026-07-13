@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://butxeggejj6ss" path="res://Drawings/OHalfLetter.svg" id="3_jcwnt"]
 [ext_resource type="Texture2D" uid="uid://blpw0k7btkkpp" path="res://Drawings/OHalfLetterBold.svg" id="5_jcwnt"]
 [ext_resource type="Script" uid="uid://b5fuvf1endyq5" path="res://Scripts/item.gd" id="5_njrl2"]
-[ext_resource type="Texture2D" uid="uid://cawli6modi4el" path="res://Drawings/Grandad's letter1.svg" id="7_yl25i"]
+[ext_resource type="Texture2D" path="res://Drawings/Grandad's letter1.svg" id="7_yl25i"]
 [ext_resource type="Script" uid="uid://66tcbfi5o7wk" path="res://backarrow.gd" id="8_q3q52"]
 [ext_resource type="Script" uid="uid://hq61cun2ga1b" path="res://text_popup.gd" id="10_q3q52"]
 
@@ -33,11 +33,10 @@ size = Vector2(78.05837, 572.68036)
 [node name="Node2D" type="Node2D"]
 
 [node name="Camera2D" type="Camera2D" parent="."]
-zoom = Vector2(1.25, 1)
 
 [node name="Hallway2" type="Sprite2D" parent="."]
 position = Vector2(2, 3)
-scale = Vector2(0.82270557, 0.8221033)
+scale = Vector2(1.06, 1.059)
 texture = ExtResource("1_6j75p")
 
 [node name="DoorToLivingRoom" type="Area2D" parent="Hallway2"]
