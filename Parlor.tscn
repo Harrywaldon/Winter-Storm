@@ -23,7 +23,6 @@
 [ext_resource type="Texture2D" uid="uid://dsfiuwdyv07qd" path="res://Drawings/ItemBackground.svg" id="24_0dsin"]
 [ext_resource type="Script" uid="uid://bt66rckqff5sq" path="res://togglelight.gd" id="24_quhqp"]
 [ext_resource type="Texture2D" uid="uid://bbu46bdmnoo0w" path="res://Drawings/More Clocks/inspect1oclock.svg" id="25_0dsin"]
-[ext_resource type="Script" uid="uid://c8o0ym6hbftu4" path="res://Scripts/LightChange.gd" id="25_gsj7v"]
 [ext_resource type="Texture2D" uid="uid://bifniiv3r2et2" path="res://Drawings/More Clocks/bold1oclock.svg" id="26_0dsin"]
 [ext_resource type="Script" uid="uid://bjaa7ofr2nsa" path="res://Scripts/flicker.gd" id="26_gsj7v"]
 [ext_resource type="AudioStream" uid="uid://cf5s8dv84apc2" path="res://Audio/homemade_sfx-light-switch-flip-272436.mp3" id="26_mtl1i"]
@@ -121,6 +120,9 @@ fill = 1
 fill_from = Vector2(0.4871795, 0.50427353)
 fill_to = Vector2(0.50427353, 1)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gsj7v"]
+size = Vector2(99.05667, 248.11325)
+
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_418du")
 volume = -40
@@ -135,7 +137,7 @@ script = ExtResource("2_kc0o2")
 AnimationName = "new_animation"
 
 [node name="Key" type="Sprite2D" parent="Parlor"]
-z_index = 10
+z_index = 1
 position = Vector2(-392.12885, 155.87726)
 scale = Vector2(0.036570176, 0.036570173)
 texture = ExtResource("2_3354p")
@@ -202,12 +204,14 @@ script = ExtResource("3_kc0o2")
 
 [node name="inspect" type="Sprite2D" parent="Parlor/Animation/Clock Hitbox"]
 visible = false
+light_mask = 2
 z_index = 1
 position = Vector2(487.0332, 310.28168)
 scale = Vector2(6.737805, 6.684077)
 texture = ExtResource("24_0dsin")
 
 [node name="object" type="Sprite2D" parent="Parlor/Animation/Clock Hitbox/inspect"]
+light_mask = 2
 position = Vector2(117.042015, -40.73895)
 scale = Vector2(0.6764224, 0.67642224)
 texture = ExtResource("25_0dsin")
@@ -287,7 +291,6 @@ color = Color(1, 0.71455765, 0.4072413, 1)
 energy = 1.02
 shadow_enabled = true
 texture = SubResource("GradientTexture2D_mtl1i")
-script = ExtResource("25_gsj7v")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Parlor/Area2D"]
 stream = ExtResource("26_mtl1i")
@@ -302,6 +305,22 @@ texture = SubResource("GradientTexture2D_mtl1i")
 script = ExtResource("26_gsj7v")
 maxenergy = 1.5
 minenergy = 1.0
+
+[node name="Area2D2" type="Area2D" parent="Parlor"]
+script = ExtResource("23_71epx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Parlor/Area2D2"]
+position = Vector2(404.24527, 83.49054)
+shape = SubResource("RectangleShape2D_gsj7v")
+
+[node name="Label" type="Label" parent="Parlor/Area2D2"]
+visible = false
+offset_left = 234.90564
+offset_top = 244.3396
+offset_right = 487.90564
+offset_bottom = 293.3396
+text = "My parent's room, they probably
+don't want me going in there."
 
 [connection signal="texture_changed" from="Parlor" to="Parlor/Key" method="texture_change"]
 [connection signal="mouse_entered" from="Parlor/Key/KeyHitbox" to="Parlor/Key/KeyHitbox" method="_on_mouse_entered"]

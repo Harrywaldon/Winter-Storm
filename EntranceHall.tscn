@@ -1,44 +1,16 @@
-[gd_scene load_steps=25 format=3 uid="uid://co6fbljky1rnh"]
+[gd_scene load_steps=9 format=3 uid="uid://co6fbljky1rnh"]
 
 [ext_resource type="Script" uid="uid://c15mqv7lfus7w" path="res://blizzard.gd" id="1_eny3j"]
 [ext_resource type="Texture2D" uid="uid://bbndqtalbhwim" path="res://Backgrounds/EntranceHall.svg" id="1_nv4ts"]
 [ext_resource type="Script" uid="uid://b6apsg3cdnkb3" path="res://Scripts/background.gd" id="2_fltpg"]
-[ext_resource type="Texture2D" uid="uid://b8htjd4muxlas" path="res://Drawings/gpletter.svg" id="2_rp6yu"]
-[ext_resource type="Texture2D" uid="uid://o2ettxo0h8c4" path="res://Drawings/bold.svg" id="3_g2xhg"]
-[ext_resource type="Script" uid="uid://b5fuvf1endyq5" path="res://Scripts/item.gd" id="4_035cv"]
-[ext_resource type="Texture2D" path="res://Drawings/Grandad's letter1.svg" id="5_vt135"]
-[ext_resource type="Texture2D" uid="uid://dsfiuwdyv07qd" path="res://Drawings/ItemBackground.svg" id="6_fltpg"]
-[ext_resource type="Script" uid="uid://du174hw5dwlog" path="res://Scripts/LetterContinue.gd" id="6_x7h34"]
 [ext_resource type="Script" uid="uid://ky7hsjask4cu" path="res://Scripts/ChangeScene.gd" id="8_x7h34"]
-[ext_resource type="Script" uid="uid://66tcbfi5o7wk" path="res://backarrow.gd" id="9_035cv"]
-[ext_resource type="Texture2D" uid="uid://bqujiod3mv3xu" path="res://Drawings/Coat.svg" id="11_035cv"]
 [ext_resource type="Script" uid="uid://dygdrx6xgj2vo" path="res://door_to_parlor.gd" id="11_vlrqu"]
-[ext_resource type="Script" uid="uid://bryl2duhpw4ik" path="res://coat.gd" id="12_oor5e"]
-[ext_resource type="Texture2D" uid="uid://budxlcl2q523e" path="res://Drawings/BoldCoat.svg" id="12_r38sb"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vt135"]
-size = Vector2(41.70859, 64.880035)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_r38sb"]
-size = Vector2(90.11656, 53.582817)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_oor5e"]
-size = Vector2(96.205536, 47.49389)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vlrqu"]
-size = Vector2(270.31595, 137.01811)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_x7h34"]
 size = Vector2(66.97855, 480.4187)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fo6mq"]
 size = Vector2(79.945, 285.8642)
-
-[sub_resource type="SystemFont" id="SystemFont_umoa2"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_oor5e"]
-font = SubResource("SystemFont_umoa2")
-font_size = 32
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_eny3j"]
 size = Vector2(1125.2393, 69.414154)
@@ -55,56 +27,6 @@ scale = Vector2(1.06, 1.06)
 texture = ExtResource("1_nv4ts")
 script = ExtResource("2_fltpg")
 
-[node name="Gpletter" type="Sprite2D" parent="EntranceHall"]
-position = Vector2(-40.187157, 127.86806)
-scale = Vector2(0.0603911, 0.060391095)
-texture = ExtResource("2_rp6yu")
-
-[node name="Letter Hitbox" type="Area2D" parent="EntranceHall/Gpletter"]
-position = Vector2(887.2642, -2581.1301)
-scale = Vector2(16.558731, 16.558733)
-script = ExtResource("4_035cv")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="EntranceHall/Gpletter/Letter Hitbox"]
-position = Vector2(-53.58286, 164.40187)
-shape = SubResource("RectangleShape2D_vt135")
-
-[node name="bold" type="Sprite2D" parent="EntranceHall/Gpletter/Letter Hitbox"]
-visible = false
-position = Vector2(-54.80065, 155.87727)
-scale = Vector2(0.05981592, 0.05981592)
-texture = ExtResource("3_g2xhg")
-
-[node name="inspect" type="Sprite2D" parent="EntranceHall/Gpletter/Letter Hitbox"]
-visible = false
-position = Vector2(-4.180955e-05, -2.7873033e-05)
-texture = ExtResource("6_fltpg")
-
-[node name="object" type="Sprite2D" parent="EntranceHall/Gpletter/Letter Hitbox/inspect"]
-texture = ExtResource("5_vt135")
-
-[node name="arrow" type="Area2D" parent="EntranceHall/Gpletter/Letter Hitbox/inspect/object"]
-script = ExtResource("6_x7h34")
-page2_texture = "C:/Users/Harry/Documents/winter-storm/Drawings/Grandad's letter2.svg"
-page1_texture = "C:/Users/Harry/Documents/winter-storm/Drawings/Grandad's letter1.svg"
-
-[node name="continue" type="CollisionShape2D" parent="EntranceHall/Gpletter/Letter Hitbox/inspect/object/arrow"]
-position = Vector2(138.82823, 213.1135)
-shape = SubResource("RectangleShape2D_r38sb")
-
-[node name="back" type="CollisionShape2D" parent="EntranceHall/Gpletter/Letter Hitbox/inspect/object/arrow"]
-position = Vector2(-199.10892, 214.9402)
-shape = SubResource("RectangleShape2D_oor5e")
-
-[node name="backarrow" type="Area2D" parent="EntranceHall/Gpletter/Letter Hitbox/inspect"]
-script = ExtResource("9_035cv")
-parent_path = "Node2D/EntranceHall/Gpletter/Letter Hitbox"
-level = 1
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="EntranceHall/Gpletter/Letter Hitbox/inspect/backarrow"]
-position = Vector2(-374.47098, 259.9985)
-shape = SubResource("RectangleShape2D_vlrqu")
-
 [node name="DoorToFireplace1" type="Area2D" parent="EntranceHall"]
 script = ExtResource("8_x7h34")
 target_room = "res://Fireplace1.tscn"
@@ -120,58 +42,6 @@ script = ExtResource("11_vlrqu")
 position = Vector2(140.65489, 62.10733)
 shape = SubResource("RectangleShape2D_fo6mq")
 
-[node name="Coat" type="Sprite2D" parent="EntranceHall"]
-position = Vector2(-1.2178307, 56.01837)
-scale = Vector2(0.18941717, 0.18941717)
-texture = ExtResource("11_035cv")
-script = ExtResource("12_oor5e")
-
-[node name="Letter Hitbox" type="Area2D" parent="EntranceHall/Coat"]
-position = Vector2(887.2642, -2581.1301)
-scale = Vector2(16.558731, 16.558733)
-script = ExtResource("4_035cv")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="EntranceHall/Coat/Letter Hitbox"]
-position = Vector2(-46.39997, 158.0127)
-scale = Vector2(0.9999988, 0.9999988)
-shape = SubResource("RectangleShape2D_vt135")
-
-[node name="bold" type="Sprite2D" parent="EntranceHall/Coat/Letter Hitbox"]
-visible = false
-position = Vector2(-53.1946, 155.87727)
-scale = Vector2(0.05981592, 0.05981592)
-texture = ExtResource("12_r38sb")
-
-[node name="inspect" type="Sprite2D" parent="EntranceHall/Coat/Letter Hitbox"]
-visible = false
-z_index = 2
-position = Vector2(-45.437164, 139.56741)
-scale = Vector2(0.32085863, 0.31883287)
-texture = ExtResource("6_fltpg")
-
-[node name="object" type="Sprite2D" parent="EntranceHall/Coat/Letter Hitbox/inspect"]
-z_index = 1
-position = Vector2(-35.44442, -7.0889215)
-texture = ExtResource("11_035cv")
-
-[node name="backarrow" type="Area2D" parent="EntranceHall/Coat/Letter Hitbox/inspect"]
-script = ExtResource("9_035cv")
-parent_path = "Node2D/EntranceHall/Coat/Letter Hitbox"
-level = 1
-takeable = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="EntranceHall/Coat/Letter Hitbox/inspect/backarrow"]
-position = Vector2(-374.47098, 259.9985)
-shape = SubResource("RectangleShape2D_vlrqu")
-
-[node name="Label" type="Label" parent="EntranceHall/Coat/Letter Hitbox/inspect"]
-offset_left = -471.90536
-offset_top = -333.65875
-offset_right = -143.10886
-offset_bottom = -277.64157
-text = "My favorite coat.."
-label_settings = SubResource("LabelSettings_oor5e")
-
 [node name="DoorToBedroom" type="Area2D" parent="EntranceHall"]
 script = ExtResource("8_x7h34")
 target_room = "res://Bedroom.tscn"
@@ -180,16 +50,9 @@ target_room = "res://Bedroom.tscn"
 position = Vector2(-1.2178288, 358.63953)
 shape = SubResource("RectangleShape2D_eny3j")
 
-[connection signal="mouse_entered" from="EntranceHall/Gpletter/Letter Hitbox" to="EntranceHall/Gpletter/Letter Hitbox" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="EntranceHall/Gpletter/Letter Hitbox" to="EntranceHall/Gpletter/Letter Hitbox" method="_on_mouse_exited"]
-[connection signal="go_back" from="EntranceHall/Gpletter/Letter Hitbox/inspect/backarrow" to="EntranceHall/Gpletter/Letter Hitbox" method="go_back"]
 [connection signal="mouse_entered" from="EntranceHall/DoorToFireplace1" to="EntranceHall/DoorToFireplace1" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="EntranceHall/DoorToFireplace1" to="EntranceHall/DoorToFireplace1" method="_on_mouse_exited"]
 [connection signal="mouse_entered" from="EntranceHall/DoorToParlor" to="EntranceHall/DoorToParlor" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="EntranceHall/DoorToParlor" to="EntranceHall/DoorToParlor" method="_on_mouse_exited"]
-[connection signal="mouse_entered" from="EntranceHall/Coat/Letter Hitbox" to="EntranceHall/Coat/Letter Hitbox" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="EntranceHall/Coat/Letter Hitbox" to="EntranceHall/Coat/Letter Hitbox" method="_on_mouse_exited"]
-[connection signal="go_back" from="EntranceHall/Coat/Letter Hitbox/inspect/backarrow" to="EntranceHall/Coat/Letter Hitbox" method="go_back"]
-[connection signal="take" from="EntranceHall/Coat/Letter Hitbox/inspect/backarrow" to="EntranceHall/Coat" method="takeItem"]
 [connection signal="mouse_entered" from="EntranceHall/DoorToBedroom" to="EntranceHall/DoorToBedroom" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="EntranceHall/DoorToBedroom" to="EntranceHall/DoorToBedroom" method="_on_mouse_exited"]

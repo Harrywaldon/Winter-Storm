@@ -3,6 +3,12 @@ extends Area2D
 @export var level: int = 0
 @export var AnimationName: String
 
+
+func _ready():
+	Gameevent.level_change.connect(check)
+	mouse_entered.connect(_on_mouse_entered)
+	mouse_exited.connect(_on_mouse_exited)
+	
 func _visiblity_changed():
 	Gameevent.level_change.connect(check)
 	mouse_entered.connect(_on_mouse_entered)
@@ -18,6 +24,7 @@ func _on_mouse_exited():
 	
 	
 func _input_event(_viewport, event, _shape_idx):
+	print("area clicked!")
 	if event is InputEventMouseButton and event.pressed:
 		$inspect.visible = true
 		Gameevent.level += 1
@@ -39,10 +46,11 @@ func go_back():
 			
 
 func check():
-	print("game's level:", Gameevent.level)
 	if Gameevent.level == level:
+		print("making input pickable:", self.name)
 		self.input_pickable = true
 		return
+	print("making not input pickable:", self.name)
 	self.input_pickable = false
 	
 

@@ -37,11 +37,8 @@ func go_back():
 			Gameevent.show_exits.emit()
 
 			
-
 func check():
-	print("checking")
 	if Gameevent.level == level:
-		print("correct level")
 		self.input_pickable = true
 		return
 	self.input_pickable = false

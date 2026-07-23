@@ -17,7 +17,7 @@ func _ready() -> void:
 			await get_tree().create_timer(0.5).timeout
 			color = Color(0.282, 0.644, 0.511, 1.0)
 			await get_tree().create_timer(0.5).timeout
-			color = Color(0.688, 0.545, 0.141, 1.0)
+			color = Color(1.0, 0.545, 0.0, 1.0)
 			await get_tree().create_timer(0.5).timeout
 			color = Color(1.0, 0.608, 1.0, 1.0)
 			await get_tree().create_timer(0.5).timeout

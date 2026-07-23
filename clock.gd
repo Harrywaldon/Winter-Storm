@@ -25,3 +25,6 @@ func release_drag(hand):
 	if active_hand == hand:
 		active_hand.stop_drag()
 		active_hand = null
+
+func deactivate_clock() -> void:
+	get_parent().get_parent().input_pickable = false

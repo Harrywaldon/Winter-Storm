@@ -22,3 +22,8 @@ func _process(delta):
 	if is_dragging:
 		var mouse_pos = get_global_mouse_position()
 		rotation = (mouse_pos - global_position).angle() + Vector2.DOWN.angle()
+		
+func deactivate() -> void:
+	print("deactivated")
+	stop_drag()
+	$Area2D.input_pickable = false

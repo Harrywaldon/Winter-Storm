@@ -1,4 +1,4 @@
-[gd_scene load_steps=54 format=3 uid="uid://dhw3te31byuqi"]
+[gd_scene load_steps=56 format=3 uid="uid://dhw3te31byuqi"]
 
 [ext_resource type="Texture2D" uid="uid://dojqdv6ebtk8q" path="res://Backgrounds/Fireplace1.svg" id="1_0d3yk"]
 [ext_resource type="Script" uid="uid://c15mqv7lfus7w" path="res://blizzard.gd" id="1_607tc"]
@@ -16,7 +16,6 @@
 [ext_resource type="Texture2D" uid="uid://b47njkqernbfk" path="res://Drawings/OLockBox.svg" id="9_klyno"]
 [ext_resource type="Texture2D" uid="uid://dsfiuwdyv07qd" path="res://Drawings/ItemBackground.svg" id="10_8kcs1"]
 [ext_resource type="Texture2D" uid="uid://o2ettxo0h8c4" path="res://Drawings/bold.svg" id="10_klyno"]
-[ext_resource type="Texture2D" uid="uid://daf34is8lpq30" path="res://Drawings/NastyLetter.svg" id="11_vijmi"]
 [ext_resource type="Script" uid="uid://66tcbfi5o7wk" path="res://backarrow.gd" id="12_7vv07"]
 [ext_resource type="Texture2D" uid="uid://dkvyqidui6hu3" path="res://Drawings/OLockBoxBold.svg" id="13_avpg2"]
 [ext_resource type="Texture2D" uid="uid://8xj7lfcyem47" path="res://Drawings/painting.svg" id="13_vgavx"]
@@ -33,7 +32,10 @@
 [ext_resource type="Script" uid="uid://ky7hsjask4cu" path="res://Scripts/ChangeScene.gd" id="21_jniae"]
 [ext_resource type="Texture2D" uid="uid://du8i8ymr4nyty" path="res://Drawings/BoldGloves.svg" id="23_d5lxs"]
 [ext_resource type="Script" uid="uid://bwefcx6mdf6uw" path="res://gloves.gd" id="23_o6uls"]
-[ext_resource type="Texture2D" path="res://Drawings/Grandad's letter1.svg" id="26_d5lxs"]
+[ext_resource type="Texture2D" uid="uid://dhcsxcm4vw1h" path="res://Drawings/Odisturbing.svg" id="28_7rieh"]
+[ext_resource type="Texture2D" uid="uid://eml1srau1k6l" path="res://Drawings/DarkItemBackground.svg" id="28_kkd2k"]
+[ext_resource type="Texture2D" uid="uid://bc5do8n0twhfk" path="res://Drawings/disturbing.svg" id="29_kkd2k"]
+[ext_resource type="Texture2D" uid="uid://b0bregfk6kag8" path="res://Drawings/holidayletter.svg" id="33_7rieh"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_i5e6t"]
 animations = [{
@@ -106,7 +108,7 @@ size = Vector2(64.9215, 28.226746)
 size = Vector2(78.05837, 274.42395)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_y0pps"]
-size = Vector2(1116.9811, 76.79779)
+size = Vector2(1116.9811, 75.47165)
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_607tc")
@@ -269,8 +271,8 @@ light_mask = 2
 visibility_layer = 2
 z_index = 1
 z_as_relative = false
-position = Vector2(4496.2593, -1885.5295)
-scale = Vector2(14.155056, 14.092083)
+position = Vector2(4884.279, -1991.7946)
+scale = Vector2(17.4881, 17.440008)
 texture = ExtResource("10_8kcs1")
 script = ExtResource("18_6s0q0")
 
@@ -454,7 +456,7 @@ visible = false
 z_index = 3
 position = Vector2(-22.126911, 162.05296)
 scale = Vector2(0.15078875, 0.14983673)
-texture = ExtResource("10_8kcs1")
+texture = ExtResource("28_kkd2k")
 
 [node name="object" type="Sprite2D" parent="Fireplace1/OLockBox/LockHitbox/inspect/object2/Letter Hitbox/inspect"]
 position = Vector2(185.16412, 26.950832)
@@ -480,47 +482,51 @@ offset_bottom = -277.64157
 text = "These will keep my fingies nice and warm.."
 label_settings = SubResource("LabelSettings_kkd2k")
 
-[node name="Gpletter" type="Sprite2D" parent="Fireplace1/OLockBox/LockHitbox/inspect"]
-visible = false
+[node name="Odisturbingdrawing" type="Sprite2D" parent="Fireplace1/OLockBox/LockHitbox/inspect"]
 z_index = 2
 z_as_relative = false
-position = Vector2(279.45602, 6.950363)
-scale = Vector2(0.2585551, 0.2585551)
-texture = ExtResource("8_vgavx")
+position = Vector2(234.3518, 125.18692)
+scale = Vector2(0.15, 0.1078318)
+skew = 0.5637413
+texture = ExtResource("28_7rieh")
 
-[node name="Letter Hitbox" type="Area2D" parent="Fireplace1/OLockBox/LockHitbox/inspect/Gpletter"]
+[node name="hitbox" type="Area2D" parent="Fireplace1/OLockBox/LockHitbox/inspect/Odisturbingdrawing"]
 position = Vector2(887.2642, -2581.1301)
 scale = Vector2(16.558731, 16.558733)
 script = ExtResource("9_7vv07")
 level = 1
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Fireplace1/OLockBox/LockHitbox/inspect/Gpletter/Letter Hitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fireplace1/OLockBox/LockHitbox/inspect/Odisturbingdrawing/hitbox"]
 position = Vector2(-54.022102, 164.58807)
 scale = Vector2(0.99999994, 0.99999994)
 shape = SubResource("RectangleShape2D_o6uls")
 
-[node name="bold" type="Sprite2D" parent="Fireplace1/OLockBox/LockHitbox/inspect/Gpletter/Letter Hitbox"]
+[node name="bold" type="Sprite2D" parent="Fireplace1/OLockBox/LockHitbox/inspect/Odisturbingdrawing/hitbox"]
 visible = false
 position = Vector2(-54.80065, 155.87727)
 scale = Vector2(0.05981592, 0.05981592)
-texture = ExtResource("10_klyno")
+texture = ExtResource("28_7rieh")
 
-[node name="inspect" type="Sprite2D" parent="Fireplace1/OLockBox/LockHitbox/inspect/Gpletter/Letter Hitbox"]
+[node name="inspect" type="Sprite2D" parent="Fireplace1/OLockBox/LockHitbox/inspect/Odisturbingdrawing/hitbox"]
 visible = false
-position = Vector2(-117.98136, 155.95776)
-scale = Vector2(0.2349651, 0.23496507)
-texture = ExtResource("10_8kcs1")
+position = Vector2(-180.45514, 72.129875)
+scale = Vector2(0.4038877, 0.70758146)
+skew = -0.3630285
+texture = ExtResource("28_kkd2k")
 
-[node name="object" type="Sprite2D" parent="Fireplace1/OLockBox/LockHitbox/inspect/Gpletter/Letter Hitbox/inspect"]
-texture = ExtResource("26_d5lxs")
+[node name="object" type="Sprite2D" parent="Fireplace1/OLockBox/LockHitbox/inspect/Odisturbingdrawing/hitbox/inspect"]
+position = Vector2(181.05704, -44.263336)
+rotation = 0.43633232
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("29_kkd2k")
 
-[node name="backarrow" type="Area2D" parent="Fireplace1/OLockBox/LockHitbox/inspect/Gpletter/Letter Hitbox/inspect"]
+[node name="backarrow" type="Area2D" parent="Fireplace1/OLockBox/LockHitbox/inspect/Odisturbingdrawing/hitbox/inspect"]
 script = ExtResource("12_7vv07")
-parent_path = "Fireplace1/OLockBox/LockHitbox/inspect2/Gpletter/Letter Hitbox"
+parent_path = "Fireplace1/OLockBox/LockHitbox/inspect/Odisturbingdrawing/hitbox"
 level = 2
 takeable = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Fireplace1/OLockBox/LockHitbox/inspect/Gpletter/Letter Hitbox/inspect/backarrow"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Fireplace1/OLockBox/LockHitbox/inspect/Odisturbingdrawing/hitbox/inspect/backarrow"]
 position = Vector2(-390.78104, 253.68954)
 scale = Vector2(1, 0.9999998)
 shape = SubResource("RectangleShape2D_jablx")
@@ -561,7 +567,7 @@ texture = ExtResource("10_8kcs1")
 
 [node name="object" type="Sprite2D" parent="Fireplace1/Gpletter/Letter Hitbox/inspect"]
 position = Vector2(66.08084, -2.448265)
-texture = ExtResource("11_vijmi")
+texture = ExtResource("33_7rieh")
 
 [node name="backarrow" type="Area2D" parent="Fireplace1/Gpletter/Letter Hitbox/inspect"]
 script = ExtResource("12_7vv07")
@@ -573,8 +579,8 @@ position = Vector2(-374.47098, 259.9985)
 shape = SubResource("RectangleShape2D_607tc")
 
 [node name="Rug" type="Sprite2D" parent="Fireplace1"]
-position = Vector2(-24.393244, 143.92012)
-scale = Vector2(0.30798772, 0.30798772)
+position = Vector2(-16.981133, 150.00002)
+scale = Vector2(0.35294434, 0.35294434)
 texture = ExtResource("15_klyno")
 
 [node name="DoorToHallway" type="Area2D" parent="Fireplace1"]
@@ -590,7 +596,7 @@ script = ExtResource("21_jniae")
 target_room = "res://EntranceHall.tscn"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Fireplace1/DoorToEntranceHall"]
-position = Vector2(-0.9434107, 361.04047)
+position = Vector2(-0.9434107, 360.3774)
 shape = SubResource("RectangleShape2D_y0pps")
 
 [connection signal="mouse_entered" from="Fireplace1/OReindeerPoster/Poster Hitbox" to="Fireplace1/OReindeerPoster/Poster Hitbox" method="_on_mouse_entered"]
@@ -621,9 +627,9 @@ shape = SubResource("RectangleShape2D_y0pps")
 [connection signal="mouse_exited" from="Fireplace1/OLockBox/LockHitbox/inspect/object2/Letter Hitbox" to="Fireplace1/OLockBox/LockHitbox/inspect/object2/Letter Hitbox" method="_on_mouse_exited"]
 [connection signal="go_back" from="Fireplace1/OLockBox/LockHitbox/inspect/object2/Letter Hitbox/inspect/backarrow" to="Fireplace1/OLockBox/LockHitbox/inspect/object2/Letter Hitbox" method="go_back"]
 [connection signal="take" from="Fireplace1/OLockBox/LockHitbox/inspect/object2/Letter Hitbox/inspect/backarrow" to="Fireplace1/OLockBox/LockHitbox/inspect/object2" method="takeItem"]
-[connection signal="mouse_entered" from="Fireplace1/OLockBox/LockHitbox/inspect/Gpletter/Letter Hitbox" to="Fireplace1/OLockBox/LockHitbox/inspect/Gpletter/Letter Hitbox" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="Fireplace1/OLockBox/LockHitbox/inspect/Gpletter/Letter Hitbox" to="Fireplace1/OLockBox/LockHitbox/inspect/Gpletter/Letter Hitbox" method="_on_mouse_exited"]
-[connection signal="go_back" from="Fireplace1/OLockBox/LockHitbox/inspect/Gpletter/Letter Hitbox/inspect/backarrow" to="Fireplace1/OLockBox/LockHitbox/inspect/Gpletter/Letter Hitbox" method="go_back"]
+[connection signal="mouse_entered" from="Fireplace1/OLockBox/LockHitbox/inspect/Odisturbingdrawing/hitbox" to="Fireplace1/OLockBox/LockHitbox/inspect/Odisturbingdrawing/hitbox" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Fireplace1/OLockBox/LockHitbox/inspect/Odisturbingdrawing/hitbox" to="Fireplace1/OLockBox/LockHitbox/inspect/Odisturbingdrawing/hitbox" method="_on_mouse_exited"]
+[connection signal="go_back" from="Fireplace1/OLockBox/LockHitbox/inspect/Odisturbingdrawing/hitbox/inspect/backarrow" to="Fireplace1/OLockBox/LockHitbox/inspect/Odisturbingdrawing/hitbox" method="go_back"]
 [connection signal="mouse_entered" from="Fireplace1/Gpletter/Letter Hitbox" to="Fireplace1/Gpletter/Letter Hitbox" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Fireplace1/Gpletter/Letter Hitbox" to="Fireplace1/Gpletter/Letter Hitbox" method="_on_mouse_exited"]
 [connection signal="go_back" from="Fireplace1/Gpletter/Letter Hitbox/inspect/backarrow" to="Fireplace1/Gpletter/Letter Hitbox" method="go_back"]

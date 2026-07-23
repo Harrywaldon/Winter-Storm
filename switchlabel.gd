@@ -18,5 +18,11 @@ func _ready() -> void:
 	elif not Gameevent.boots_taken:
 		text = "I am without my trusty boots.."
 	
+	elif not Gameevent.hat_taken:
+		text = "I am not wearing my beanie.."
+	
 	else:
-		return
+		var ani_tween := create_tween()
+		ani_tween.tween_property(self, "modulate", Color(0.0, 0.0, 0.0, 1.0), 5)
+		get_tree().change_scene_to_file("res://Ending.tscn")
+		

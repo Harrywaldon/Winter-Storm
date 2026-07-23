@@ -84,7 +84,7 @@ fill_from = Vector2(0.4871795, 0.50427353)
 fill_to = Vector2(0.50427353, 1)
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_jkb1d"]
-polygon = PackedVector2Array(162, -33, 97, 76, 97.00012, -30.607117, 97, -91, 269, -90, 275, 62, 198, -34)
+polygon = PackedVector2Array(169, -36, 102, 81, 97.00012, -30.607117, 97, -91, 269, -90, 254, 82, 193, -36)
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_44m7n")
@@ -445,18 +445,19 @@ shape = SubResource("RectangleShape2D_ows5y")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 light_mask = 3
 visibility_layer = 3
-position = Vector2(182, 11)
+position = Vector2(232, -20)
 shape = SubResource("RectangleShape2D_jkb1d")
 
 [node name="PointLight2D" type="PointLight2D" parent="."]
-position = Vector2(176.99998, -21.000002)
-scale = Vector2(2.6874998, 2.8945313)
-energy = 0.32
+position = Vector2(232, -63.00001)
+scale = Vector2(4.7187495, 7.1419964)
+energy = 0.7
 shadow_enabled = true
 texture = SubResource("GradientTexture2D_v0qcp")
 script = ExtResource("16_e65ip")
 
 [node name="LightOccluder2D" type="LightOccluder2D" parent="."]
+position = Vector2(51, -30)
 occluder = SubResource("OccluderPolygon2D_jkb1d")
 
 [connection signal="mouse_entered" from="Hallway3/OWardrobe/LockHitbox" to="Hallway3/OWardrobe/LockHitbox" method="_on_mouse_entered"]

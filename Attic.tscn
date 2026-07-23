@@ -1,4 +1,4 @@
-[gd_scene load_steps=35 format=3 uid="uid://pn8v363jp8gl"]
+[gd_scene load_steps=34 format=3 uid="uid://pn8v363jp8gl"]
 
 [ext_resource type="Texture2D" uid="uid://d3ahqb2kwb7il" path="res://Backgrounds/Attic.svg" id="1_0g8aa"]
 [ext_resource type="Script" uid="uid://b6apsg3cdnkb3" path="res://Scripts/background.gd" id="2_qviic"]
@@ -14,7 +14,6 @@
 [ext_resource type="Script" uid="uid://c2cqloinjsx6c" path="res://clockhand.gd" id="8_u8e0d"]
 [ext_resource type="Script" uid="uid://66tcbfi5o7wk" path="res://backarrow.gd" id="10_lr0v6"]
 [ext_resource type="Script" uid="uid://tius5vein11n" path="res://clock_area.gd" id="10_wcbcu"]
-[ext_resource type="Script" uid="uid://bq22fxxng4e1v" path="res://area_2d.gd" id="14_4qyjm"]
 [ext_resource type="Texture2D" uid="uid://duyfjknlftjy5" path="res://Drawings/BoldOpenGrandfatherClock.svg" id="14_x7d4h"]
 [ext_resource type="Texture2D" uid="uid://limr6esng6gv" path="res://Drawings/InsideWardrobe.svg" id="15_du5ub"]
 [ext_resource type="AudioStream" uid="uid://omq4draxh1so" path="res://Audio/universfield-single-church-bell-156463.mp3" id="16_tniba"]
@@ -40,7 +39,7 @@ size = Vector2(259.20325, 165.50066)
 size = Vector2(264.17065, 618.1553)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n8738"]
-size = Vector2(25.970032, 44.304783)
+size = Vector2(19.572977, 42.47567)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ikcsf"]
 size = Vector2(288.61652, 174.14418)
@@ -206,7 +205,7 @@ shape = SubResource("RectangleShape2D_wcbcu")
 visible = false
 position = Vector2(-1.2178288, 1.2177542)
 scale = Vector2(1.2177914, 1.2177914)
-script = ExtResource("14_4qyjm")
+script = ExtResource("4_v7h0t")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Attic/Clock/Area2D"]
 position = Vector2(-12.194107, 1.3838425)
@@ -240,8 +239,8 @@ script = ExtResource("4_v7h0t")
 level = 1
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Attic/Clock/Area2D/inspect/object2/Letter Hitbox"]
-position = Vector2(-55.124546, 155.93172)
-scale = Vector2(0.99999964, 0.99999964)
+position = Vector2(-54.37819, 156.84627)
+scale = Vector2(0.9999997, 0.9999997)
 shape = SubResource("RectangleShape2D_n8738")
 
 [node name="bold" type="Sprite2D" parent="Attic/Clock/Area2D/inspect/object2/Letter Hitbox"]
@@ -315,6 +314,11 @@ texture = ExtResource("23_jpbfp")
 [connection signal="area_shape_entered" from="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Hand4/Area2D" to="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Answer" method="_on_area_entered"]
 [connection signal="area_shape_exited" from="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Hand4/Area2D" to="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Answer" method="_on_area_exited"]
 [connection signal="solved" from="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Answer" to="Attic/Clock" method="puzzle_solved"]
+[connection signal="solved" from="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Answer" to="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock" method="deactivate_clock"]
+[connection signal="solved" from="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Answer" to="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Hand1" method="deactivate"]
+[connection signal="solved" from="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Answer" to="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Hand2" method="deactivate"]
+[connection signal="solved" from="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Answer" to="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Hand3" method="deactivate"]
+[connection signal="solved" from="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Answer" to="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Hand4" method="deactivate"]
 [connection signal="go_back" from="Attic/Clock/ClockFace/Clock Hitbox/inspect/backarrow" to="Attic/Clock/ClockFace/Clock Hitbox" method="go_back"]
 [connection signal="mouse_entered" from="Attic/Clock/Area2D" to="Attic/Clock/Area2D" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Attic/Clock/Area2D" to="Attic/Clock/Area2D" method="_on_mouse_exited"]

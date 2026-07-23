@@ -35,6 +35,8 @@ var sound_player = AudioStreamPlayer.new()
 var steps_sound = preload('res://Audio/steps.mp3')
 var steps_player = AudioStreamPlayer.new()
 
+var bedroom_scene_played = false
+
 func _ready():
 	activate_monster.connect(change_parlor)
 	add_child(sound_player)
@@ -56,7 +58,10 @@ func play_steps() -> void:
 	steps_player.play()
 	await get_tree().create_timer(1.0).timeout
 	return
-
+	
+func adjust_blizzard() -> void:
+	var blizzard_tween := get_tree().create_tween()
+	blizzard_tween.tween_property(sound_player, "volume_db", 0, 5)
 	
 	
 	

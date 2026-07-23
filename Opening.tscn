@@ -1,0 +1,88 @@
+[gd_scene load_steps=12 format=3 uid="uid://blg7hvkcgepju"]
+
+[ext_resource type="Texture2D" uid="uid://ha6ym326r60x" path="res://Drawings/Snow/Snowy.svg" id="1_ahqxp"]
+[ext_resource type="Script" uid="uid://c6hokfvtvm57b" path="res://opening_label.gd" id="1_hwa81"]
+[ext_resource type="Texture2D" uid="uid://cog87v2g75v74" path="res://Drawings/Snow/Snowy2.svg" id="2_86gsx"]
+[ext_resource type="Texture2D" uid="uid://cvidtj8b4cjuh" path="res://Drawings/Snow/Snowy3.svg" id="3_hwa81"]
+[ext_resource type="Texture2D" uid="uid://cxwl7e41bwy2x" path="res://Drawings/Snow/Snowy4.svg" id="4_r3fmk"]
+[ext_resource type="Script" uid="uid://bhsl6rffs7cre" path="res://opening.gd" id="5_86gsx"]
+[ext_resource type="Texture2D" uid="uid://dandad0tha014" path="res://Drawings/Snow/Snowy5.svg" id="5_bu66w"]
+[ext_resource type="Script" uid="uid://dsrb7pff4pw1g" path="res://button.gd" id="7_r3fmk"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h7o3h"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ahqxp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_86gsx")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_hwa81")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_r3fmk")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_bu66w")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="Theme" id="Theme_h7o3h"]
+default_font_size = 24
+
+[sub_resource type="LabelSettings" id="LabelSettings_86gsx"]
+font_size = 26
+
+[node name="Node2D" type="Node2D"]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+modulate = Color(0, 0, 0, 1)
+sprite_frames = SubResource("SpriteFrames_h7o3h")
+script = ExtResource("5_86gsx")
+
+[node name="Button" type="Button" parent="AnimatedSprite2D"]
+offset_left = 302.27274
+offset_top = 252.0
+offset_right = 515.0
+offset_bottom = 342.0
+theme = SubResource("Theme_h7o3h")
+text = "Continue"
+script = ExtResource("7_r3fmk")
+scene = "res://Bedroom.tscn"
+
+[node name="Camera2D" type="Camera2D" parent="."]
+scale = Vector2(1, 1.5)
+zoom = Vector2(1.06, 1.06)
+
+[node name="Label" type="Label" parent="."]
+modulate = Color(0, 0, 0, 1)
+z_index = 1
+offset_left = -2750.0
+offset_top = -328.0
+offset_right = 2789.0
+offset_bottom = 215.0
+text = "Hey Jason,
+
+I know I said your parents will be home sometime soon, but the weather just keeps 
+getting worse. To be honest, I don't know when they will be back. I don't know why 
+they decided to even go on a trip without you in this kind of weather, or why they 
+wanted me to look after you for this long without any communication. 
+
+For now, I have to ask you to please stay in your room until I figure this out. I know 
+it's boring, but it's safe and I don't want you getting hurt.
+
+I will bring you food and water, but I have to go for a while to make sure we aren't 
+in danger.
+
+Do not leave your room until I say so."
+label_settings = SubResource("LabelSettings_86gsx")
+horizontal_alignment = 1
+script = ExtResource("1_hwa81")
+
+[connection signal="pressed" from="AnimatedSprite2D/Button" to="Label" method="button_pressed"]
+[connection signal="pressed" from="AnimatedSprite2D/Button" to="AnimatedSprite2D/Button" method="button_pressed"]

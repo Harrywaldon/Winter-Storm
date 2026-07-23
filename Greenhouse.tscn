@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://b5epcepf7sw56"]
+[gd_scene load_steps=41 format=3 uid="uid://b5epcepf7sw56"]
 
 [ext_resource type="Texture2D" uid="uid://c3qwdwny3a2er" path="res://Backgrounds/Greenhouse.svg" id="1_8ykt6"]
 [ext_resource type="Script" uid="uid://c15mqv7lfus7w" path="res://blizzard.gd" id="1_dvsky"]
@@ -7,16 +7,26 @@
 [ext_resource type="Texture2D" uid="uid://ha6ym326r60x" path="res://Drawings/Snow/Snowy.svg" id="4_mfkrd"]
 [ext_resource type="Script" uid="uid://cupol2mfo3lxp" path="res://animation.gd" id="5_6ucx6"]
 [ext_resource type="Texture2D" uid="uid://cog87v2g75v74" path="res://Drawings/Snow/Snowy2.svg" id="5_b3iyl"]
+[ext_resource type="Texture2D" uid="uid://dandad0tha014" path="res://Drawings/Snow/Snowy5.svg" id="6_j7qs6"]
 [ext_resource type="Texture2D" uid="uid://cvidtj8b4cjuh" path="res://Drawings/Snow/Snowy3.svg" id="6_xx58a"]
 [ext_resource type="Texture2D" uid="uid://cxwl7e41bwy2x" path="res://Drawings/Snow/Snowy4.svg" id="7_cgvtf"]
 [ext_resource type="Script" uid="uid://b6apsg3cdnkb3" path="res://Scripts/background.gd" id="7_mfkrd"]
 [ext_resource type="Texture2D" uid="uid://bkog1gyt3yij5" path="res://Drawings/BoldBrokenGlass.svg" id="8_6ucx6"]
+[ext_resource type="Texture2D" uid="uid://dmwrruxe0mx2g" path="res://Drawings/CloseSnow/Snow.svg" id="8_fu8td"]
+[ext_resource type="Texture2D" uid="uid://iqc3ualci6os" path="res://Drawings/CloseSnow/Snow1.svg" id="9_dadoi"]
 [ext_resource type="Texture2D" uid="uid://cvxokk3q8ftqf" path="res://Drawings/Arrow.svg" id="9_dvsky"]
+[ext_resource type="Texture2D" uid="uid://baxylyi2lb0ku" path="res://Drawings/CloseSnow/Snow3.svg" id="10_0ihk1"]
 [ext_resource type="Script" uid="uid://66tcbfi5o7wk" path="res://backarrow.gd" id="10_nwqoo"]
+[ext_resource type="Texture2D" uid="uid://dy12p250rjp45" path="res://Drawings/CloseSnow/Snow4.svg" id="11_b4k2b"]
 [ext_resource type="Texture2D" uid="uid://llphqfm1khya" path="res://Drawings/WindowGreenhouse.svg" id="11_nwqoo"]
+[ext_resource type="Texture2D" uid="uid://cxl2xe4wbngxm" path="res://Drawings/CloseSnow/Snow5.svg" id="12_2yaus"]
 [ext_resource type="Script" uid="uid://bjaa7ofr2nsa" path="res://Scripts/flicker.gd" id="12_kedei"]
+[ext_resource type="Texture2D" uid="uid://c1ftymfjyk58f" path="res://Drawings/CloseSnow/Snow6.svg" id="13_2yaus"]
 [ext_resource type="Texture2D" uid="uid://d3k8rpukih72q" path="res://Drawings/Okey.svg" id="14_1ki7v"]
+[ext_resource type="Texture2D" uid="uid://cv64fn32j1ia7" path="res://Drawings/CloseSnow/Snow7.svg" id="14_xd853"]
 [ext_resource type="Script" uid="uid://cnx3rj60mp568" path="res://Scripts/GreenhouseKey.gd" id="15_dvsky"]
+[ext_resource type="Texture2D" uid="uid://drvec36bo8tnp" path="res://Drawings/CloseSnow/Snow8.svg" id="15_qdr7j"]
+[ext_resource type="Texture2D" uid="uid://cegn2d24ot8x0" path="res://Drawings/CloseSnow/Snow9.svg" id="16_ms2sg"]
 [ext_resource type="Texture2D" uid="uid://ccrk516m43ny4" path="res://Drawings/OkeyBold.svg" id="16_nwqoo"]
 [ext_resource type="Texture2D" uid="uid://dm3u0aggupavj" path="res://Drawings/keypickup.svg" id="17_670rw"]
 
@@ -34,31 +44,69 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("7_cgvtf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_j7qs6")
 }],
 "loop": true,
 "name": &"snow",
-"speed": 5.0
+"speed": 6.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_670rw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("8_fu8td")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_dadoi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_0ihk1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_b4k2b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_2yaus")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_2yaus")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_xd853")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_qdr7j")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_ms2sg")
+}],
+"loop": true,
+"name": &"default",
+"speed": 8.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2orcl"]
 size = Vector2(96.007256, 353.04578)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fu8td"]
+size = Vector2(314.4057, 622.3025)
+
 [sub_resource type="LabelSettings" id="LabelSettings_6ucx6"]
 font_size = 28
 font_color = Color(0, 0, 0, 1)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_4iswx"]
-size = Vector2(260.11734, 400.193)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tjww8"]
 size = Vector2(1043.4609, 567.39795)
 
-[sub_resource type="Gradient" id="Gradient_8kcs1"]
+[sub_resource type="Gradient" id="Gradient_86f4n"]
 offsets = PackedFloat32Array(0, 0.7375566)
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_6ucx6"]
-gradient = SubResource("Gradient_8kcs1")
+gradient = SubResource("Gradient_86f4n")
 fill = 1
 fill_from = Vector2(0.5186916, 0.47196263)
 
@@ -78,7 +126,7 @@ volume = 0
 
 [node name="Camera2D" type="Camera2D" parent="."]
 
-[node name="Animation" type="AnimatedSprite2D" parent="."]
+[node name="Animations" type="AnimatedSprite2D" parent="."]
 z_as_relative = false
 position = Vector2(-5, -187)
 scale = Vector2(0.8683049, 0.62027717)
@@ -86,29 +134,42 @@ sprite_frames = SubResource("SpriteFrames_w6jwl")
 animation = &"snow"
 script = ExtResource("5_6ucx6")
 
-[node name="Hallway3" type="Sprite2D" parent="Animation"]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Animations"]
+position = Vector2(4.9666147, -26.197971)
+scale = Vector2(0.95720327, 1.0426395)
+sprite_frames = SubResource("SpriteFrames_670rw")
+script = ExtResource("5_6ucx6")
+
+[node name="Hallway3" type="Sprite2D" parent="Animations"]
+z_index = 1
 position = Vector2(2.3033388, 293.4173)
 scale = Vector2(1.2247196, 1.6891888)
 texture = ExtResource("1_8ykt6")
 script = ExtResource("7_mfkrd")
 
-[node name="DoorToBrokenParlor" type="Area2D" parent="Animation/Hallway3"]
+[node name="DoorToBrokenParlor" type="Area2D" parent="Animations/Hallway3"]
 collision_mask = 2
 script = ExtResource("2_6ucx6")
 target_room = "res://BrokenParlor.tscn"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Animation/Hallway3/DoorToBrokenParlor"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Animations/Hallway3/DoorToBrokenParlor"]
 y_sort_enabled = true
 position = Vector2(518.4861, 43.470917)
 scale = Vector2(1, 0.9999999)
 shape = SubResource("RectangleShape2D_2orcl")
 
-[node name="LookOutside" type="Area2D" parent="Animation/Hallway3"]
+[node name="LookOutside" type="Area2D" parent="Animations/Hallway3"]
 collision_mask = 2
 script = ExtResource("3_kedei")
 AnimationName = "snow"
 
-[node name="Animation" type="AnimatedSprite2D" parent="Animation/Hallway3/LookOutside"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Animations/Hallway3/LookOutside"]
+z_index = 1
+position = Vector2(-8.933362, -139.34424)
+scale = Vector2(0.81651366, 0.5920001)
+shape = SubResource("RectangleShape2D_fu8td")
+
+[node name="Animation" type="AnimatedSprite2D" parent="Animations/Hallway3/LookOutside"]
 visible = false
 z_index = 1
 z_as_relative = false
@@ -116,8 +177,9 @@ position = Vector2(-1.068682, -1.3009377)
 scale = Vector2(0.99671453, 1.0032768)
 sprite_frames = SubResource("SpriteFrames_w6jwl")
 animation = &"snow"
+script = ExtResource("5_6ucx6")
 
-[node name="Label" type="Label" parent="Animation/Hallway3/LookOutside/Animation"]
+[node name="Label" type="Label" parent="Animations/Hallway3/LookOutside/Animation"]
 offset_left = -81.67468
 offset_top = 296.4527
 offset_right = 369.3987
@@ -125,105 +187,107 @@ offset_bottom = 366.34537
 text = "Wow, it looks really cold outside"
 label_settings = SubResource("LabelSettings_6ucx6")
 
-[node name="Sprite2D" type="Sprite2D" parent="Animation/Hallway3/LookOutside/Animation"]
+[node name="glass" type="Sprite2D" parent="Animations/Hallway3/LookOutside/Animation"]
+z_index = 1
 position = Vector2(67.87256, -99.605896)
 scale = Vector2(2.0068946, 2.0068946)
 texture = ExtResource("11_nwqoo")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Animation/Hallway3/LookOutside"]
-z_index = 10
-y_sort_enabled = true
-position = Vector2(-14.944672, -144.13965)
-scale = Vector2(1, 0.99999994)
-shape = SubResource("RectangleShape2D_4iswx")
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Animations/Hallway3/LookOutside/Animation"]
+position = Vector2(2.0155754, -10.118917)
+scale = Vector2(1.0686306, 1.121426)
+sprite_frames = SubResource("SpriteFrames_670rw")
+script = ExtResource("5_6ucx6")
 
-[node name="bold" type="Sprite2D" parent="Animation/Hallway3/LookOutside"]
+[node name="bold" type="Sprite2D" parent="Animations/Hallway3/LookOutside"]
 visible = false
 position = Vector2(-11.303984, -136.74786)
 scale = Vector2(0.6055567, 0.60555667)
 texture = ExtResource("8_6ucx6")
 
-[node name="inspect" type="Sprite2D" parent="Animation/Hallway3/LookOutside"]
+[node name="inspect" type="Sprite2D" parent="Animations/Hallway3/LookOutside"]
 visible = false
 z_index = 1
 position = Vector2(-393.13712, 277.9616)
 scale = Vector2(0.29984486, 0.29984486)
 texture = ExtResource("9_dvsky")
 
-[node name="backarrow" type="Area2D" parent="Animation/Hallway3/LookOutside/inspect"]
+[node name="backarrow" type="Area2D" parent="Animations/Hallway3/LookOutside/inspect"]
 z_index = 2
 script = ExtResource("10_nwqoo")
 parent_path = "Hallway3/LookOutside"
 level = 1
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Animation/Hallway3/LookOutside/inspect/backarrow"]
-position = Vector2(2.9511719, 63.371643)
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Animations/Hallway3/LookOutside/inspect/backarrow"]
+position = Vector2(2.9509277, 63.371704)
+scale = Vector2(1.0000001, 1)
 shape = SubResource("RectangleShape2D_tjww8")
 
-[node name="PointLight2D" type="PointLight2D" parent="Animation/Hallway3"]
+[node name="PointLight2D" type="PointLight2D" parent="Animations/Hallway3"]
 z_index = 100
-position = Vector2(69.07849, 1120.387)
+position = Vector2(-1.8806992, -128.84583)
 scale = Vector2(41.78981, 28.918533)
 color = Color(0.75686276, 0.95686275, 0.9607843, 1)
 energy = 0.09
 texture = SubResource("GradientTexture2D_6ucx6")
 script = ExtResource("12_kedei")
 maxenergy = 0.12
+metadata/_edit_lock_ = true
 
-[node name="DoorToGarage" type="Area2D" parent="Animation/Hallway3"]
+[node name="DoorToGarage" type="Area2D" parent="Animations/Hallway3"]
 script = ExtResource("2_6ucx6")
 target_room = "res://Garage.tscn"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Animation/Hallway3/DoorToGarage"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Animations/Hallway3/DoorToGarage"]
 position = Vector2(-531.16144, 95.9158)
 shape = SubResource("RectangleShape2D_kedei")
 
-[node name="Key" type="Sprite2D" parent="Animation/Hallway3"]
+[node name="Key" type="Sprite2D" parent="Animations/Hallway3"]
 position = Vector2(-390.21417, 56.12957)
 scale = Vector2(0.03308795, 0.033087946)
 texture = ExtResource("14_1ki7v")
 script = ExtResource("15_dvsky")
 
-[node name="KeyHitbox" type="Area2D" parent="Animation/Hallway3/Key"]
+[node name="KeyHitbox" type="Area2D" parent="Animations/Hallway3/Key"]
 position = Vector2(887.2642, -2581.1301)
 scale = Vector2(16.558731, 16.558733)
 script = ExtResource("3_kedei")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Animation/Hallway3/Key/KeyHitbox"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Animations/Hallway3/Key/KeyHitbox"]
 position = Vector2(-58.54007, 153.69946)
 rotation = -1.1938052
 shape = SubResource("CapsuleShape2D_j7qs6")
 
-[node name="bold" type="Sprite2D" parent="Animation/Hallway3/Key/KeyHitbox"]
+[node name="bold" type="Sprite2D" parent="Animations/Hallway3/Key/KeyHitbox"]
 visible = false
 position = Vector2(-54.80065, 155.87727)
 scale = Vector2(0.05981592, 0.05981592)
 texture = ExtResource("16_nwqoo")
 
-[node name="inspect" type="Sprite2D" parent="Animation/Hallway3/Key/KeyHitbox"]
+[node name="inspect" type="Sprite2D" parent="Animations/Hallway3/Key/KeyHitbox"]
 visible = false
 position = Vector2(666.06885, 52.75226)
 scale = Vector2(1.8300136, 1.8268794)
 texture = ExtResource("17_670rw")
 
-[node name="backarrow" type="Area2D" parent="Animation/Hallway3/Key/KeyHitbox/inspect"]
+[node name="backarrow" type="Area2D" parent="Animations/Hallway3/Key/KeyHitbox/inspect"]
 script = ExtResource("10_nwqoo")
 parent_path = "Parlor/Key/KeyHitbox"
 level = 1
 takeable = true
 item_name = "key"
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Animation/Hallway3/Key/KeyHitbox/inspect/backarrow"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Animations/Hallway3/Key/KeyHitbox/inspect/backarrow"]
 position = Vector2(-314.18243, 233.25882)
 shape = SubResource("RectangleShape2D_ug3bt")
 
-[connection signal="mouse_entered" from="Animation/Hallway3/DoorToBrokenParlor" to="Animation/Hallway3/DoorToBrokenParlor" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="Animation/Hallway3/DoorToBrokenParlor" to="Animation/Hallway3/DoorToBrokenParlor" method="_on_mouse_exited"]
-[connection signal="mouse_entered" from="Animation/Hallway3/LookOutside" to="Animation/Hallway3/LookOutside" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="Animation/Hallway3/LookOutside" to="Animation/Hallway3/LookOutside" method="_on_mouse_exited"]
-[connection signal="go_back" from="Animation/Hallway3/LookOutside/inspect/backarrow" to="Animation/Hallway3" method="hide_animation"]
-[connection signal="go_back" from="Animation/Hallway3/LookOutside/inspect/backarrow" to="Animation/Hallway3/LookOutside" method="go_back"]
-[connection signal="mouse_entered" from="Animation/Hallway3/Key/KeyHitbox" to="Animation/Hallway3/Key/KeyHitbox" method="_on_mouse_entered"]
-[connection signal="mouse_exited" from="Animation/Hallway3/Key/KeyHitbox" to="Animation/Hallway3/Key/KeyHitbox" method="_on_mouse_exited"]
-[connection signal="go_back" from="Animation/Hallway3/Key/KeyHitbox/inspect/backarrow" to="Animation/Hallway3/Key/KeyHitbox" method="go_back"]
-[connection signal="take" from="Animation/Hallway3/Key/KeyHitbox/inspect/backarrow" to="Animation/Hallway3/Key" method="takeItem"]
+[connection signal="mouse_entered" from="Animations/Hallway3/DoorToBrokenParlor" to="Animations/Hallway3/DoorToBrokenParlor" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Animations/Hallway3/DoorToBrokenParlor" to="Animations/Hallway3/DoorToBrokenParlor" method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="Animations/Hallway3/LookOutside" to="Animations/Hallway3/LookOutside" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Animations/Hallway3/LookOutside" to="Animations/Hallway3/LookOutside" method="_on_mouse_exited"]
+[connection signal="go_back" from="Animations/Hallway3/LookOutside/inspect/backarrow" to="Animations/Hallway3" method="hide_animation"]
+[connection signal="go_back" from="Animations/Hallway3/LookOutside/inspect/backarrow" to="Animations/Hallway3/LookOutside" method="go_back"]
+[connection signal="mouse_entered" from="Animations/Hallway3/Key/KeyHitbox" to="Animations/Hallway3/Key/KeyHitbox" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Animations/Hallway3/Key/KeyHitbox" to="Animations/Hallway3/Key/KeyHitbox" method="_on_mouse_exited"]
+[connection signal="go_back" from="Animations/Hallway3/Key/KeyHitbox/inspect/backarrow" to="Animations/Hallway3/Key/KeyHitbox" method="go_back"]
+[connection signal="take" from="Animations/Hallway3/Key/KeyHitbox/inspect/backarrow" to="Animations/Hallway3/Key" method="takeItem"]

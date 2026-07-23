@@ -1,0 +1,130 @@
+[gd_scene load_steps=26 format=3 uid="uid://ct1fa5dju2y6r"]
+
+[ext_resource type="Script" uid="uid://c15mqv7lfus7w" path="res://blizzard.gd" id="1_fno5s"]
+[ext_resource type="Texture2D" uid="uid://ha6ym326r60x" path="res://Drawings/Snow/Snowy.svg" id="1_rj42i"]
+[ext_resource type="Texture2D" uid="uid://cog87v2g75v74" path="res://Drawings/Snow/Snowy2.svg" id="2_qg73n"]
+[ext_resource type="Texture2D" uid="uid://cvidtj8b4cjuh" path="res://Drawings/Snow/Snowy3.svg" id="3_kusee"]
+[ext_resource type="Texture2D" uid="uid://cxwl7e41bwy2x" path="res://Drawings/Snow/Snowy4.svg" id="4_gafli"]
+[ext_resource type="Texture2D" uid="uid://dandad0tha014" path="res://Drawings/Snow/Snowy5.svg" id="5_t6o8d"]
+[ext_resource type="Texture2D" uid="uid://clkiu0u8wjr1j" path="res://Drawings/Ending/Face.svg" id="8_f4bhq"]
+[ext_resource type="Script" uid="uid://t41nxaq28jep" path="res://closing.gd" id="12_fno5s"]
+[ext_resource type="Texture2D" uid="uid://dut8qiw24ftp8" path="res://Drawings/Ending/Ground.svg" id="13_01mlp"]
+[ext_resource type="Texture2D" uid="uid://bow8c6pxr1kfo" path="res://Drawings/CloseSnow/Snow2.svg" id="13_3mju1"]
+[ext_resource type="Texture2D" uid="uid://dmwrruxe0mx2g" path="res://Drawings/CloseSnow/Snow.svg" id="14_f7sow"]
+[ext_resource type="Texture2D" uid="uid://cfw48rkglyol3" path="res://Drawings/Ending/Dead Linda.svg" id="14_phqlp"]
+[ext_resource type="Texture2D" uid="uid://iqc3ualci6os" path="res://Drawings/CloseSnow/Snow1.svg" id="15_phqlp"]
+[ext_resource type="Texture2D" uid="uid://baxylyi2lb0ku" path="res://Drawings/CloseSnow/Snow3.svg" id="16_3mju1"]
+[ext_resource type="Texture2D" uid="uid://c1ftymfjyk58f" path="res://Drawings/CloseSnow/Snow6.svg" id="17_d5nog"]
+[ext_resource type="Texture2D" uid="uid://dy12p250rjp45" path="res://Drawings/CloseSnow/Snow4.svg" id="17_vmnrm"]
+[ext_resource type="Texture2D" uid="uid://cv64fn32j1ia7" path="res://Drawings/CloseSnow/Snow7.svg" id="18_5qdgw"]
+[ext_resource type="Texture2D" uid="uid://cxl2xe4wbngxm" path="res://Drawings/CloseSnow/Snow5.svg" id="18_d5nog"]
+[ext_resource type="Script" uid="uid://cupol2mfo3lxp" path="res://animation.gd" id="19_5qdgw"]
+[ext_resource type="Texture2D" uid="uid://drvec36bo8tnp" path="res://Drawings/CloseSnow/Snow8.svg" id="19_a02wm"]
+[ext_resource type="AudioStream" uid="uid://b751pvcxadw0a" path="res://Audio/garage.mp3" id="20_01mlp"]
+[ext_resource type="Texture2D" uid="uid://cegn2d24ot8x0" path="res://Drawings/CloseSnow/Snow9.svg" id="20_gwnwl"]
+[ext_resource type="AudioStream" uid="uid://s5v6xv0v3i0u" path="res://Audio/snowyfootsteps.mp3" id="22_3mju1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_h7o3h"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_rj42i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_qg73n")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_kusee")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_gafli")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_t6o8d")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a02wm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_f7sow")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_phqlp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_3mju1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_3mju1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_vmnrm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_d5nog")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_d5nog")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_5qdgw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_a02wm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_gwnwl")
+}],
+"loop": true,
+"name": &"default",
+"speed": 6.0
+}]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_fno5s")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_h7o3h")
+script = ExtResource("12_fno5s")
+metadata/_edit_lock_ = true
+
+[node name="Face" type="Sprite2D" parent="AnimatedSprite2D"]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(-8.999992, -72)
+scale = Vector2(0.22166246, 0.22166246)
+texture = ExtResource("8_f4bhq")
+
+[node name="Ground" type="Sprite2D" parent="AnimatedSprite2D"]
+texture = ExtResource("13_01mlp")
+
+[node name="Linda" type="Sprite2D" parent="AnimatedSprite2D/Ground"]
+modulate = Color(1, 1, 1, 0)
+position = Vector2(-6, 211.00002)
+scale = Vector2(0.05, 0.034)
+texture = ExtResource("14_phqlp")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="AnimatedSprite2D"]
+position = Vector2(1.9999962, -24.499996)
+scale = Vector2(1.0044522, 1.061713)
+sprite_frames = SubResource("SpriteFrames_a02wm")
+script = ExtResource("19_5qdgw")
+metadata/_edit_lock_ = true
+
+[node name="Garage" type="AudioStreamPlayer" parent="AnimatedSprite2D"]
+stream = ExtResource("20_01mlp")
+
+[node name="Footsteps" type="AudioStreamPlayer" parent="AnimatedSprite2D"]
+stream = ExtResource("22_3mju1")
+volume_db = -10.0
+parameters/looping = true
+
+[node name="Camera2D" type="Camera2D" parent="."]
+scale = Vector2(1, 1.5)
+zoom = Vector2(1.06, 1.06)
+
+[connection signal="finished" from="AnimatedSprite2D/Garage" to="AnimatedSprite2D" method="_on_garage_finish"]

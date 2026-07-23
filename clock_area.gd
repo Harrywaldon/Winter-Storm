@@ -6,8 +6,10 @@ var area7: int = 0
 var area8: int = 0
 
 signal solved
+var deactivate = false
 
 func _on_area_entered(area_rid: RID, area: Area2D, area_shape_index: int, local_shape_index: int) -> void:
+
 	if area.name == "Answer":
 		print("entered")
 		if area_shape_index == 0:

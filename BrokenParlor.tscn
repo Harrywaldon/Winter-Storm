@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://bqtnhjf36mafg"]
+[gd_scene load_steps=24 format=3 uid="uid://bqtnhjf36mafg"]
 
 [ext_resource type="Texture2D" uid="uid://b3fd0551lmfnd" path="res://Backgrounds/BrokenParlor.svg" id="1_8munp"]
 [ext_resource type="Script" uid="uid://c15mqv7lfus7w" path="res://blizzard.gd" id="1_fwibq"]
@@ -9,7 +9,6 @@
 [ext_resource type="Script" uid="uid://bt66rckqff5sq" path="res://togglelight.gd" id="11_i5gky"]
 [ext_resource type="Texture2D" uid="uid://dsfiuwdyv07qd" path="res://Drawings/ItemBackground.svg" id="11_mygnf"]
 [ext_resource type="Texture2D" uid="uid://bvasryg7mw1pt" path="res://Drawings/More Clocks/inspect5oclock.svg" id="12_8munp"]
-[ext_resource type="Script" uid="uid://c8o0ym6hbftu4" path="res://Scripts/LightChange.gd" id="12_mo6dr"]
 [ext_resource type="AudioStream" uid="uid://cf5s8dv84apc2" path="res://Audio/homemade_sfx-light-switch-flip-272436.mp3" id="13_1q12c"]
 [ext_resource type="Script" uid="uid://66tcbfi5o7wk" path="res://backarrow.gd" id="13_fwibq"]
 [ext_resource type="Texture2D" uid="uid://bfrsted4j4k3x" path="res://Drawings/More Clocks/bold1oclockbroken.svg" id="14_8fe6c"]
@@ -33,10 +32,10 @@ size = Vector2(288.61652, 174.14418)
 size = Vector2(344.1999, 695.1488)
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_mygnf"]
-polygon = PackedVector2Array(64.79782, 87.08933, 73.40733, 88.772224, 82.923096, 91.29655)
+polygon = PackedVector2Array(65.33263, 85.670074, 73.05531, 88.277466, 83.235214, 90.88486)
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_8munp"]
-polygon = PackedVector2Array(340.98154, 255.73618, 364.11957, 259.38953, 390.91098, 265.4785)
+polygon = PackedVector2Array(339.6226, 249.99998, 362.2641, 253.77357, 390.566, 262.26413)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fwibq"]
 size = Vector2(42, 33.5)
@@ -155,7 +154,8 @@ scale = Vector2(0.8211587, 0.8211587)
 occluder = SubResource("OccluderPolygon2D_8munp")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Parlor/Area2D"]
-position = Vector2(303, 196.75)
+position = Vector2(304.67377, 194.21887)
+rotation = 0.27401668
 shape = SubResource("RectangleShape2D_fwibq")
 
 [node name="PointLight2D" type="PointLight2D" parent="Parlor/Area2D"]
@@ -166,7 +166,6 @@ color = Color(1, 0.71455765, 0.4072413, 1)
 energy = 1.02
 shadow_enabled = true
 texture = SubResource("GradientTexture2D_8fe6c")
-script = ExtResource("12_mo6dr")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Parlor/Area2D"]
 stream = ExtResource("13_1q12c")
