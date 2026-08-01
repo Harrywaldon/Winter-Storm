@@ -19,6 +19,7 @@ func _on_mouse_exited():
 	
 func _input_event(_viewport, event, _shape_idx):
 	if event is InputEventMouseButton and event.pressed:
+		print("area clicked on: ", get_parent().name)
 		$inspect.visible = true
 		Gameevent.level += 1
 		Gameevent.level_change.emit()

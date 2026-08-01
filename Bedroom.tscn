@@ -1,4 +1,4 @@
-[gd_scene load_steps=55 format=3 uid="uid://dnoefk7do4sc0"]
+[gd_scene load_steps=58 format=3 uid="uid://dnoefk7do4sc0"]
 
 [ext_resource type="Script" uid="uid://c15mqv7lfus7w" path="res://blizzard.gd" id="1_idd80"]
 [ext_resource type="Texture2D" uid="uid://btv2th8bhlstm" path="res://Backgrounds/Bedroom.svg" id="2_38cce"]
@@ -34,6 +34,9 @@
 [ext_resource type="Texture2D" uid="uid://dywldejxtlkou" path="res://Drawings/Hat.svg" id="25_muqb1"]
 [ext_resource type="Script" uid="uid://cmtdudgi5c8lk" path="res://hat.gd" id="26_7nmhu"]
 [ext_resource type="Texture2D" uid="uid://cip88uj68lamg" path="res://Drawings/BoldHat.svg" id="27_l5upy"]
+[ext_resource type="Script" uid="uid://dawro3y5po4n3" path="res://stupidarrow.gd" id="27_vxr4j"]
+[ext_resource type="Script" uid="uid://cllmfygrme328" path="res://bedroomlabel.gd" id="31_ew6sl"]
+[ext_resource type="AudioStream" uid="uid://pvq8ao7rwf1d" path="res://Audio/curtain.mp3" id="33_d5oer"]
 [ext_resource type="Script" uid="uid://dv32xgeluc8wr" path="res://gunlabel.gd" id="35_vxr4j"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_l5upy"]
@@ -121,6 +124,7 @@ volume = -60
 scale = Vector2(1, 1.5)
 
 [node name="Animation" type="AnimatedSprite2D" parent="."]
+light_mask = 0
 z_as_relative = false
 position = Vector2(-214, -54.999992)
 scale = Vector2(0.24279635, 0.21599495)
@@ -129,8 +133,8 @@ animation = &"snow"
 script = ExtResource("6_7nmhu")
 
 [node name="Bedroom" type="Sprite2D" parent="."]
-position = Vector2(-2.0949163, 0)
-scale = Vector2(1.0633926, 1.06)
+position = Vector2(-2.0949163, 2.5900254)
+scale = Vector2(1.0633926, 1.0665239)
 texture = ExtResource("2_38cce")
 script = ExtResource("3_kohk6")
 
@@ -194,6 +198,7 @@ label_settings = SubResource("LabelSettings_6acjc")
 
 [node name="gun" type="AudioStreamPlayer" parent="Bedroom/Drawing/Letter Hitbox/inspect"]
 stream = ExtResource("16_wy4ip")
+volume_db = -25.0
 pitch_scale = 0.67
 
 [node name="DoorToEntranceHall" type="Area2D" parent="Bedroom"]
@@ -299,9 +304,10 @@ level = 1
 takeable = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bedroom/Portrait/Portrait Hitbox/inspect/backarrow"]
-position = Vector2(-374.1056, 251.47366)
-scale = Vector2(1.0000001, 1.0000001)
+position = Vector2(-374.10556, 251.47365)
+scale = Vector2(0.3, 0.3)
 shape = SubResource("RectangleShape2D_vlrqu")
+script = ExtResource("27_vxr4j")
 
 [node name="Label" type="Label" parent="Bedroom/Portrait/Portrait Hitbox/inspect"]
 offset_left = -471.90536
@@ -321,6 +327,7 @@ script = ExtResource("16_38cce")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Bedroom/PointLight2D"]
 stream = ExtResource("17_kohk6")
+volume_db = -20.0
 parameters/looping = true
 
 [node name="DoorToGreenhouse" type="Area2D" parent="Bedroom"]
@@ -340,6 +347,7 @@ offset_top = -215.58578
 offset_right = 253.13524
 offset_bottom = -192.58578
 text = "My light has not been working since ma and pa left."
+script = ExtResource("31_ew6sl")
 
 [node name="Curtains" type="Sprite2D" parent="Bedroom"]
 position = Vector2(-202.8302, -50)
@@ -347,17 +355,21 @@ scale = Vector2(0.27851588, 0.27851582)
 texture = ExtResource("18_i5yjq")
 
 [node name="Area2D" type="Area2D" parent="Bedroom/Curtains"]
-position = Vector2(3.3872986, 13.548921)
+position = Vector2(323.40378, 23.710575)
 script = ExtResource("19_fqdby")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bedroom/Curtains/Area2D"]
-position = Vector2(179.52295, -16.936111)
+position = Vector2(-145.18608, -27.097809)
 scale = Vector2(50, 49.999996)
 shape = SubResource("RectangleShape2D_h3iv8")
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Bedroom/Curtains/Area2D"]
+stream = ExtResource("33_d5oer")
+
 [node name="Hat" type="Sprite2D" parent="Bedroom/Curtains"]
-visible = false
-position = Vector2(54.19565, 237.10587)
+show_behind_parent = true
+z_as_relative = false
+position = Vector2(36.408134, 226.94423)
 rotation = -0.6370452
 scale = Vector2(0.18027346, 0.18027346)
 texture = ExtResource("25_muqb1")
@@ -369,7 +381,7 @@ scale = Vector2(16.558731, 16.558733)
 script = ExtResource("5_i5yjq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bedroom/Curtains/Hat/Letter Hitbox"]
-position = Vector2(-53.597504, 155.7115)
+position = Vector2(-52.67363, 156.55005)
 scale = Vector2(0.99999917, 0.9999993)
 shape = SubResource("RectangleShape2D_umoa2")
 
@@ -381,6 +393,7 @@ texture = ExtResource("27_l5upy")
 
 [node name="inspect" type="Sprite2D" parent="Bedroom/Curtains/Hat/Letter Hitbox"]
 visible = false
+z_index = 1
 position = Vector2(153.01044, 275.78244)
 rotation = 0.6370452
 scale = Vector2(1.2157558, 1.20808)

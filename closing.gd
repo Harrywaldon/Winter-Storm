@@ -26,4 +26,7 @@ func _on_linda_finish():
 	$Footsteps.stop()
 	var face_tween := create_tween()
 	face_tween.tween_property($Face, "modulate:a", .10, 25)
+	await get_tree().create_timer(9).timeout
+	get_tree().change_scene_to_file('res://Credits.tscn')
+	
 	

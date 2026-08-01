@@ -9,6 +9,7 @@ signal activate_monster()
 
 var level: int = 0
 var parlor_path = 'res://Parlor.tscn'
+var monster_activated = false
 
 var hammer_taken = false
 var parlor_key_taken = false
@@ -36,14 +37,26 @@ var steps_sound = preload('res://Audio/steps.mp3')
 var steps_player = AudioStreamPlayer.new()
 
 var bedroom_scene_played = false
+var broken_parlor_scene_played = false
+
+var fireplace_solved = false
+var hallway_solved = false
+
 
 func _ready():
 	activate_monster.connect(change_parlor)
+	activate_monster.connect(update)
 	add_child(sound_player)
 	add_child(steps_player)
+	steps_player.volume_db = 10
+	steps_player.stream = steps_sound
 	
 func change_parlor():
 	parlor_path = 'res://BrokenParlor.tscn'
+
+func update():
+	monster_activated = true
+	
 	
 func play_blizzard(volume: int) -> void:
 	sound_player.volume_db = volume
@@ -53,10 +66,8 @@ func play_blizzard(volume: int) -> void:
 	sound_player.play()
 
 func play_steps() -> void:
-	steps_player.volume_db = 10
-	steps_player.stream = steps_sound
 	steps_player.play()
-	await get_tree().create_timer(1.0).timeout
+	#await get_tree().create_timer(1.0).timeout
 	return
 	
 func adjust_blizzard() -> void:

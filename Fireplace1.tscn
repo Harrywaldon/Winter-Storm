@@ -1,4 +1,4 @@
-[gd_scene load_steps=56 format=3 uid="uid://dhw3te31byuqi"]
+[gd_scene load_steps=57 format=3 uid="uid://dhw3te31byuqi"]
 
 [ext_resource type="Texture2D" uid="uid://dojqdv6ebtk8q" path="res://Backgrounds/Fireplace1.svg" id="1_0d3yk"]
 [ext_resource type="Script" uid="uid://c15mqv7lfus7w" path="res://blizzard.gd" id="1_607tc"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://xxqt6s70s0yf" path="res://Drawings/Fire/Fire3.svg" id="5_5e8n4"]
 [ext_resource type="Script" uid="uid://bjaa7ofr2nsa" path="res://Scripts/flicker.gd" id="6_bbhxh"]
 [ext_resource type="Texture2D" uid="uid://o3u04noesm3p" path="res://Drawings/Reindeer Poster.svg" id="7_5e8n4"]
+[ext_resource type="Script" uid="uid://c680agrsr313t" path="res://fireplaceani.gd" id="7_aw1h0"]
 [ext_resource type="AudioStream" uid="uid://bausof5uy7pc2" path="res://Audio/fire-crackling-sounds-427410.mp3" id="7_b0rec"]
 [ext_resource type="Texture2D" uid="uid://c013fp3utvhee" path="res://Drawings/OReindeer Poster.svg" id="7_klyno"]
 [ext_resource type="Texture2D" uid="uid://b8htjd4muxlas" path="res://Drawings/gpletter.svg" id="8_vgavx"]
@@ -26,10 +27,10 @@
 [ext_resource type="Script" uid="uid://duncqu00ksu05" path="res://Scripts/Lock.gd" id="16_8www3"]
 [ext_resource type="Texture2D" uid="uid://di5vjanxfry1f" path="res://Drawings/More Clocks/bold5oclock.svg" id="17_kkd2k"]
 [ext_resource type="Script" uid="uid://cucc7658biy6s" path="res://Scripts/IncDec.gd" id="17_y0pps"]
-[ext_resource type="Script" uid="uid://c1skr0ppcjp83" path="res://RemoveButtons.gd" id="18_6s0q0"]
 [ext_resource type="AudioStream" uid="uid://cgnayw2ijgwoo" path="res://Audio/locking-the-door-45443.mp3" id="18_rx64n"]
 [ext_resource type="Texture2D" uid="uid://biqjufajoxkqt" path="res://Drawings/Gloves.svg" id="20_0j830"]
 [ext_resource type="Script" uid="uid://ky7hsjask4cu" path="res://Scripts/ChangeScene.gd" id="21_jniae"]
+[ext_resource type="Script" uid="uid://beejsfemhamvd" path="res://RemoveFireplaceButtons.gd" id="23_aw1h0"]
 [ext_resource type="Texture2D" uid="uid://du8i8ymr4nyty" path="res://Drawings/BoldGloves.svg" id="23_d5lxs"]
 [ext_resource type="Script" uid="uid://bwefcx6mdf6uw" path="res://gloves.gd" id="23_o6uls"]
 [ext_resource type="Texture2D" uid="uid://dhcsxcm4vw1h" path="res://Drawings/Odisturbing.svg" id="28_7rieh"]
@@ -117,8 +118,8 @@ script = ExtResource("1_607tc")
 limit_enabled = false
 
 [node name="Fireplace1" type="Sprite2D" parent="."]
-position = Vector2(0, -3)
-scale = Vector2(1.06, 1.06)
+position = Vector2(-1.4050305, -1.4100001)
+scale = Vector2(1.0625021, 1.064005)
 texture = ExtResource("1_0d3yk")
 script = ExtResource("2_bmleu")
 AnimationName = "fire"
@@ -128,6 +129,7 @@ position = Vector2(-25.612902, 34.150536)
 scale = Vector2(0.09831031, 0.0983103)
 sprite_frames = SubResource("SpriteFrames_i5e6t")
 animation = &"fire"
+script = ExtResource("7_aw1h0")
 
 [node name="PointLight2D" type="PointLight2D" parent="Fireplace1/Animation"]
 z_index = 100
@@ -274,7 +276,7 @@ z_as_relative = false
 position = Vector2(4884.279, -1991.7946)
 scale = Vector2(17.4881, 17.440008)
 texture = ExtResource("10_8kcs1")
-script = ExtResource("18_6s0q0")
+script = ExtResource("23_aw1h0")
 
 [node name="object" type="Sprite2D" parent="Fireplace1/OLockBox/LockHitbox/inspect"]
 z_index = 4

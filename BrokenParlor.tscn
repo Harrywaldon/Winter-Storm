@@ -1,4 +1,4 @@
-[gd_scene load_steps=24 format=3 uid="uid://bqtnhjf36mafg"]
+[gd_scene load_steps=29 format=3 uid="uid://bqtnhjf36mafg"]
 
 [ext_resource type="Texture2D" uid="uid://b3fd0551lmfnd" path="res://Backgrounds/BrokenParlor.svg" id="1_8munp"]
 [ext_resource type="Script" uid="uid://c15mqv7lfus7w" path="res://blizzard.gd" id="1_fwibq"]
@@ -9,9 +9,13 @@
 [ext_resource type="Script" uid="uid://bt66rckqff5sq" path="res://togglelight.gd" id="11_i5gky"]
 [ext_resource type="Texture2D" uid="uid://dsfiuwdyv07qd" path="res://Drawings/ItemBackground.svg" id="11_mygnf"]
 [ext_resource type="Texture2D" uid="uid://bvasryg7mw1pt" path="res://Drawings/More Clocks/inspect5oclock.svg" id="12_8munp"]
+[ext_resource type="Script" uid="uid://c8o0ym6hbftu4" path="res://Scripts/LightChange.gd" id="12_mo6dr"]
 [ext_resource type="AudioStream" uid="uid://cf5s8dv84apc2" path="res://Audio/homemade_sfx-light-switch-flip-272436.mp3" id="13_1q12c"]
 [ext_resource type="Script" uid="uid://66tcbfi5o7wk" path="res://backarrow.gd" id="13_fwibq"]
+[ext_resource type="Script" uid="uid://cw3frbqshgu1h" path="res://brokenparlorlabel.gd" id="13_i5gky"]
 [ext_resource type="Texture2D" uid="uid://bfrsted4j4k3x" path="res://Drawings/More Clocks/bold1oclockbroken.svg" id="14_8fe6c"]
+[ext_resource type="Script" uid="uid://br2jyfb6g2is4" path="res://audio.gd" id="15_1q12c"]
+[ext_resource type="AudioStream" uid="uid://c2vlul686jy0c" path="res://Audio/scary.mp3" id="15_mygnf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_624d1"]
 size = Vector2(81.59204, 790.3467)
@@ -50,9 +54,12 @@ fill = 1
 fill_from = Vector2(0.4871795, 0.50427353)
 fill_to = Vector2(0.50427353, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_mo6dr"]
+font_size = 29
+
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_fwibq")
-volume = -20
+volume = -25
 
 [node name="Camera2D" type="Camera2D" parent="."]
 
@@ -96,8 +103,9 @@ script = ExtResource("10_1q12c")
 [node name="inspect" type="Sprite2D" parent="Parlor/Clock/Clock Hitbox"]
 visible = false
 z_index = 1
-position = Vector2(1378.1058, 842.2222)
-scale = Vector2(5.5387187, 5.4945526)
+position = Vector2(-628.68286, -1499.4445)
+rotation = -0.45553094
+scale = Vector2(8.451007, 8.396586)
 texture = ExtResource("11_mygnf")
 
 [node name="object" type="Sprite2D" parent="Parlor/Clock/Clock Hitbox/inspect"]
@@ -166,9 +174,26 @@ color = Color(1, 0.71455765, 0.4072413, 1)
 energy = 1.02
 shadow_enabled = true
 texture = SubResource("GradientTexture2D_8fe6c")
+script = ExtResource("12_mo6dr")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Parlor/Area2D"]
 stream = ExtResource("13_1q12c")
+
+[node name="Label" type="Label" parent="Parlor"]
+offset_left = 38.67922
+offset_top = -166.03777
+offset_right = 208.67921
+offset_bottom = -117.037766
+text = "...!?
+What happened here?"
+label_settings = SubResource("LabelSettings_mo6dr")
+horizontal_alignment = 1
+script = ExtResource("13_i5gky")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Parlor"]
+stream = ExtResource("15_mygnf")
+volume_db = -15.0
+script = ExtResource("15_1q12c")
 
 [connection signal="mouse_entered" from="Parlor/DoorToEntranceHall" to="Parlor/DoorToEntranceHall" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Parlor/DoorToEntranceHall" to="Parlor/DoorToEntranceHall" method="_on_mouse_exited"]

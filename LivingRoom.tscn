@@ -1,4 +1,4 @@
-[gd_scene load_steps=53 format=3 uid="uid://cicyurkdng7ac"]
+[gd_scene load_steps=54 format=3 uid="uid://cicyurkdng7ac"]
 
 [ext_resource type="Script" uid="uid://c15mqv7lfus7w" path="res://blizzard.gd" id="1_c4xf1"]
 [ext_resource type="Texture2D" uid="uid://cv8phdiqwmvnt" path="res://Backgrounds/LivingRoom.svg" id="1_otw4n"]
@@ -14,6 +14,7 @@
 [ext_resource type="Script" uid="uid://c8o0ym6hbftu4" path="res://Scripts/LightChange.gd" id="11_lq3q6"]
 [ext_resource type="Texture2D" uid="uid://cv08eaufsb7qt" path="res://Drawings/OVase.svg" id="13_r5w0m"]
 [ext_resource type="Script" uid="uid://b5fuvf1endyq5" path="res://Scripts/item.gd" id="14_8oolt"]
+[ext_resource type="Script" uid="uid://chynm8dlqee4q" path="res://Ovase.gd" id="14_nmksr"]
 [ext_resource type="Texture2D" uid="uid://cuf126aiin80f" path="res://Drawings/OVaseBold.svg" id="15_8oolt"]
 [ext_resource type="Texture2D" uid="uid://blqtcd26bbfmh" path="res://Drawings/IVase.svg" id="16_2djvu"]
 [ext_resource type="Texture2D" uid="uid://dy1mdgvvsewfn" path="res://Drawings/vasebackground.svg" id="16_8oolt"]
@@ -200,6 +201,7 @@ shape = SubResource("RectangleShape2D_v2ijq")
 position = Vector2(262.8244, 84.74245)
 scale = Vector2(0.04640371, 0.04640371)
 texture = ExtResource("13_r5w0m")
+script = ExtResource("14_nmksr")
 
 [node name="VaseHitbox" type="Area2D" parent="LivingRoom/Vase"]
 position = Vector2(887.2642, -2581.1301)
@@ -378,6 +380,7 @@ shape = SubResource("RectangleShape2D_b1xiu")
 [connection signal="mouse_exited" from="LivingRoom/Vase/VaseHitbox/inspect/object/ad/Letter Hitbox" to="LivingRoom/Vase/VaseHitbox/inspect/object/ad/Letter Hitbox" method="_on_mouse_exited"]
 [connection signal="go_back" from="LivingRoom/Vase/VaseHitbox/inspect/object/ad/Letter Hitbox/inspect/backarrow" to="LivingRoom/Vase/VaseHitbox/inspect/object/ad/Letter Hitbox" method="go_back"]
 [connection signal="go_back" from="LivingRoom/Vase/VaseHitbox/inspect/backarrow" to="LivingRoom/Vase/VaseHitbox" method="go_back"]
+[connection signal="broke" from="LivingRoom/Vase/VaseHitbox/inspect/breakvase" to="LivingRoom/Vase" method="vase_broken"]
 [connection signal="broke" from="LivingRoom/Vase/VaseHitbox/inspect/breakvase" to="LivingRoom/Vase/VaseHitbox/inspect/object" method="vase_broken"]
 [connection signal="broke" from="LivingRoom/Vase/VaseHitbox/inspect/breakvase" to="LivingRoom/Vase/VaseHitbox/inspect/object/ad" method="MakeVisible"]
 [connection signal="mouse_entered" from="LivingRoom/Clock/Clock Hitbox" to="LivingRoom/Clock/Clock Hitbox" method="_on_mouse_entered"]

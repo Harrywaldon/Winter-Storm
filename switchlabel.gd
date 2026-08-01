@@ -1,6 +1,6 @@
 extends Label
 
-
+signal collection_complete
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	if Gameevent.garage_switch_index == 0:
@@ -20,9 +20,8 @@ func _ready() -> void:
 	
 	elif not Gameevent.hat_taken:
 		text = "I am not wearing my beanie.."
-	
+		
 	else:
-		var ani_tween := create_tween()
-		ani_tween.tween_property(self, "modulate", Color(0.0, 0.0, 0.0, 1.0), 5)
-		get_tree().change_scene_to_file("res://Ending.tscn")
+		collection_complete.emit()
+		
 		

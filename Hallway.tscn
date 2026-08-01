@@ -1,7 +1,8 @@
-[gd_scene load_steps=10 format=3 uid="uid://rxa17xwhjx"]
+[gd_scene load_steps=11 format=3 uid="uid://rxa17xwhjx"]
 
 [ext_resource type="Texture2D" uid="uid://bga6sr34bogii" path="res://Backgrounds/Hallway.svg" id="1_lc7f0"]
 [ext_resource type="AudioStream" uid="uid://bausof5uy7pc2" path="res://Audio/fire-crackling-sounds-427410.mp3" id="1_yo710"]
+[ext_resource type="Script" uid="uid://ctxqfku4p07o2" path="res://hallway.gd" id="3_eparc"]
 [ext_resource type="Texture2D" uid="uid://dpwn2nxl6cv5b" path="res://Drawings/Painting2.svg" id="3_mmbvc"]
 [ext_resource type="Script" uid="uid://bjaa7ofr2nsa" path="res://Scripts/flicker.gd" id="4_rxwxc"]
 [ext_resource type="Script" uid="uid://ky7hsjask4cu" path="res://Scripts/ChangeScene.gd" id="5_d2gxj"]
@@ -35,6 +36,7 @@ parameters/looping = true
 position = Vector2(4.7683716e-07, 2.3841858e-07)
 scale = Vector2(1.06, 1.06)
 texture = ExtResource("1_lc7f0")
+script = ExtResource("3_eparc")
 
 [node name="Painting2" type="Sprite2D" parent="Hallway"]
 position = Vector2(-104.73006, -161.96625)

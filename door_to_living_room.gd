@@ -18,6 +18,7 @@ func _input_event(viewport, event, shape_idx):
 				Inventory.items.erase("key")
 				Gameevent.hallway2locked = false
 				Gameevent.activate_monster.emit()
+				print("monster activated")
 				return
 			$LockingTheDoor45443.play()
 			lock_clicked.emit()

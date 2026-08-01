@@ -6,6 +6,7 @@ extends Area2D
 signal area_clicked
 
 func _ready() -> void:
+	Gameevent.level_change.connect(check)
 	mouse_entered.connect(_on_mouse_entered)
 	mouse_exited.connect(_on_mouse_exited)
 	
@@ -21,6 +22,19 @@ func _input_event(viewport, event, shape_idx):
 	if event is InputEventMouseButton and event.pressed:
 		area_clicked.emit()
 		$AudioStreamPlayer.play()
+		
+			
+func check():
+	if Gameevent.level == level:
+		self.input_pickable = true
+		return
+	self.input_pickable = false
+	
+
+		
+
+
+
 
 	
 

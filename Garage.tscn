@@ -187,3 +187,4 @@ script = ExtResource("20_ebkkq")
 [connection signal="take" from="Garage/Hammer/Hammer Hitbox/inspect/backarrow" to="Garage/Hammer" method="takeItem"]
 [connection signal="mouse_entered" from="Garage/Switch/SwitchHitbox" to="Garage/Switch/SwitchHitbox" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Garage/Switch/SwitchHitbox" to="Garage/Switch/SwitchHitbox" method="_on_mouse_exited"]
+[connection signal="collection_complete" from="Garage/Switch/SwitchHitbox/Label" to="Garage/Switch/SwitchHitbox" method="update"]

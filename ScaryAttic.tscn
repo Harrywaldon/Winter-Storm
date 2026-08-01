@@ -78,9 +78,17 @@ animations = [{
 
 [node name="Camera2D" type="Camera2D" parent="."]
 
+[node name="Jumpscare" type="AnimatedSprite2D" parent="."]
+visible = false
+z_index = 2
+position = Vector2(-189.00002, -123.52587)
+scale = Vector2(0.5056828, 0.50819427)
+sprite_frames = SubResource("SpriteFrames_03bnc")
+script = ExtResource("9_th8b8")
+
 [node name="Attic" type="Sprite2D" parent="."]
-position = Vector2(1.0000305, -0.9999695)
-scale = Vector2(1.06, 1.06)
+position = Vector2(1.0000305, 1.0900066)
+scale = Vector2(1.06, 1.0652645)
 texture = ExtResource("1_rebj5")
 script = ExtResource("2_enll4")
 
@@ -101,14 +109,6 @@ texture = ExtResource("3_s5084")
 position = Vector2(-27.171185, -184.15968)
 scale = Vector2(0.19573228, 0.19573227)
 texture = ExtResource("5_el76p")
-
-[node name="Jumpscare" type="AnimatedSprite2D" parent="Attic"]
-visible = false
-z_index = 2
-position = Vector2(-179.24533, -116.98116)
-scale = Vector2(0.4770593, 0.47705925)
-sprite_frames = SubResource("SpriteFrames_03bnc")
-script = ExtResource("9_th8b8")
 
 [node name="PointLight2D" type="PointLight2D" parent="Attic"]
 z_index = 100
@@ -132,4 +132,4 @@ position = Vector2(104.716965, -232.07552)
 scale = Vector2(0.032350484, 0.032350477)
 texture = ExtResource("19_7eitl")
 
-[connection signal="play_scare" from="Attic" to="Attic/Jumpscare" method="play_scare"]
+[connection signal="play_scare" from="Attic" to="Jumpscare" method="play_scare"]

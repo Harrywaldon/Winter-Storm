@@ -1,10 +1,10 @@
-[gd_scene load_steps=41 format=3 uid="uid://8hugx8p7wfpl"]
+[gd_scene load_steps=43 format=3 uid="uid://8hugx8p7wfpl"]
 
 [ext_resource type="Script" uid="uid://c15mqv7lfus7w" path="res://blizzard.gd" id="1_44m7n"]
 [ext_resource type="Texture2D" uid="uid://cr6rjtwi0hd2b" path="res://Backgrounds/Hallway3.svg" id="1_b8202"]
 [ext_resource type="Texture2D" uid="uid://dryayxglnchsc" path="res://Drawings/OWardrobe.svg" id="2_e65ip"]
 [ext_resource type="Script" uid="uid://ky7hsjask4cu" path="res://Scripts/ChangeScene.gd" id="2_f752j"]
-[ext_resource type="Script" uid="uid://duncqu00ksu05" path="res://Scripts/Lock.gd" id="3_44m7n"]
+[ext_resource type="Script" uid="uid://w7egahukb840" path="res://wardrobe_lock.gd" id="4_jdhko"]
 [ext_resource type="Script" uid="uid://b5fuvf1endyq5" path="res://Scripts/item.gd" id="4_wc3qn"]
 [ext_resource type="Texture2D" uid="uid://dwcpuumm851py" path="res://Drawings/BoldWardrobe.svg" id="5_7d8jv"]
 [ext_resource type="Texture2D" uid="uid://dsfiuwdyv07qd" path="res://Drawings/ItemBackground.svg" id="6_c6tmj"]
@@ -21,6 +21,8 @@
 [ext_resource type="Texture2D" uid="uid://d10xudyr0jcfg" path="res://Drawings/More Clocks/inspect7oclock.svg" id="19_jkb1d"]
 [ext_resource type="Script" uid="uid://dk1dbmu7iumc6" path="res://clockcolorshift.gd" id="19_v0qcp"]
 [ext_resource type="Texture2D" uid="uid://cvc5a7m8m3waq" path="res://Drawings/More Clocks/bold7oclock.svg" id="20_c6tmj"]
+[ext_resource type="Script" uid="uid://bt66rckqff5sq" path="res://togglelight.gd" id="22_v0qcp"]
+[ext_resource type="AudioStream" uid="uid://cf5s8dv84apc2" path="res://Audio/homemade_sfx-light-switch-flip-272436.mp3" id="23_jdhko"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0wb6s"]
 size = Vector2(349.85968, 497.52783)
@@ -70,9 +72,6 @@ size = Vector2(288.61652, 174.14418)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ows5y"]
 size = Vector2(394.05783, 759.94104)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_jkb1d"]
-size = Vector2(40, 90)
-
 [sub_resource type="Gradient" id="Gradient_jkb1d"]
 offsets = PackedFloat32Array(0, 0.05, 1)
 colors = PackedColorArray(0.93630564, 0.93630564, 0.93630564, 1, 1, 1, 1, 1, 0, 0, 0, 1)
@@ -82,6 +81,9 @@ gradient = SubResource("Gradient_jkb1d")
 fill = 1
 fill_from = Vector2(0.4871795, 0.50427353)
 fill_to = Vector2(0.50427353, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jkb1d"]
+size = Vector2(40, 90)
 
 [sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_jkb1d"]
 polygon = PackedVector2Array(169, -36, 102, 81, 97.00012, -30.607117, 97, -91, 269, -90, 254, 82, 193, -36)
@@ -93,19 +95,19 @@ volume = -40
 [node name="Camera2D" type="Camera2D" parent="."]
 
 [node name="Hallway3" type="Sprite2D" parent="."]
-position = Vector2(2, 3)
-scale = Vector2(1.06, 1.059)
+position = Vector2(0.09498906, 0.71152186)
+scale = Vector2(1.0633925, 1.0647645)
 texture = ExtResource("1_b8202")
 
 [node name="OWardrobe" type="Sprite2D" parent="Hallway3"]
 position = Vector2(44.973557, -90.013016)
 scale = Vector2(0.53503513, 0.5354271)
 texture = ExtResource("2_e65ip")
-script = ExtResource("3_44m7n")
+script = ExtResource("4_jdhko")
 passcode = "3499"
-new_texture_path = "C:/Users/Harry/Documents/winter-storm/Drawings/OpenWardrobe.svg"
-bold_texture_path = "C:/Users/Harry/Documents/winter-storm/Drawings/BoldOpenWardrobe.svg"
-inspect_texture_path = "C:/Users/Harry/Documents/winter-storm/Drawings/InsideWardrobe.svg"
+new_texture_path = "res://Drawings/OpenWardrobe.svg"
+bold_texture_path = "res://Drawings/BoldOpenWardrobe.svg"
+inspect_texture_path = "res://Drawings/InsideWardrobe.svg"
 
 [node name="LockHitbox" type="Area2D" parent="Hallway3/OWardrobe"]
 script = ExtResource("4_wc3qn")
@@ -398,8 +400,9 @@ script = ExtResource("4_wc3qn")
 [node name="inspect" type="Sprite2D" parent="Hallway3/Clock/Clock Hitbox"]
 visible = false
 z_index = 1
-position = Vector2(1713.6804, 906.21375)
-scale = Vector2(6.1771607, 6.2324705)
+position = Vector2(967.4298, -345.01044)
+rotation = -0.29670596
+scale = Vector2(7.9974775, 8.0114565)
 texture = ExtResource("6_c6tmj")
 
 [node name="object" type="Sprite2D" parent="Hallway3/Clock/Clock Hitbox/inspect"]
@@ -441,6 +444,16 @@ scale = Vector2(0.9999999, 0.9999999)
 shape = SubResource("RectangleShape2D_ows5y")
 
 [node name="Area2D" type="Area2D" parent="."]
+script = ExtResource("22_v0qcp")
+
+[node name="PointLight2D" type="PointLight2D" parent="Area2D"]
+visible = false
+position = Vector2(232, -63.00001)
+scale = Vector2(4.7187495, 7.1419964)
+energy = 0.7
+shadow_enabled = true
+texture = SubResource("GradientTexture2D_v0qcp")
+script = ExtResource("16_e65ip")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
 light_mask = 3
@@ -448,13 +461,9 @@ visibility_layer = 3
 position = Vector2(232, -20)
 shape = SubResource("RectangleShape2D_jkb1d")
 
-[node name="PointLight2D" type="PointLight2D" parent="."]
-position = Vector2(232, -63.00001)
-scale = Vector2(4.7187495, 7.1419964)
-energy = 0.7
-shadow_enabled = true
-texture = SubResource("GradientTexture2D_v0qcp")
-script = ExtResource("16_e65ip")
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="Area2D"]
+stream = ExtResource("23_jdhko")
+volume_db = -10.0
 
 [node name="LightOccluder2D" type="LightOccluder2D" parent="."]
 position = Vector2(51, -30)

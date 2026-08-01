@@ -4,11 +4,9 @@ signal gun
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	print("ready")
 	if Gameevent.bedroom_scene_played:
 		visible = false
 		return
-	print("heh??")
 	$arrow.visible = false
 	modulate = Color()
 	var tween := create_tween()

@@ -2,7 +2,7 @@ extends Area2D
 
 @export var level: int = 0
 @export var AnimationName: String
-
+var open = false
 func _ready():
 	Gameevent.level_change.connect(check)
 	mouse_entered.connect(_on_mouse_entered)
@@ -17,8 +17,18 @@ func _on_mouse_exited():
 	
 func _input_event(_viewport, event, _shape_idx):
 	if event is InputEventMouseButton and event.pressed:
-		get_parent().texture = load("res://Drawings/CurtainsOpen.svg")
-		get_parent().get_node("Hat").visible = true
+		if open:
+			get_parent().texture = load("res://Drawings/Curtains.svg")
+			$AudioStreamPlayer.play()
+			open = false
+			scale *= Vector2(2, 1)
+			#get_parent().get_node("Hat").visible = false
+		else:
+			get_parent().texture = load("res://Drawings/CurtainsOpen.svg")
+			$AudioStreamPlayer.play()
+			scale *= Vector2(.5, 1)
+			open = true
+			#get_parent().get_node("Hat").visible = true
 			
 	
 func go_back():

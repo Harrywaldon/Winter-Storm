@@ -22,8 +22,8 @@ volume = -60
 [node name="Camera2D" type="Camera2D" parent="."]
 
 [node name="EntranceHall" type="Sprite2D" parent="."]
-position = Vector2(0.99999976, -2)
-scale = Vector2(1.06, 1.06)
+position = Vector2(-1.9639254, 0.0900017)
+scale = Vector2(1.0652645, 1.0652645)
 texture = ExtResource("1_nv4ts")
 script = ExtResource("2_fltpg")
 

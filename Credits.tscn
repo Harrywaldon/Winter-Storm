@@ -1,0 +1,16 @@
+[gd_scene load_steps=4 format=3 uid="uid://cigi6tt8jysnk"]
+
+[ext_resource type="Script" uid="uid://c15mqv7lfus7w" path="res://blizzard.gd" id="1_4qwwl"]
+[ext_resource type="Texture2D" uid="uid://b6sppt8m1uvo5" path="res://Backgrounds/Credits.svg" id="2_obosj"]
+[ext_resource type="Script" uid="uid://cwa258k04oayb" path="res://credits.gd" id="3_obosj"]
+
+[node name="Node2D" type="Node2D"]
+script = ExtResource("1_4qwwl")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+scale = Vector2(1, 1.5)
+zoom = Vector2(1.06, 1.06)
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_obosj")
+script = ExtResource("3_obosj")

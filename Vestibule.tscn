@@ -1,4 +1,4 @@
-[gd_scene load_steps=59 format=3 uid="uid://bwnq2c3gwtvx1"]
+[gd_scene load_steps=71 format=3 uid="uid://bwnq2c3gwtvx1"]
 
 [ext_resource type="Script" uid="uid://c15mqv7lfus7w" path="res://blizzard.gd" id="1_if3si"]
 [ext_resource type="Texture2D" uid="uid://cpm7acdob24s6" path="res://Backgrounds/Vestibule.svg" id="1_plpod"]
@@ -13,22 +13,33 @@
 [ext_resource type="Texture2D" uid="uid://cxwl7e41bwy2x" path="res://Drawings/Snow/Snowy4.svg" id="6_mffh1"]
 [ext_resource type="Script" uid="uid://cupol2mfo3lxp" path="res://animation.gd" id="7_bxu1y"]
 [ext_resource type="Script" uid="uid://du174hw5dwlog" path="res://Scripts/LetterContinue.gd" id="8_qnrgb"]
+[ext_resource type="Texture2D" uid="uid://iqc3ualci6os" path="res://Drawings/CloseSnow/Snow1.svg" id="9_1aeun"]
 [ext_resource type="Script" uid="uid://66tcbfi5o7wk" path="res://backarrow.gd" id="9_yt7qi"]
+[ext_resource type="Texture2D" uid="uid://bow8c6pxr1kfo" path="res://Drawings/CloseSnow/Snow2.svg" id="10_0fh42"]
 [ext_resource type="Script" uid="uid://brxfr80yt5574" path="res://door_to_closet.gd" id="11_b2jgf"]
 [ext_resource type="Texture2D" uid="uid://cuuwa8vx3oguq" path="res://Drawings/CreepyGuy/CreepyGuy1.svg" id="11_thhum"]
+[ext_resource type="Texture2D" uid="uid://baxylyi2lb0ku" path="res://Drawings/CloseSnow/Snow3.svg" id="11_xk5hg"]
+[ext_resource type="Texture2D" uid="uid://dy12p250rjp45" path="res://Drawings/CloseSnow/Snow4.svg" id="12_a3g1h"]
 [ext_resource type="AudioStream" uid="uid://cgnayw2ijgwoo" path="res://Audio/locking-the-door-45443.mp3" id="12_b4ged"]
 [ext_resource type="Texture2D" uid="uid://drynii5itg1de" path="res://Drawings/CreepyGuy/CreepyGuy2.svg" id="12_cqjyp"]
+[ext_resource type="Texture2D" uid="uid://bpjaumx0mkt8" path="res://Drawings/LindaConcerned1.svg" id="13_1j5m2"]
 [ext_resource type="Texture2D" uid="uid://dinejvm8sm3st" path="res://Drawings/CreepyGuy/CreepyGuy3.svg" id="13_b2jgf"]
 [ext_resource type="Script" uid="uid://hq61cun2ga1b" path="res://text_popup.gd" id="13_b4ged"]
+[ext_resource type="Texture2D" uid="uid://cxl2xe4wbngxm" path="res://Drawings/CloseSnow/Snow5.svg" id="13_vcfap"]
 [ext_resource type="Texture2D" uid="uid://bjwwliouls0d2" path="res://Drawings/CreepyGuy/CreepyGuy4.svg" id="14_b4ged"]
+[ext_resource type="Texture2D" uid="uid://c1ftymfjyk58f" path="res://Drawings/CloseSnow/Snow6.svg" id="14_jvlmw"]
+[ext_resource type="Texture2D" uid="uid://cvxokk3q8ftqf" path="res://Drawings/Arrow.svg" id="15_i57rc"]
 [ext_resource type="Texture2D" uid="uid://crrpuyu45iu8r" path="res://Drawings/CreepyGuy/CreepyGuy5.svg" id="15_qnrgb"]
+[ext_resource type="Texture2D" uid="uid://cv64fn32j1ia7" path="res://Drawings/CloseSnow/Snow7.svg" id="15_t4o3a"]
 [ext_resource type="Script" uid="uid://ky7hsjask4cu" path="res://Scripts/ChangeScene.gd" id="16_1j5m2"]
+[ext_resource type="Texture2D" uid="uid://drvec36bo8tnp" path="res://Drawings/CloseSnow/Snow8.svg" id="16_nm5xi"]
 [ext_resource type="Texture2D" uid="uid://by6kpvyfsnxm1" path="res://Drawings/CreepyGuy/CreepyGuy6.svg" id="16_yt7qi"]
+[ext_resource type="Texture2D" uid="uid://cegn2d24ot8x0" path="res://Drawings/CloseSnow/Snow9.svg" id="17_xr87y"]
 [ext_resource type="Script" uid="uid://t7xqc0yc4by5" path="res://CreepyGuy.gd" id="25_22aas"]
 [ext_resource type="Texture2D" uid="uid://cm7pjsihhpghi" path="res://Drawings/FrontDoor.svg" id="25_if3si"]
 [ext_resource type="Script" uid="uid://6i5egl3hvuxi" path="res://front_door.gd" id="27_mffh1"]
 [ext_resource type="Texture2D" uid="uid://cnpkv4wfc6jlk" path="res://Drawings/BoldFrontDoor.svg" id="28_bxu1y"]
-[ext_resource type="AudioStream" uid="uid://bqpxxw2b1nun4" path="res://Audio/cold.mp3" id="29_bxu1y"]
+[ext_resource type="AudioStream" uid="uid://f7skrhu1ev2p" path="res://Audio/chains.mp3" id="30_1j5m2"]
 [ext_resource type="Texture2D" uid="uid://brnli8u1h2st3" path="res://Drawings/Candle/Candle1.svg" id="30_fxhr2"]
 [ext_resource type="Texture2D" uid="uid://vet6rbsgh1cd" path="res://Drawings/Candle/Candle2.svg" id="31_32ndq"]
 [ext_resource type="Texture2D" uid="uid://bm2d1vmryjowo" path="res://Drawings/Candle/Candle3.svg" id="32_c8sp4"]
@@ -52,6 +63,41 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": ExtResource("6_mffh1")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_a52p0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_1aeun")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_0fh42")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_xk5hg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_a3g1h")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_vcfap")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_jvlmw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_t4o3a")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_nm5xi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_xr87y")
 }],
 "loop": true,
 "name": &"default",
@@ -227,7 +273,7 @@ font_size = 32
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_if3si")
-volume = -20
+volume = -30
 
 [node name="Camera2D" type="Camera2D" parent="."]
 
@@ -241,6 +287,10 @@ script = ExtResource("2_8m3ew")
 position = Vector2(-37.142673, -108.51668)
 scale = Vector2(0.0834995, 0.05861773)
 sprite_frames = SubResource("SpriteFrames_bh6bu")
+script = ExtResource("7_bxu1y")
+
+[node name="CloseSnow" type="AnimatedSprite2D" parent="EntranceHall/Snow"]
+sprite_frames = SubResource("SpriteFrames_a52p0")
 script = ExtResource("7_bxu1y")
 
 [node name="Gpletter" type="Sprite2D" parent="EntranceHall"]
@@ -269,11 +319,14 @@ position = Vector2(-4.180955e-05, -2.7873033e-05)
 texture = ExtResource("6_b2jgf")
 
 [node name="object" type="Sprite2D" parent="EntranceHall/Gpletter/Letter Hitbox/inspect"]
+z_index = 5
+position = Vector2(58.49058, -55.66038)
+texture = ExtResource("13_1j5m2")
 
 [node name="arrow" type="Area2D" parent="EntranceHall/Gpletter/Letter Hitbox/inspect/object"]
 script = ExtResource("8_qnrgb")
-page2_texture = "C:/Users/Harry/Documents/winter-storm/Drawings/Grandad's letter2.svg"
-page1_texture = "C:/Users/Harry/Documents/winter-storm/Drawings/Grandad's letter1.svg"
+page2_texture = "res://Drawings/LindaConcerned2.svg"
+page1_texture = "res://Drawings/LindaConcerned1.svg"
 
 [node name="continue" type="CollisionShape2D" parent="EntranceHall/Gpletter/Letter Hitbox/inspect/object/arrow"]
 position = Vector2(138.82823, 213.1135)
@@ -282,6 +335,17 @@ shape = SubResource("RectangleShape2D_r38sb")
 [node name="back" type="CollisionShape2D" parent="EntranceHall/Gpletter/Letter Hitbox/inspect/object/arrow"]
 position = Vector2(-199.10892, 214.9402)
 shape = SubResource("RectangleShape2D_oor5e")
+
+[node name="Sprite2D" type="Sprite2D" parent="EntranceHall/Gpletter/Letter Hitbox/inspect/object"]
+position = Vector2(140.56607, 216.98114)
+rotation = 3.1415927
+scale = Vector2(0.09665852, 0.10196761)
+texture = ExtResource("15_i57rc")
+
+[node name="Sprite2D2" type="Sprite2D" parent="EntranceHall/Gpletter/Letter Hitbox/inspect/object"]
+position = Vector2(-203.7736, 210.37738)
+scale = Vector2(0.08725484, 0.07777083)
+texture = ExtResource("15_i57rc")
 
 [node name="backarrow" type="Area2D" parent="EntranceHall/Gpletter/Letter Hitbox/inspect"]
 script = ExtResource("9_yt7qi")
@@ -361,12 +425,13 @@ offset_left = 200.28827
 offset_top = 22.890099
 offset_right = 553.9593
 offset_bottom = 85.947716
-text = "It's frozen shut..!"
+text = "It won't budge..!"
 label_settings = SubResource("LabelSettings_mffh1")
 script = ExtResource("13_b4ged")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="EntranceHall/FrontDoor/Area2D"]
-stream = ExtResource("29_bxu1y")
+stream = ExtResource("30_1j5m2")
+volume_db = -20.0
 
 [node name="Candle1" type="AnimatedSprite2D" parent="EntranceHall"]
 position = Vector2(-148.57057, -236.25157)
@@ -417,8 +482,8 @@ texture = ExtResource("37_i57rc")
 [node name="inspect" type="Sprite2D" parent="EntranceHall/Coat/Letter Hitbox"]
 visible = false
 z_index = 2
-position = Vector2(-45.437164, 139.56741)
-scale = Vector2(0.32085863, 0.31883287)
+position = Vector2(41.61455, 138.92993)
+scale = Vector2(0.40359604, 0.40954158)
 texture = ExtResource("6_b2jgf")
 
 [node name="object" type="Sprite2D" parent="EntranceHall/Coat/Letter Hitbox/inspect"]

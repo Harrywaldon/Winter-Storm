@@ -11,7 +11,8 @@ func _ready() -> void:
 	$bulbbreak.play()
 	$PointLight2D.visible = false
 	$LightBulb.visible = false
-	$Clock/ClockFace.modulate = Color(0.267, 0.167, 0.027, 1.0)
+	modulate = Color(0.466, 0.466, 0.466, 1.0)
+	#$Clock/ClockFace.modulate = Color(0.267, 0.167, 0.027, 1.0)
 	await get_tree().create_timer(3.0).timeout
 	$CreepyFingers.play()
 	await get_tree().create_timer(5.0).timeout

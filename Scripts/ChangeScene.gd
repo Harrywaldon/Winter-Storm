@@ -22,14 +22,17 @@ func _input_event(viewport, event, shape_idx):
 		if target_room:
 			if target_room == 'res://LivingRoom.tscn':
 				Gameevent.activate_monster.emit()
-			await Gameevent.play_steps()
-			get_tree().change_scene_to_file(target_room)
+			Gameevent.play_steps()
+			get_tree().create_timer(1.0).timeout.connect(_change_scene)
 			return
 			
 		elif animation_name:
 			$animation.visible = true
 			$animation.play(animation_name)
 
+func _change_scene():
+	get_tree().change_scene_to_file(target_room)
+	
 func _on_mouse_entered():
 	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
 
