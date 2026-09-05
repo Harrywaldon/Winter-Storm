@@ -24,4 +24,7 @@ func check():
 		self.input_pickable = true
 		return
 	self.input_pickable = false
+
+func disable():
+	self.input_pickable = false
 	

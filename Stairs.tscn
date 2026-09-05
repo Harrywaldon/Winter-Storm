@@ -36,13 +36,13 @@ size = Vector2(97.423325, 207.02457)
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_f4uim")
-volume = -40
+volume = -35
 
 [node name="Camera2D" type="Camera2D" parent="."]
 
 [node name="Stairs" type="Sprite2D" parent="."]
-position = Vector2(1.0000305, -0.9999695)
-scale = Vector2(1.06, 1.06)
+position = Vector2(-0.9049804, -4.090008)
+scale = Vector2(1.0633926, 1.0677834)
 texture = ExtResource("1_vismb")
 script = ExtResource("2_px388")
 

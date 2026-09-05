@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://cs7l5kgmo0074"]
+[gd_scene load_steps=37 format=3 uid="uid://cs7l5kgmo0074"]
 
 [ext_resource type="Texture2D" uid="uid://cdhp785wbauxn" path="res://Backgrounds/Garage.svg" id="1_brn5x"]
 [ext_resource type="Script" uid="uid://c15mqv7lfus7w" path="res://blizzard.gd" id="1_v3nma"]
@@ -20,6 +20,11 @@
 [ext_resource type="Texture2D" uid="uid://cvidtj8b4cjuh" path="res://Drawings/Snow/Snowy3.svg" id="18_7dw05"]
 [ext_resource type="Texture2D" uid="uid://cxwl7e41bwy2x" path="res://Drawings/Snow/Snowy4.svg" id="19_lruho"]
 [ext_resource type="Script" uid="uid://cupol2mfo3lxp" path="res://animation.gd" id="20_ebkkq"]
+[ext_resource type="Texture2D" uid="uid://crjmu3o32lati" path="res://Drawings/OGunBox.svg" id="21_ebkkq"]
+[ext_resource type="Texture2D" uid="uid://dsfiuwdyv07qd" path="res://Drawings/ItemBackground.svg" id="22_d61vy"]
+[ext_resource type="Texture2D" uid="uid://47r4582ltri4" path="res://Drawings/InspectGunBox.svg" id="23_ebkkq"]
+[ext_resource type="Texture2D" uid="uid://c5mp6kijpn4df" path="res://Drawings/OGunBoxBold.svg" id="24_d61vy"]
+[ext_resource type="Texture2D" uid="uid://cvxokk3q8ftqf" path="res://Drawings/Arrow.svg" id="24_q0raj"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cmfo0"]
 size = Vector2(49.83559, 274.29642)
@@ -68,15 +73,21 @@ animations = [{
 "speed": 5.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_emoq7"]
+size = Vector2(848.1997, 488.49994)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1etpo"]
+size = Vector2(741.7856, 514.70496)
+
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_v3nma")
-volume = -20
+volume = -25
 
 [node name="Camera2D" type="Camera2D" parent="."]
 
 [node name="Garage" type="Sprite2D" parent="."]
-position = Vector2(2, 2)
-scale = Vector2(1.06, 1.059)
+position = Vector2(0.8837135, -0.7884991)
+scale = Vector2(1.061988, 1.0660241)
 texture = ExtResource("1_brn5x")
 script = ExtResource("3_0wi8p")
 
@@ -181,6 +192,52 @@ scale = Vector2(0.25714144, 0.1411434)
 sprite_frames = SubResource("SpriteFrames_d61vy")
 script = ExtResource("20_ebkkq")
 
+[node name="GunBox" type="Sprite2D" parent="Garage"]
+position = Vector2(432.97775, 190.42162)
+scale = Vector2(0.069305986, 0.07373504)
+texture = ExtResource("21_ebkkq")
+
+[node name="Gun Hitbox" type="Area2D" parent="Garage/GunBox"]
+script = ExtResource("4_qtwhy")
+
+[node name="inspect" type="Sprite2D" parent="Garage/GunBox/Gun Hitbox"]
+visible = false
+z_index = 1
+position = Vector2(-724.1746, 356.82123)
+scale = Vector2(3.4599125, 3.2554035)
+texture = ExtResource("22_d61vy")
+
+[node name="object" type="Sprite2D" parent="Garage/GunBox/Gun Hitbox/inspect"]
+position = Vector2(-1588.2837, -895.3685)
+scale = Vector2(4.185012, 4.185012)
+texture = ExtResource("23_ebkkq")
+
+[node name="backarrow" type="Area2D" parent="Garage/GunBox/Gun Hitbox/inspect"]
+script = ExtResource("8_0wi8p")
+parent_path = "Garage/GunBox/Gun Hitbox"
+level = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Garage/GunBox/Gun Hitbox/inspect/backarrow"]
+position = Vector2(-3355.1025, 325.32947)
+scale = Vector2(1, 0.9999996)
+shape = SubResource("RectangleShape2D_emoq7")
+
+[node name="Arrow" type="Sprite2D" parent="Garage/GunBox/Gun Hitbox/inspect"]
+position = Vector2(-3410.0789, 292.11172)
+rotation = -3.1415927
+scale = Vector2(1.0766747, 1.278047)
+texture = ExtResource("24_q0raj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Garage/GunBox/Gun Hitbox"]
+position = Vector2(4.0635757, 35.551666)
+shape = SubResource("RectangleShape2D_1etpo")
+
+[node name="bold" type="Sprite2D" parent="Garage/GunBox/Gun Hitbox"]
+visible = false
+position = Vector2(-5.8323054, -1.0728836e-06)
+scale = Vector2(0.9171506, 0.9793209)
+texture = ExtResource("24_d61vy")
+
 [connection signal="mouse_entered" from="Garage/Hammer/Hammer Hitbox" to="Garage/Hammer/Hammer Hitbox" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Garage/Hammer/Hammer Hitbox" to="Garage/Hammer/Hammer Hitbox" method="_on_mouse_exited"]
 [connection signal="go_back" from="Garage/Hammer/Hammer Hitbox/inspect/backarrow" to="Garage/Hammer/Hammer Hitbox" method="go_back"]
@@ -188,3 +245,6 @@ script = ExtResource("20_ebkkq")
 [connection signal="mouse_entered" from="Garage/Switch/SwitchHitbox" to="Garage/Switch/SwitchHitbox" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Garage/Switch/SwitchHitbox" to="Garage/Switch/SwitchHitbox" method="_on_mouse_exited"]
 [connection signal="collection_complete" from="Garage/Switch/SwitchHitbox/Label" to="Garage/Switch/SwitchHitbox" method="update"]
+[connection signal="mouse_entered" from="Garage/GunBox/Gun Hitbox" to="Garage/GunBox/Gun Hitbox" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="Garage/GunBox/Gun Hitbox" to="Garage/GunBox/Gun Hitbox" method="_on_mouse_exited"]
+[connection signal="go_back" from="Garage/GunBox/Gun Hitbox/inspect/backarrow" to="Garage/GunBox/Gun Hitbox" method="go_back"]

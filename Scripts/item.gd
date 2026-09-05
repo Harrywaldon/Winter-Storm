@@ -44,5 +44,7 @@ func check():
 		return
 	self.input_pickable = false
 	
+func enable():
+	input_pickable = true
 
 		

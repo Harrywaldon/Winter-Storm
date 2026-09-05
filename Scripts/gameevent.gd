@@ -72,7 +72,7 @@ func play_steps() -> void:
 	
 func adjust_blizzard() -> void:
 	var blizzard_tween := get_tree().create_tween()
-	blizzard_tween.tween_property(sound_player, "volume_db", 0, 5)
+	blizzard_tween.tween_property(sound_player, "volume_db", -10, 5)
 	
 	
 	

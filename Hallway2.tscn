@@ -29,15 +29,15 @@ size = Vector2(68.168335, 14.264597)
 size = Vector2(279.66522, 159.41956)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2x33e"]
-size = Vector2(78.05837, 572.68036)
+size = Vector2(101.297226, 795.1775)
 
 [node name="Node2D" type="Node2D"]
 
 [node name="Camera2D" type="Camera2D" parent="."]
 
 [node name="Hallway2" type="Sprite2D" parent="."]
-position = Vector2(2, 3)
-scale = Vector2(1.06, 1.059)
+position = Vector2(-1.4049523, -0.28846526)
+scale = Vector2(1.066064, 1.0672834)
 texture = ExtResource("1_6j75p")
 
 [node name="DoorToLivingRoom" type="Area2D" parent="Hallway2"]
@@ -107,7 +107,7 @@ script = ExtResource("2_ly81c")
 target_room = "res://Hallway.tscn"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hallway2/DoorToHallway"]
-position = Vector2(525.0967, 109.96332)
+position = Vector2(513.4773, -1.285232)
 shape = SubResource("RectangleShape2D_2x33e")
 
 [connection signal="lock_clicked" from="Hallway2/DoorToLivingRoom" to="Hallway2/DoorToLivingRoom/Label" method="popup"]

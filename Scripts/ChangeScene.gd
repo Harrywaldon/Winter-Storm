@@ -7,6 +7,7 @@ extends Area2D
 var steps_sound = preload('res://Audio/steps.mp3')
 var steps_player = AudioStreamPlayer.new()
 
+
 func _ready():
 	Gameevent.hide_exits.connect(hide_exit)
 	Gameevent.show_exits.connect(show_exit)
@@ -31,8 +32,9 @@ func _input_event(viewport, event, shape_idx):
 			$animation.play(animation_name)
 
 func _change_scene():
-	get_tree().change_scene_to_file(target_room)
-	
+	var packed := ResourceLoader.load(target_room)
+	get_tree().change_scene_to_packed(packed)
+
 func _on_mouse_entered():
 	Input.set_default_cursor_shape(Input.CURSOR_POINTING_HAND)
 

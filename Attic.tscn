@@ -313,6 +313,7 @@ shape = SubResource("RectangleShape2D_nnhyr")
 [connection signal="solved" from="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Answer" to="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Hand2" method="deactivate"]
 [connection signal="solved" from="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Answer" to="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Hand3" method="deactivate"]
 [connection signal="solved" from="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Answer" to="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Hand4" method="deactivate"]
+[connection signal="solved" from="Attic/Clock/ClockFace/Clock Hitbox/inspect/clock/Answer" to="Attic/Clock/ClockFace/Clock Hitbox/inspect/backarrow" method="disable"]
 [connection signal="go_back" from="Attic/Clock/ClockFace/Clock Hitbox/inspect/backarrow" to="Attic/Clock/ClockFace/Clock Hitbox" method="go_back"]
 [connection signal="mouse_entered" from="Attic/Clock/Area2D" to="Attic/Clock/Area2D" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Attic/Clock/Area2D" to="Attic/Clock/Area2D" method="_on_mouse_exited"]

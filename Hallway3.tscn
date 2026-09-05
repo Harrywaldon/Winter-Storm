@@ -90,7 +90,7 @@ polygon = PackedVector2Array(169, -36, 102, 81, 97.00012, -30.607117, 97, -91, 2
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_44m7n")
-volume = -40
+volume = -35
 
 [node name="Camera2D" type="Camera2D" parent="."]
 

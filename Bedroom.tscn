@@ -217,6 +217,7 @@ texture = ExtResource("12_csmlf")
 [node name="Portrait Hitbox" type="Area2D" parent="Bedroom/Portrait"]
 position = Vector2(887.2642, -2581.1301)
 scale = Vector2(16.558731, 16.558733)
+input_pickable = false
 script = ExtResource("5_i5yjq")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Bedroom/Portrait/Portrait Hitbox"]
@@ -277,8 +278,8 @@ texture = ExtResource("15_idd80")
 
 [node name="arrow" type="Area2D" parent="Bedroom/Portrait/Portrait Hitbox/inspect/object/Father Letter/Letter Hitbox/inspect/object"]
 script = ExtResource("9_j3m2v")
-page2_texture = "C:/Users/Harry/Documents/winter-storm/Drawings/fathersletter2.svg"
-page1_texture = "C:/Users/Harry/Documents/winter-storm/Drawings/fathersletter1.svg"
+page2_texture = "res://Drawings/fathersletter2.svg"
+page1_texture = "res://Drawings/fathersletter1.svg"
 
 [node name="continue" type="CollisionShape2D" parent="Bedroom/Portrait/Portrait Hitbox/inspect/object/Father Letter/Letter Hitbox/inspect/object/arrow"]
 position = Vector2(138.13159, 221.20595)
@@ -433,6 +434,7 @@ script = ExtResource("35_vxr4j")
 [connection signal="mouse_entered" from="Bedroom/Drawing/Letter Hitbox" to="Bedroom/Drawing/Letter Hitbox" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Bedroom/Drawing/Letter Hitbox" to="Bedroom/Drawing/Letter Hitbox" method="_on_mouse_exited"]
 [connection signal="gun" from="Bedroom/Drawing/Letter Hitbox/inspect" to="Bedroom/Drawing/Letter Hitbox/inspect/arrow" method="_gun"]
+[connection signal="gun" from="Bedroom/Drawing/Letter Hitbox/inspect" to="Bedroom/Portrait/Portrait Hitbox" method="enable"]
 [connection signal="gun" from="Bedroom/Drawing/Letter Hitbox/inspect" to="Bedroom/Label" method="_gun"]
 [connection signal="go_back" from="Bedroom/Drawing/Letter Hitbox/inspect/arrow/backarrow" to="Bedroom/Drawing/Letter Hitbox" method="go_back"]
 [connection signal="mouse_entered" from="Bedroom/DoorToEntranceHall" to="Bedroom/DoorToEntranceHall" method="_on_mouse_entered"]

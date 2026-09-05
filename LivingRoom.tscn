@@ -157,13 +157,13 @@ size = Vector2(439.0776, 1001.0974)
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_c4xf1")
-volume = -40
+volume = -37
 
 [node name="Camera2D" type="Camera2D" parent="."]
 
 [node name="LivingRoom" type="Sprite2D" parent="."]
-position = Vector2(0.20220423, -3.4374585)
-scale = Vector2(1.063, 1.06)
+position = Vector2(0.20220423, -1.1287367)
+scale = Vector2(1.063, 1.0658153)
 texture = ExtResource("1_otw4n")
 
 [node name="Tv" type="Sprite2D" parent="LivingRoom"]
@@ -194,7 +194,7 @@ sprite_frames = SubResource("SpriteFrames_lq3q6")
 animation = &"CreepyFingers"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="LivingRoom/Window/Area2D"]
-position = Vector2(670.4868, 474.04932)
+position = Vector2(690.1754, 435.28418)
 shape = SubResource("RectangleShape2D_v2ijq")
 
 [node name="Vase" type="Sprite2D" parent="LivingRoom"]

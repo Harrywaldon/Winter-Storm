@@ -36,7 +36,7 @@ size = Vector2(579.0598, 59.671783)
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_obgmu")
-volume = -40
+volume = -35
 
 [node name="Camera2D" type="Camera2D" parent="."]
 
